@@ -34,6 +34,31 @@
       </label>
     </fieldset>
 
+    <fieldset class="options people-only">
+      <legend>People-only import</legend>
+      <label>
+        <input type="checkbox" id="people-only" />
+        Import everyone as entrants, ignoring the Classes column
+      </label>
+      <p id="people-only-note" class="field-note" hidden>
+        This file has no Classes column, so people-only mode is on automatically.
+      </p>
+      <div id="people-only-settings" class="people-only-settings" hidden>
+        <div class="choice-row" role="radiogroup" aria-labelledby="boat-type-label">
+          <span id="boat-type-label" class="choice-label">Class for everyone</span>
+          <label><input type="radio" name="boat-type" value="" /> None (leave blank)</label>
+          <label><input type="radio" name="boat-type" value="K1" /> K1</label>
+          <label><input type="radio" name="boat-type" value="C1" /> C1</label>
+          <label><input type="radio" name="boat-type" value="X1" checked /> X1</label>
+        </div>
+        <p class="field-note">M/W is added from Gender (e.g. MX1/WX1). Categories are worked out for K1 and C1.</p>
+        <div class="choice-row">
+          <span class="choice-label">Tickets to include</span>
+          <span id="ticket-list" class="ticket-list"></span>
+        </div>
+      </div>
+    </fieldset>
+
     <fieldset class="options">
       <legend>Optional output</legend>
       <label>

@@ -173,3 +173,43 @@ td {
 thead {
   background: color-mix(in srgb, currentColor 6%, transparent);
 }
+
+.options.people-only {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.people-only-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.choice-row,
+.ticket-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+}
+
+.choice-row label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.choice-label {
+  font-weight: 600;
+}
+
+.field-note {
+  margin: 0;
+  color: #667085;
+  font-size: 0.9em;
+}
+
+[hidden] {
+  display: none !important;
+}

@@ -1,6 +1,6 @@
-import { parseJustGoCsv } from "./justgo.js";
+import { parseJustGoFile, distinctTicketNames } from "./justgo.js";
 import { CANONICAL_CLASSES } from "./canonicalClasses.js";
-import { generateImportRows, OUTPUT_HEADER, rowToCsvArray } from "./transform.js";
+import { generateImportRows, generatePeopleOnlyRows, OUTPUT_HEADER, rowToCsvArray } from "./transform.js";
 import { serializeCsv } from "./csv.js";
 import { triggerDownload } from "./download.js";
 import { copyToClipboard } from "./clipboard.js";
@@ -15,6 +15,11 @@ const yearInputs = document.querySelectorAll('input[name="race-year"]');
 const normalizeNamesInput = document.getElementById("normalize-names");
 const forerunnerInput = document.getElementById("forerunner");
 const allocateBibsInput = document.getElementById("allocate-bibs");
+const peopleOnlyInput = document.getElementById("people-only");
+const peopleOnlyNoteEl = document.getElementById("people-only-note");
+const peopleOnlySettingsEl = document.getElementById("people-only-settings");
+const boatTypeInputs = document.querySelectorAll('input[name="boat-type"]');
+const ticketListEl = document.getElementById("ticket-list");
 const fatalEl = document.getElementById("fatal");
 const errorsEl = document.getElementById("errors");
 const errorsListEl = document.getElementById("errors-list");
@@ -31,6 +36,12 @@ let copyBtnResetTimer = null;
 let latestCsvText = "";
 let latestClipboardText = "";
 
+// Parsed once per file selection, so changing a radio/checkbox doesn't
+// re-read the file and doesn't reset which tickets the user unticked.
+let loadedFile = null;
+let parsed = null; // {records, hasClassColumn}
+let excludedTickets = new Set();
+
 const thisYear = new Date().getFullYear();
 for (const input of yearInputs) {
   const label = input.closest("label")?.querySelector(".year-value");
@@ -40,7 +51,26 @@ for (const input of yearInputs) {
 
 renderTemplates();
 
-justgoInput.addEventListener("change", run);
+justgoInput.addEventListener("change", () => {
+  parsed = null;
+  loadedFile = null;
+  excludedTickets = new Set();
+  // Don't carry a forced-on people-only mode over to a file that has classes.
+  // (Disabled means the previous file forced it on.)
+  if (peopleOnlyInput.disabled) peopleOnlyInput.checked = false;
+  run();
+});
+peopleOnlyInput.addEventListener("change", run);
+for (const input of boatTypeInputs) {
+  input.addEventListener("change", run);
+}
+ticketListEl.addEventListener("change", (event) => {
+  const input = event.target;
+  if (!(input instanceof HTMLInputElement)) return;
+  if (input.checked) excludedTickets.delete(input.value);
+  else excludedTickets.add(input.value);
+  run();
+});
 for (const input of yearInputs) {
   input.addEventListener("change", run);
 }
@@ -65,6 +95,10 @@ copyBtn.addEventListener("click", async () => {
 // origin — see the inline script in index.html).
 window.__siwiImporterReady = true;
 
+function selectedBoatType() {
+  return Array.from(boatTypeInputs).find((input) => input.checked)?.value ?? "";
+}
+
 function selectedRaceYear() {
   const checked = Array.from(yearInputs).find((input) => input.checked);
   return checked?.value === "next" ? thisYear + 1 : thisYear;
@@ -76,23 +110,45 @@ async function run() {
   const justgoFile = justgoInput.files[0];
   if (!justgoFile) {
     statusEl.textContent = "Upload a JustGo attendee CSV to begin.";
+    renderPeopleOnlyControls(peopleOnlyInput.checked, []);
     return;
   }
 
   statusEl.textContent = "Processing…";
 
-  let records;
-  try {
-    const justgoText = await justgoFile.text();
-    records = parseJustGoCsv(justgoText);
-  } catch (err) {
-    statusEl.textContent = "";
-    renderFatal(err);
-    return;
+  if (!parsed || loadedFile !== justgoFile) {
+    try {
+      const justgoText = await justgoFile.text();
+      parsed = parseJustGoFile(justgoText);
+      loadedFile = justgoFile;
+    } catch (err) {
+      parsed = null;
+      statusEl.textContent = "";
+      renderFatal(err);
+      renderPeopleOnlyControls(false, []);
+      return;
+    }
   }
 
-  const classesConfig = { classes: CANONICAL_CLASSES, competitionYear: selectedRaceYear() };
-  const { rows, errors, warnings } = generateImportRows(records, classesConfig);
+  // FR20: a file with no Classes column can only be imported people-only,
+  // so the checkbox is forced on; otherwise the user may opt in.
+  const peopleOnly = !parsed.hasClassColumn || peopleOnlyInput.checked;
+  renderPeopleOnlyControls(peopleOnly, distinctTicketNames(parsed.records));
+
+  let result;
+  if (peopleOnly) {
+    // FR21: drop records whose ticket the user unticked.
+    const records = parsed.records.filter((r) => !excludedTickets.has(r.ticketName));
+    result = generatePeopleOnlyRows(records, {
+      classes: CANONICAL_CLASSES,
+      competitionYear: selectedRaceYear(),
+      boatType: selectedBoatType(),
+    });
+  } else {
+    const classesConfig = { classes: CANONICAL_CLASSES, competitionYear: selectedRaceYear() };
+    result = generateImportRows(parsed.records, classesConfig);
+  }
+  const { rows, errors, warnings } = result;
 
   renderIssues(errorsEl, errorsListEl, errors);
   renderIssues(warningsEl, warningsListEl, warnings);
@@ -131,6 +187,30 @@ async function run() {
   downloadBtn.disabled = outputRows.length === 0;
   copyBtn.disabled = outputRows.length === 0;
   statusEl.textContent = `${outputRows.length} row${outputRows.length === 1 ? "" : "s"} ready to download.`;
+}
+
+function renderPeopleOnlyControls(peopleOnly, ticketNames) {
+  const forced = Boolean(parsed) && !parsed.hasClassColumn;
+  peopleOnlyInput.disabled = forced;
+  if (forced) peopleOnlyInput.checked = true;
+  peopleOnlyNoteEl.hidden = !forced;
+  peopleOnlySettingsEl.hidden = !peopleOnly;
+
+  ticketListEl.innerHTML = "";
+  if (ticketNames.length === 0) {
+    ticketListEl.textContent = "(no ticket names in this file)";
+    return;
+  }
+  for (const name of ticketNames) {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.value = name;
+    input.checked = !excludedTickets.has(name);
+    label.appendChild(input);
+    label.appendChild(document.createTextNode(` ${name}`));
+    ticketListEl.appendChild(label);
+  }
 }
 
 function clear() {

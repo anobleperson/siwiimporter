@@ -16,6 +16,7 @@ export const JUSTGO_COLUMNS = {
   dob: 3,
   gender: 6,
   country: 10,
+  ticketName: 15,
   organisation: 35,
   classes: 44,
   c2PartnerName: 49,
@@ -51,6 +52,7 @@ export function assertStableHeader(header) {
  * @property {string} dob
  * @property {string} gender
  * @property {string} country
+ * @property {string} ticketName
  * @property {string} organisation
  * @property {string[]} classTokens
  * @property {string} c2PartnerName
@@ -62,13 +64,35 @@ export function assertStableHeader(header) {
  * @returns {JustGoRecord[]}
  */
 export function parseJustGoCsv(text) {
+  return parseJustGoFile(text).records;
+}
+
+/**
+ * Like parseJustGoCsv, but also reports whether the export carries the
+ * class column at all (FR20). Some events' registration forms have no
+ * class question, so the export stops before column 44 — those files can
+ * only be imported in people-only mode.
+ * @param {string} text
+ * @returns {{records: JustGoRecord[], hasClassColumn: boolean}}
+ */
+export function parseJustGoFile(text) {
   const rows = parseCsv(text).filter((row) => !isBlankRow(row));
   if (rows.length === 0) {
     throw new Error("JustGo CSV is empty.");
   }
   const [header, ...dataRows] = rows;
   assertStableHeader(header);
-  return dataRows.map((row, i) => toRecord(row, i + 1));
+  const hasClassColumn = (header[JUSTGO_COLUMNS.classes] ?? "").trim() !== "";
+  return { records: dataRows.map((row, i) => toRecord(row, i + 1)), hasClassColumn };
+}
+
+/**
+ * Distinct non-blank TicketName values, in first-seen order (FR21).
+ * @param {JustGoRecord[]} records
+ * @returns {string[]}
+ */
+export function distinctTicketNames(records) {
+  return [...new Set(records.map((r) => r.ticketName).filter(Boolean))];
 }
 
 function isBlankRow(row) {
@@ -96,6 +120,7 @@ function toRecord(row, sourceRowIndex) {
     dob: cell(JUSTGO_COLUMNS.dob),
     gender: cell(JUSTGO_COLUMNS.gender),
     country: cell(JUSTGO_COLUMNS.country),
+    ticketName: cell(JUSTGO_COLUMNS.ticketName),
     organisation: cell(JUSTGO_COLUMNS.organisation),
     classTokens,
     c2PartnerName: cell(JUSTGO_COLUMNS.c2PartnerName),

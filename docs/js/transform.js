@@ -46,6 +46,8 @@ export const OUTPUT_HEADER = [
  * @property {number|null} categoryAge - age used for the category calculation
  *   (or would have been, for a no-category class); null only if no race year
  *   was available. Used by bibAllocation.js to sort youngest-first.
+ * @property {"M"|"W"|""} [gender] - set by people-only mode (FR20) so bib
+ *   allocation can still group by gender when Class is blank.
  */
 
 /**
@@ -82,6 +84,110 @@ export function generateImportRows(records, classesConfig) {
         processSolo(record, normalized, ctx);
       }
     }
+  }
+
+  return { rows, errors, warnings };
+}
+
+/** Boat types offered in people-only mode (FR20); "" means leave Class blank. */
+export const PEOPLE_ONLY_BOAT_TYPES = ["K1", "C1", "X1"];
+
+/**
+ * People-only mode (FR20): every record becomes exactly one entrant row,
+ * regardless of any class column. The Class is the chosen boat type with a
+ * M/W prefix from Gender (e.g. X1 -> MX1/WX1), or blank when `boatType` is
+ * "". Category is computed as usual when the class has age bands. C2
+ * pairing doesn't apply. Callers filter records by ticket beforehand (FR21).
+ *
+ * @param {import("./justgo.js").JustGoRecord[]} records
+ * @param {{classes: Map<string, import("./categories.js").ClassDef>, competitionYear: number, boatType: string}} config
+ * @returns {{rows: OutputRow[], errors: Issue[], warnings: Issue[]}}
+ */
+export function generatePeopleOnlyRows(records, config) {
+  const rows = [];
+  const errors = [];
+  const warnings = [];
+  const clubAbbreviations = buildScopedAbbreviations(
+    records.flatMap((record) => extractClubIds(record.organisation))
+  );
+  const ctx = { classesConfig: config, rows, errors, warnings, clubAbbreviations };
+  const boatType = normalizeClassToken(config.boatType ?? "");
+
+  for (const record of records) {
+    if (!record.firstName && !record.lastName) continue; // nobody to import
+
+    const letter = genderLetter(record.gender);
+    let classId = "";
+    if (boatType) {
+      if (letter) {
+        classId = letter + boatType;
+      } else {
+        warnings.push(
+          issue(
+            record,
+            "Gender",
+            record.gender,
+            `Unrecognized gender "${record.gender}" (expected Male/Female); Class left blank.`,
+            "warning"
+          )
+        );
+      }
+    }
+
+    const classDef = classId ? config.classes.get(classId) : null;
+    if (classId && !classDef) {
+      errors.push(issue(record, "Class", classId, `Class "${classId}" is not a recognized class.`));
+      continue;
+    }
+    const needsCategory = Boolean(classDef && classDef.categories.length > 0);
+
+    const dob = parseAustralianDate(record.dob);
+    if (!dob) {
+      if (needsCategory) {
+        errors.push(issue(record, "DOB", record.dob, `Unparseable birthdate "${record.dob}".`));
+        continue;
+      }
+      warnings.push(
+        issue(record, "DOB", record.dob, `Unparseable birthdate "${record.dob}"; Birthdate left blank.`, "warning")
+      );
+    }
+
+    const age = dob && config.competitionYear != null ? config.competitionYear - dob.year : null;
+
+    let category = null;
+    if (needsCategory) {
+      if (age == null) {
+        errors.push(issue(record, "Race year", undefined, "No race year was selected."));
+        continue;
+      }
+      category = findCategory(classDef, age);
+      if (!category) {
+        errors.push(issue(record, "Category", String(age), `No category in class "${classId}" covers age ${age}.`));
+        continue;
+      }
+    }
+
+    const noc = countryNameToNoc(record.country);
+    if (record.country && !noc) {
+      warnings.push(
+        issue(record, "Country", record.country, `Country "${record.country}" has no known NOC code; Ctry left blank.`, "warning")
+      );
+    }
+
+    rows.push({
+      familyName: record.lastName,
+      givenName: record.firstName,
+      familyName2: "",
+      givenName2: "",
+      noc: noc ?? "",
+      birthdate: dob ? formatIsoDate(dob) : "",
+      club: resolveClub(record, ctx),
+      classId,
+      category: category ? category.catId : "",
+      categoryAge: age,
+      // Lets bibAllocation.js group by gender even when Class is blank.
+      gender: letter ?? "",
+    });
   }
 
   return { rows, errors, warnings };

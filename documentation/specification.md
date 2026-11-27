@@ -1,6 +1,6 @@
 # SIWI Importer — Specification
 
-Status: reflects the code in the repo as of 2026-08-12 (58/58 tests
+Status: reflects the code in the repo as of 2026-11-28 (69/69 tests
 passing). `clipboardFormat.js` (FR15) is still verified manually only —
 see [§5](#5-testing-strategy).
 
@@ -167,6 +167,10 @@ immediately, like the race-year radios.
   2. **Women** — every row whose `ClassId` starts with `W`.
   3. **Men** — every row whose `ClassId` starts with `M`.
 
+  A row with a blank `ClassId` (people-only mode with no boat type, or an
+  unrecognized gender — see FR20) is grouped by its own `gender` letter
+  instead; if that's blank too, it's passed through unbibbed at the end.
+
   Within the Women and Men groups, rows are sorted youngest-first by the
   age already used for that row's category calculation (`competitionYear −
   birthYear`; for a C2 crew row, this is the older partner's age per FR8),
@@ -197,6 +201,35 @@ immediately, like the race-year radios.
   a C2 crew is written as one combined row. The current behavior is that
   row's Bib reflects the *primary* paddler's bib only; the partner doesn't
   get a bib of their own on that row.
+
+- **FR20 — People-only import.** Some events' registration forms have no
+  class question, so the JustGo export stops before column 44 (no Classes
+  or C2 Partner Name column). In people-only mode every record becomes
+  exactly one entrant row, ignoring any Classes column.
+  - **Switching on.** Automatic when the header has no column 44
+    (`parseJustGoFile` reports `hasClassColumn: false`); the "People-only
+    import" checkbox is then forced on and disabled, with a note saying why.
+    For a file that does have a Classes column, the user can tick the
+    checkbox to force people-only mode.
+  - **Class.** One boat type for the whole file, picked from radios: None,
+    K1, C1, X1 (default X1). The `ClassId` is the gender letter (FR5's
+    Male→M, Female→W) plus the boat type, e.g. `MX1`/`WX1`. **None** leaves
+    Class blank, to be set in Canoe123's Import grid.
+  - **Category.** Computed as in FR7 when the class has categories (K1,
+    C1); blank for X1 and None. An age outside every range is a blocking
+    error, as in FR5.
+  - **Gender.** A blank or unrecognized gender is a **non-blocking warning**;
+    that row is still output with Class (and Category) blank.
+  - **Birthdate.** An unparseable DOB is a blocking error only when a
+    category is needed; otherwise it's a warning and Birthdate is left blank.
+  - A record with both first and last name blank is skipped silently. C2
+    pairing (FR8) doesn't apply. FR9–FR19 apply unchanged; club
+    disambiguation (FR10) is scoped to the records being imported.
+- **FR21 — Ticket filter (people-only mode).** The distinct `TicketName`
+  values (column 15) in the file are listed as checkboxes, all ticked by
+  default. Records whose ticket is unticked are left out (e.g. a
+  non-paddler BBQ ticket). The selection survives changing other options
+  and resets when a new file is chosen.
 
 ### 2.2 Non-functional requirements
 
@@ -254,6 +287,7 @@ test/                      dev-only, not deployed
   noc.test.js
   transform.test.js
   transform.c2.test.js     hand-crafted fixtures (example JustGo file has no C2 usage)
+  peopleOnly.test.js       FR20/FR21 against a synthetic no-Classes-column export
   nameCase.test.js
   forerunners.test.js
   bibAllocation.test.js
@@ -298,13 +332,15 @@ which is what makes them unit-testable under Node.
   produces some empty rows that callers filter). `serializeCsv(rows)`:
   quotes fields containing comma/quote/newline, joins with `\r\n`.
 - **`justgo.js`** — fixed 0-based column-index map (`firstName:0, lastName:1,
-  dob:3, gender:6, country:10, organisation:35, classes:44,
+  dob:3, gender:6, country:10, ticketName:15, organisation:35, classes:44,
   c2PartnerName:49`) — index-based rather than header-name-based, since
   column 44's header text embeds the event's offered classes and changes
   per event. `assertStableHeader(header)` sanity-checks a few known-stable
   early columns (FirstName/LastName/DOB/Gender/Country) by name and throws a
-  clear error if JustGo's layout ever shifts. `parseJustGoCsv(text)` →
-  `JustGoRecord[]`. `parseAustralianDate(d)` parses `D/M/YYYY`, returning
+  clear error if JustGo's layout ever shifts. `parseJustGoFile(text)` →
+  `{records, hasClassColumn}` (FR20); `parseJustGoCsv(text)` returns just the
+  records. `distinctTicketNames(records)` (FR21) lists ticket names in
+  first-seen order. `parseAustralianDate(d)` parses `D/M/YYYY`, returning
   `null` (not throwing) on bad input. `extractClubIds(org)` (FR10) pulls just
   the club IDs out of a `"Name (CLxxxxx)"` list, with no abbreviation lookup
   — used up front to compute the disambiguation scope. `resolveClubField(org,
@@ -349,6 +385,10 @@ which is what makes them unit-testable under Node.
   available, even for classes with no `Category` — see FR19) and exports
   `normalizeName(first, last)`, the same normalized-name key FR8 uses for
   C2 partner lookup, reused by `bibAllocation.js` for per-person dedup.
+  `generatePeopleOnlyRows(records, {classes, competitionYear, boatType})`
+  (FR20) is the people-only counterpart: one row per record, Class from
+  gender + `boatType` (or blank), and each row also carries a `gender` letter
+  so bib allocation can group rows whose Class is blank.
 - **`download.js`** — `triggerDownload(csvText, filename)` via `Blob` +
   temporary `<a>` click.
 - **`clipboardFormat.js`** — `formatClipboardRows(rows)` → tab-delimited,
@@ -456,7 +496,7 @@ resolved.
 ## 5. Testing strategy
 
 `node --test test/*.test.js` (`npm test`), Node's built-in test runner, no
-external devDependencies. 58/58 passing as of this writing.
+external devDependencies. 69/69 passing as of this writing.
 
 | File | Covers |
 |---|---|
@@ -467,6 +507,7 @@ external devDependencies. 58/58 passing as of this writing.
 | `canonicalClasses.test.js` | shape of the built-in table (14 classes; the 4 with 10 categories each; the 10 with none) |
 | `transform.test.js` | full end-to-end against the real example CSV (6 rows, zero errors/warnings), output row shape, unrecognized-class error, out-of-range-age error, no-categories class producing a blank category (not an error), unmapped-country warning, club-abbreviation disambiguation scoped to competing entrants (in-scope clash, out-of-scope clash, non-competing record excluded from scope) |
 | `transform.c2.test.js` | hand-crafted fixtures (the real example file has no C2 usage): valid pair, partner's other solo class still emitted separately, blank/not-found/ambiguous partner name, gender mismatch, missing crew `ClassId` |
+| `peopleOnly.test.js` | FR20/FR21 against the synthetic `examples/Attendees - People Only Kayak Cross Example.csv`: missing-Classes-column detection, ticket names, X1/K1/None class assignment, unrecognized-gender and bad-DOB handling, out-of-range age error, blank-name skip, bib grouping of blank-Class rows by gender |
 | `nameCase.test.js` | `toUpperFamilyCase`/`toTitleGivenCase` on plain and hyphenated/multi-word values, `normalizeRowNames` touching only the four name fields |
 | `forerunners.test.js` | `buildForerunnerRows` shape and order (2 rows, `classId: "FR"`, blank Given Name/Category, `categoryAge: null`) |
 | `bibAllocation.test.js` | forerunner ordering, sorting youngest-first then by name, one shared bib per person across multiple rows, the multiple-of-5 rounding (including off an exact multiple), an empty group not breaking the rounding, no-forerunners/no-women edge cases, and that the returned array is reordered into bib order rather than preserving upload order |
@@ -517,6 +558,14 @@ code.
     on the boundary). Uncheck each independently and confirm the output
     reverts correctly, and that unchecking all three reproduces FR12/FR15
     byte-for-byte.
+6b. Upload `examples/Attendees - People Only Kayak Cross Example.csv`.
+    Confirm the People-only checkbox is ticked and disabled with its note
+    shown, X1 is selected, both tickets are listed and ticked, and the
+    output has 5 rows with `MX1`/`WX1` classes. Untick "Spectator BBQ" and
+    confirm it drops to 4. Pick K1 and confirm categories appear; pick None
+    and confirm Class is blank but bibs still go women then men. Then load
+    the Simple Slalom example again and confirm the checkbox is unticked
+    and enabled, and the output is back to FR12's.
 7. `npm test` passes.
 
 ## 6. Related documents

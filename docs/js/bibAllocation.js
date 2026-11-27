@@ -8,6 +8,8 @@ import { normalizeName } from "./transform.js";
  * match: Forerunners (ClassId "FR"), then Women (ClassId starting "W"),
  * then Men (ClassId starting "M") — this is a start-list feature, so the
  * output order follows bib order rather than preserving upload order. Any
+ * row with a blank ClassId (people-only mode, FR20) is grouped by its
+ * `gender` letter instead. Any
  * row matching none of those three (shouldn't happen with the canonical
  * class list, but not dropped either) is appended at the end, unbibbed.
  *
@@ -24,10 +26,10 @@ import { normalizeName } from "./transform.js";
  */
 export function allocateBibs(rows) {
   const forerunnerRows = rows.filter((row) => row.classId === "FR");
-  const womenRows = sortByAgeThenName(rows.filter((row) => row.classId.startsWith("W")));
-  const menRows = sortByAgeThenName(rows.filter((row) => row.classId.startsWith("M")));
+  const womenRows = sortByAgeThenName(rows.filter((row) => groupLetter(row) === "W"));
+  const menRows = sortByAgeThenName(rows.filter((row) => groupLetter(row) === "M"));
   const otherRows = rows.filter(
-    (row) => row.classId !== "FR" && !row.classId.startsWith("W") && !row.classId.startsWith("M")
+    (row) => row.classId !== "FR" && groupLetter(row) !== "W" && groupLetter(row) !== "M"
   );
 
   const bibByPerson = new Map();
@@ -53,6 +55,14 @@ export function allocateBibs(rows) {
   assignGroup(menRows);
 
   return [...forerunnerRows, ...womenRows, ...menRows, ...otherRows];
+}
+
+// Gender group for a row: the ClassId's first letter, or — when Class was
+// left blank in people-only mode (FR20) — the row's own `gender` letter.
+function groupLetter(row) {
+  if (row.classId === "FR") return "FR";
+  if (row.classId) return row.classId[0];
+  return row.gender ?? "";
 }
 
 function nextGroupStart(highestBib) {
