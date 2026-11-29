@@ -2,10 +2,10 @@
 // Canoe123 import rows. Pure, DOM-free.
 //
 // Design: never early-return on a per-row/per-token problem. Every issue is
-// collected into `errors` (blocking) or `warnings` (non-blocking) so the
-// caller can show the user everything wrong in one pass, per the confirmed
-// "raise an error, don't create the file, explain what field and the
-// issue was" requirement.
+// collected into `errors` (something was left blank or guessed) or
+// `warnings` (minor) so the caller can show everything in one pass. Errors
+// don't block the file: the row is still produced with the problem fields
+// left blank or best-guessed, and the error says which field and why.
 
 import { parseAustralianDate, resolveClubField, extractClubIds } from "./justgo.js";
 import { buildScopedAbbreviations } from "./clubs.js";
@@ -139,42 +139,30 @@ export function generatePeopleOnlyRows(records, config) {
 
     const classDef = classId ? config.classes.get(classId) : null;
     if (classId && !classDef) {
-      errors.push(issue(record, "Class", classId, `Class "${classId}" is not a recognized class.`));
-      continue;
+      errors.push(issue(record, "Class", classId, `Class "${classId}" is not a recognized class; imported with Class left blank.`));
+      classId = "";
     }
-    const needsCategory = Boolean(classDef && classDef.categories.length > 0);
 
     const dob = parseAustralianDate(record.dob);
     if (!dob) {
+      const needsCategory = Boolean(classDef && classDef.categories.length > 0);
+      const message = `Unparseable birthdate "${record.dob}"; Birthdate left blank.`;
       if (needsCategory) {
-        errors.push(issue(record, "DOB", record.dob, `Unparseable birthdate "${record.dob}".`));
-        continue;
+        errors.push(issue(record, "DOB", record.dob, message.replace("Birthdate left", "Birthdate and Category left")));
+      } else {
+        warnings.push(issue(record, "DOB", record.dob, message, "warning"));
       }
-      warnings.push(
-        issue(record, "DOB", record.dob, `Unparseable birthdate "${record.dob}"; Birthdate left blank.`, "warning")
-      );
     }
 
     const age = dob && config.competitionYear != null ? config.competitionYear - dob.year : null;
-
-    let category = null;
-    if (needsCategory) {
-      if (age == null) {
-        errors.push(issue(record, "Race year", undefined, "No race year was selected."));
-        continue;
-      }
-      category = findCategory(classDef, age);
-      if (!category) {
-        errors.push(issue(record, "Category", String(age), `No category in class "${classId}" covers age ${age}.`));
-        continue;
-      }
-    }
+    let category = classId ? resolveCategory(record, classId, classDef, age, Boolean(dob), errors) : null;
 
     if (config.splitKayakCrossU15 && KAYAK_CROSS_SPLIT.has(classId)) {
-      const split = splitKayakCross(record, classId, age, errors);
-      if (!split) continue;
-      classId = split.classId;
-      category = { catId: split.catId };
+      const split = splitKayakCross(record, classId, age, Boolean(dob), errors);
+      if (split) {
+        classId = split.classId;
+        category = { catId: split.catId };
+      }
     }
 
     const noc = countryNameToNoc(record.country);
@@ -284,65 +272,51 @@ export function buildNameIndex(records) {
   return index;
 }
 
+// Every problem below is reported as an error, but the row is still
+// produced with whatever could be worked out (problem fields left blank),
+// so one bad entry never stops the rest of the file being downloaded.
+
 function processSolo(record, classToken, ctx) {
+  const { errors } = ctx;
   const letter = genderLetter(record.gender);
-  if (!letter) {
-    ctx.errors.push(
-      issue(record, "Gender", record.gender, `Unrecognized gender "${record.gender}" (expected Male/Female).`)
+  let classId = "";
+  if (letter) {
+    classId = letter + classToken;
+  } else {
+    errors.push(
+      issue(record, "Gender", record.gender, `Unrecognized gender "${record.gender}" (expected Male/Female); imported with Class left blank.`)
     );
-    return;
   }
 
-  const classId = letter + classToken;
-  const classDef = ctx.classesConfig.classes.get(classId);
-  if (!classDef) {
-    ctx.errors.push(issue(record, "Class", classId, `Class "${classId}" is not a recognized class.`));
-    return;
+  const classDef = classId ? ctx.classesConfig.classes.get(classId) : null;
+  if (classId && !classDef) {
+    errors.push(issue(record, "Class", classId, `Class "${classId}" is not a recognized class; imported with Class left blank.`));
+    classId = "";
   }
 
   const dob = parseAustralianDate(record.dob);
   if (!dob) {
-    ctx.errors.push(issue(record, "DOB", record.dob, `Unparseable birthdate "${record.dob}".`));
-    return;
+    errors.push(
+      issue(record, "DOB", record.dob, `Unparseable birthdate "${record.dob}"; imported with Birthdate and Category left blank.`)
+    );
   }
 
   // Computed whenever a race year is available, even for classes with no
   // categories — bibAllocation.js (FR19) sorts youngest-first using this,
   // not just the category id, since not every class has one.
-  const age = ctx.classesConfig.competitionYear == null ? null : ctx.classesConfig.competitionYear - dob.year;
+  const competitionYear = ctx.classesConfig.competitionYear;
+  const age = dob && competitionYear != null ? competitionYear - dob.year : null;
 
   // Some classes (e.g. team/forerunner/mixed-double classes) have no
-  // categories defined at all — there's nothing to compute an age bracket
-  // against, so those paddlers simply get no category, not an error.
-  let category = null;
-  if (classDef.categories.length > 0) {
-    if (age == null) {
-      ctx.errors.push(issue(record, "Race year", undefined, "No race year was selected."));
-      return;
-    }
+  // categories defined at all — those paddlers simply get no category.
+  let category = classId ? resolveCategory(record, classId, classDef, age, Boolean(dob), errors) : null;
 
-    category = findCategory(classDef, age);
-    if (!category) {
-      ctx.errors.push(
-        issue(record, "Category", String(age), `No category in class "${classId}" covers age ${age}.`)
-      );
-      return;
-    }
-  }
-
-  let outClassId = classId;
   if (ctx.classesConfig.splitKayakCrossU15 && KAYAK_CROSS_SPLIT.has(classId)) {
-    const split = splitKayakCross(record, classId, age, ctx.errors);
-    if (!split) return;
-    outClassId = split.classId;
-    category = { catId: split.catId };
-  }
-
-  const noc = countryNameToNoc(record.country);
-  if (record.country && !noc) {
-    ctx.warnings.push(
-      issue(record, "Country", record.country, `Country "${record.country}" has no known NOC code; Ctry left blank.`, "warning")
-    );
+    const split = splitKayakCross(record, classId, age, Boolean(dob), errors);
+    if (split) {
+      classId = split.classId;
+      category = { catId: split.catId };
+    }
   }
 
   ctx.rows.push({
@@ -350,10 +324,10 @@ function processSolo(record, classToken, ctx) {
     givenName: record.firstName,
     familyName2: "",
     givenName2: "",
-    noc: noc ?? "",
-    birthdate: formatIsoDate(dob),
+    noc: resolveNoc(record, ctx),
+    birthdate: dob ? formatIsoDate(dob) : "",
     club: resolveClub(record, ctx),
-    classId: outClassId,
+    classId,
     category: category ? category.catId : "",
     categoryAge: age,
   });
@@ -361,107 +335,85 @@ function processSolo(record, classToken, ctx) {
 
 function processC2(record, nameIndex, consumedC2, ctx) {
   if (consumedC2.has(record)) return; // already paired via a partner's row
+  const { errors } = ctx;
 
-  const partnerNameRaw = record.c2PartnerName;
+  // Find the partner. If that fails, the row is still imported with the
+  // partner name exactly as typed in the 2nd name columns.
+  const partnerNameRaw = (record.c2PartnerName ?? "").trim();
+  let partner = null;
+  let partnerProblem = null; // [field value, message start]
   if (!partnerNameRaw) {
-    ctx.errors.push(
-      issue(record, "C2 Partner Name", undefined, "C2 class selected but no partner name was given.")
-    );
-    return;
-  }
-
-  const key = partnerNameRaw.trim().toLowerCase().replace(/\s+/g, " ");
-  const candidates = (nameIndex.get(key) ?? []).filter((r) => r !== record);
-
-  if (candidates.length === 0) {
-    ctx.errors.push(
-      issue(record, "C2 Partner Name", partnerNameRaw, `C2 partner "${partnerNameRaw}" was not found among the entries.`)
-    );
-    return;
-  }
-  if (candidates.length > 1) {
-    ctx.errors.push(
-      issue(
-        record,
-        "C2 Partner Name",
-        partnerNameRaw,
-        `C2 partner name "${partnerNameRaw}" matches multiple entries; cannot determine which one.`
-      )
-    );
-    return;
-  }
-
-  const partner = candidates[0];
-  if (consumedC2.has(partner)) {
-    ctx.errors.push(
-      issue(record, "C2 Partner Name", partnerNameRaw, `C2 partner "${partnerNameRaw}" is already paired with someone else.`)
-    );
-    return;
+    partnerProblem = [undefined, "C2 class selected but no partner name was given"];
+  } else {
+    const key = partnerNameRaw.toLowerCase().replace(/\s+/g, " ");
+    const candidates = (nameIndex.get(key) ?? []).filter((r) => r !== record);
+    if (candidates.length === 0) {
+      partnerProblem = [partnerNameRaw, `C2 partner "${partnerNameRaw}" was not found among the entries`];
+    } else if (candidates.length > 1) {
+      partnerProblem = [partnerNameRaw, `C2 partner name "${partnerNameRaw}" matches multiple entries; cannot determine which one`];
+    } else if (consumedC2.has(candidates[0])) {
+      partnerProblem = [partnerNameRaw, `C2 partner "${partnerNameRaw}" is already paired with someone else`];
+    } else {
+      partner = candidates[0];
+    }
   }
 
   const letter = genderLetter(record.gender);
   if (!letter) {
-    ctx.errors.push(
-      issue(record, "Gender", record.gender, `Unrecognized gender "${record.gender}" (expected Male/Female).`)
+    errors.push(
+      issue(record, "Gender", record.gender, `Unrecognized gender "${record.gender}" (expected Male/Female); imported with Class left blank.`)
     );
-    return;
   }
-  const partnerLetter = genderLetter(partner.gender);
-  if (!partnerLetter) {
-    ctx.errors.push(
-      issue(partner, "Gender", partner.gender, `Unrecognized gender "${partner.gender}" (expected Male/Female).`)
+  const partnerLetter = partner ? genderLetter(partner.gender) : null;
+  if (partner && !partnerLetter) {
+    errors.push(
+      issue(partner, "Gender", partner.gender, `Unrecognized gender "${partner.gender}" (expected Male/Female); crew imported with Class left blank.`)
     );
-    return;
   }
 
-  // Same-gender crews race MC2/WC2; mixed crews race XC2.
-  const crewClassId = letter === partnerLetter ? letter + "C2" : "XC2";
-  const classDef = ctx.classesConfig.classes.get(crewClassId);
-  if (!classDef) {
-    ctx.errors.push(issue(record, "Class", crewClassId, `Class "${crewClassId}" is not a recognized class.`));
-    return;
+  // Same-gender crews race MC2/WC2; mixed crews race XC2. With no partner
+  // to go on, assume a same-gender crew.
+  let crewClassId = "";
+  if (letter && partner && partnerLetter) crewClassId = letter === partnerLetter ? letter + "C2" : "XC2";
+  else if (letter && !partner) crewClassId = letter + "C2";
+
+  if (partnerProblem) {
+    const how = partnerNameRaw ? `imported with the partner name as given` : `imported without a partner`;
+    const cls = crewClassId ? ` and Class ${crewClassId} (assumes a same-gender crew)` : "";
+    errors.push(issue(record, "C2 Partner Name", partnerProblem[0], `${partnerProblem[1]}; ${how}${cls}.`));
+  }
+
+  const classDef = crewClassId ? ctx.classesConfig.classes.get(crewClassId) : null;
+  if (crewClassId && !classDef) {
+    errors.push(issue(record, "Class", crewClassId, `Class "${crewClassId}" is not a recognized class; imported with Class left blank.`));
+    crewClassId = "";
   }
 
   const dobA = parseAustralianDate(record.dob);
   if (!dobA) {
-    ctx.errors.push(issue(record, "DOB", record.dob, `Unparseable birthdate "${record.dob}".`));
-    return;
+    errors.push(issue(record, "DOB", record.dob, `Unparseable birthdate "${record.dob}"; imported with Birthdate left blank.`));
   }
-  const dobB = parseAustralianDate(partner.dob);
-  if (!dobB) {
-    ctx.errors.push(issue(partner, "DOB", partner.dob, `Unparseable birthdate "${partner.dob}".`));
-    return;
+  const dobB = partner ? parseAustralianDate(partner.dob) : null;
+  if (partner && !dobB) {
+    errors.push(issue(partner, "DOB", partner.dob, `Unparseable birthdate "${partner.dob}"; crew age worked out from the other paddler only.`));
   }
 
-  // Computed whenever a race year is available, even for classes with no
-  // categories — see the matching comment in processSolo.
-  const olderBirthYear = Math.min(dobA.year, dobB.year);
-  const age = ctx.classesConfig.competitionYear == null ? null : ctx.classesConfig.competitionYear - olderBirthYear;
+  // The older paddler sets the crew's age. Computed whenever a race year
+  // is available — see the matching comment in processSolo.
+  const birthYears = [dobA, dobB].filter(Boolean).map((d) => d.year);
+  const competitionYear = ctx.classesConfig.competitionYear;
+  const age = birthYears.length > 0 && competitionYear != null ? competitionYear - Math.min(...birthYears) : null;
 
-  // As with solo classes, a crew class with no categories defined (e.g.
-  // Mixed C2 in the canonical set) simply has no category, not an error.
-  let category = null;
-  if (classDef.categories.length > 0) {
-    if (age == null) {
-      ctx.errors.push(issue(record, "Race year", undefined, "No race year was selected."));
-      return;
-    }
-
-    category = findCategory(classDef, age);
-    if (!category) {
-      ctx.errors.push(
-        issue(record, "Category", String(age), `No category in class "${crewClassId}" covers age ${age}.`)
-      );
-      return;
-    }
-  }
+  const category = crewClassId
+    ? resolveCategory(record, crewClassId, classDef, age, birthYears.length > 0, errors)
+    : null;
 
   consumedC2.add(record);
-  consumedC2.add(partner);
+  if (partner) consumedC2.add(partner);
 
   // The partner named someone else as *their* C2 partner — paired anyway
   // (first come, first served) but worth a check.
-  if (partner.c2PartnerName && normalizeName(partner.c2PartnerName, "") !== normalizeName(record.firstName, record.lastName)) {
+  if (partner && partner.c2PartnerName && normalizeName(partner.c2PartnerName, "") !== normalizeName(record.firstName, record.lastName)) {
     ctx.warnings.push(
       issue(
         partner,
@@ -473,20 +425,16 @@ function processC2(record, nameIndex, consumedC2, ctx) {
     );
   }
 
-  const noc = countryNameToNoc(record.country);
-  if (record.country && !noc) {
-    ctx.warnings.push(
-      issue(record, "Country", record.country, `Country "${record.country}" has no known NOC code; Ctry left blank.`, "warning")
-    );
-  }
+  // Unmatched partner: first word as given name, the rest as family name.
+  const [typedGiven = "", ...typedFamily] = partnerNameRaw ? partnerNameRaw.split(/\s+/) : [];
 
   ctx.rows.push({
     familyName: record.lastName,
     givenName: record.firstName,
-    familyName2: partner.lastName,
-    givenName2: partner.firstName,
-    noc: noc ?? "",
-    birthdate: formatIsoDate(dobA),
+    familyName2: partner ? partner.lastName : typedFamily.join(" "),
+    givenName2: partner ? partner.firstName : typedGiven,
+    noc: resolveNoc(record, ctx),
+    birthdate: dobA ? formatIsoDate(dobA) : "",
     club: resolveClub(record, ctx),
     classId: crewClassId,
     category: category ? category.catId : "",
@@ -495,17 +443,51 @@ function processC2(record, nameIndex, consumedC2, ctx) {
 }
 
 /**
- * Kayak Cross U15/Open split: picks the U15 or Open class (and its single
- * category) by age in the race year. Returns null after recording an error
- * when there's no age to go on.
+ * Category for a class with age bands, or null (with an error recorded
+ * when one was expected but couldn't be worked out). A missing birthdate
+ * has already been reported by the caller.
  */
-function splitKayakCross(record, classId, age, errors) {
+function resolveCategory(record, classId, classDef, age, haveDob, errors) {
+  if (!classDef || classDef.categories.length === 0 || !haveDob) return null;
   if (age == null) {
-    errors.push(issue(record, "Race year", undefined, "No race year was selected (needed to split Kayak Cross into U15/Open)."));
+    errors.push(issue(record, "Race year", undefined, "No race year was selected; imported with Category left blank."));
+    return null;
+  }
+  const category = findCategory(classDef, age);
+  if (!category) {
+    errors.push(
+      issue(record, "Category", String(age), `No category in class "${classId}" covers age ${age}; imported with Category left blank.`)
+    );
+  }
+  return category;
+}
+
+/**
+ * Kayak Cross U15/Open split: picks the U15 or Open class (and its single
+ * category) by age in the race year. Returns null when there's no age to
+ * go on, leaving the paddler in the unsplit class with no category.
+ */
+function splitKayakCross(record, classId, age, haveDob, errors) {
+  if (age == null) {
+    if (haveDob) {
+      errors.push(
+        issue(record, "Race year", undefined, `No race year was selected (needed to split Kayak Cross into U15/Open); imported as ${classId} with Category left blank.`)
+      );
+    }
     return null;
   }
   const split = KAYAK_CROSS_SPLIT.get(classId);
   return age <= KAYAK_CROSS_U15_MAX_AGE ? split.u15 : split.open;
+}
+
+function resolveNoc(record, ctx) {
+  const noc = countryNameToNoc(record.country);
+  if (record.country && !noc) {
+    ctx.warnings.push(
+      issue(record, "Country", record.country, `Country "${record.country}" has no known NOC code; Ctry left blank.`, "warning")
+    );
+  }
+  return noc ?? "";
 }
 
 function resolveClub(record, ctx) {

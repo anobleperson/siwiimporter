@@ -160,16 +160,6 @@ async function run() {
   renderIssues(errorsEl, errorsListEl, errors);
   renderIssues(warningsEl, warningsListEl, warnings);
 
-  if (errors.length > 0) {
-    renderPreview(rows, false);
-    statusEl.textContent = `${errors.length} error${errors.length === 1 ? "" : "s"} found — fix these in your JustGo CSV and re-upload.`;
-    downloadBtn.disabled = true;
-    copyBtn.disabled = true;
-    latestCsvText = "";
-    latestClipboardText = "";
-    return;
-  }
-
   // Optional output features (FR17-19): Forerunner rows first (so bib
   // allocation sees them), then bib numbers, then name-casing last so it
   // doesn't affect sorting/grouping upstream of it.
@@ -193,7 +183,11 @@ async function run() {
   latestClipboardText = formatClipboardRows(outputRows);
   downloadBtn.disabled = outputRows.length === 0;
   copyBtn.disabled = outputRows.length === 0;
-  statusEl.textContent = `${outputRows.length} row${outputRows.length === 1 ? "" : "s"} ready to download.`;
+  const ready = `${outputRows.length} row${outputRows.length === 1 ? "" : "s"} ready to download.`;
+  statusEl.textContent =
+    errors.length > 0
+      ? `${ready} ${errors.length} row problem${errors.length === 1 ? "" : "s"} below — those rows are included with the problem fields filled in as best as possible; check them in Canoe123.`
+      : ready;
 }
 
 function renderPeopleOnlyControls(peopleOnly, ticketNames) {

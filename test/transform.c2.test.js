@@ -99,23 +99,31 @@ test("partner's other solo class still emitted; pair not duplicated", () => {
   assert.equal(k1Rows[0].familyName, "Brown");
 });
 
-test("blank partner name is a blocking error", () => {
+test("blank partner name is an error, but the paddler is still imported without a partner", () => {
   const alice = record({ classTokens: ["C2"], c2PartnerName: "" });
   const { rows, errors } = generateImportRows([alice], siwiConfigWithC2());
-  assert.equal(rows.length, 0);
+  assert.equal(rows.length, 1);
+  assert.deepEqual([rows[0].classId, rows[0].givenName2, rows[0].familyName2], ["MC2", "", ""]);
   assert.equal(errors.length, 1);
-  assert.match(errors[0].message, /no partner name/);
+  assert.match(errors[0].message, /no partner name.*imported without a partner/);
 });
 
-test("partner not found is a blocking error", () => {
+test("partner not found is an error, but the crew is imported with the name as typed", () => {
   const alice = record({ classTokens: ["C2"], c2PartnerName: "Nobody Here" });
   const { rows, errors } = generateImportRows([alice], siwiConfigWithC2());
-  assert.equal(rows.length, 0);
+  assert.equal(rows.length, 1);
+  assert.deepEqual([rows[0].classId, rows[0].givenName2, rows[0].familyName2], ["MC2", "Nobody", "Here"]);
   assert.equal(errors.length, 1);
-  assert.match(errors[0].message, /not found/);
+  assert.match(errors[0].message, /not found.*partner name as given.*same-gender/);
 });
 
-test("ambiguous partner match (duplicate name in roster) is a blocking error", () => {
+test("a partner typed as a first name only goes in the 2nd given name", () => {
+  const alice = record({ classTokens: ["C2"], c2PartnerName: "Nia" });
+  const { rows } = generateImportRows([alice], siwiConfigWithC2());
+  assert.deepEqual([rows[0].givenName2, rows[0].familyName2], ["Nia", ""]);
+});
+
+test("ambiguous partner match (duplicate name in roster) is an error; crew imported with the name as typed", () => {
   const alice = record({
     firstName: "Alice",
     lastName: "Anderson",
@@ -127,7 +135,8 @@ test("ambiguous partner match (duplicate name in roster) is a blocking error", (
   const beth2 = record({ firstName: "Beth", lastName: "Brown", sourceRowIndex: 3 });
 
   const { rows, errors } = generateImportRows([alice, beth1, beth2], siwiConfigWithC2());
-  assert.equal(rows.length, 0);
+  assert.equal(rows.length, 1);
+  assert.deepEqual([rows[0].givenName2, rows[0].familyName2], ["Beth", "Brown"]);
   assert.equal(errors.length, 1);
   assert.match(errors[0].message, /multiple entries/);
 });
@@ -172,7 +181,7 @@ test("partner who named someone else is still paired, with a warning", () => {
   assert.match(warnings[0].message, /named "Jo Jones"/);
 });
 
-test("missing crew ClassId in the project is a blocking error", () => {
+test("missing crew ClassId in the project is an error; crew imported with Class blank", () => {
   const alice = record({
     firstName: "Alice",
     lastName: "Anderson",
@@ -190,8 +199,9 @@ test("missing crew ClassId in the project is a blocking error", () => {
   const siwiConfig = { classes: new Map(), competitionYear: 2025 }; // no MC2 defined
 
   const { rows, errors } = generateImportRows([alice, beth], siwiConfig);
-  assert.equal(rows.length, 0);
-  // Same root cause surfaced once per person, as above.
-  assert.equal(errors.length, 2);
-  assert.ok(errors.every((e) => /not a recognized class/.test(e.message)));
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].classId, "");
+  assert.equal(rows[0].givenName2, "Beth");
+  assert.equal(errors.length, 1);
+  assert.match(errors[0].message, /not a recognized class/);
 });

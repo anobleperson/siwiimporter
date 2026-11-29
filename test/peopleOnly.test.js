@@ -108,7 +108,7 @@ test("bad DOB: error when a category is needed, warning otherwise", () => {
   const k1 = generatePeopleOnlyRows([record({ dob: "not a date" })], config("K1"));
   assert.equal(k1.errors.length, 1);
   assert.equal(k1.errors[0].field, "DOB");
-  assert.equal(k1.rows.length, 0);
+  assert.deepEqual([k1.rows[0].classId, k1.rows[0].birthdate, k1.rows[0].category], ["MK1", "", ""]);
 
   const x1 = generatePeopleOnlyRows([record({ dob: "not a date" })], config("X1"));
   assert.deepEqual(x1.errors, []);
@@ -117,10 +117,10 @@ test("bad DOB: error when a category is needed, warning otherwise", () => {
   assert.equal(x1.rows[0].categoryAge, null);
 });
 
-test("K1 age outside every category is a blocking error", () => {
+test("K1 age outside every category is an error but the row is still imported", () => {
   const { errors, rows } = generatePeopleOnlyRows([record({ dob: "1/1/1900" })], config("K1"));
   assert.equal(errors[0].field, "Category");
-  assert.equal(rows.length, 0);
+  assert.deepEqual([rows[0].classId, rows[0].category], ["MK1", ""]);
 });
 
 test("records with no name are skipped", () => {

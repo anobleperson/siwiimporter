@@ -108,6 +108,6 @@ test("Kayak Cross split needs a race year", () => {
     splitKayakCrossU15: true,
     competitionYear: null,
   });
-  assert.equal(rows.length, 0);
+  assert.deepEqual([rows[0].classId, rows[0].category], ["MX1", ""]);
   assert.match(errors[0].message, /U15\/Open/);
 });

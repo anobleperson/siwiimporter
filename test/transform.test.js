@@ -67,7 +67,7 @@ test("output rows serialize with the expected 9-column shape", () => {
   }
 });
 
-test("a class not in the known class list produces a blocking error, not a crash", () => {
+test("a class not in the known class list produces an error and a row with Class blank, not a crash", () => {
   const records = [
     {
       firstName: "Test",
@@ -84,13 +84,14 @@ test("a class not in the known class list produces a blocking error, not a crash
   const classesConfig = { classes: new Map(), competitionYear: 2025 };
 
   const { rows, errors } = generateImportRows(records, classesConfig);
-  assert.equal(rows.length, 0);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].classId, "");
   assert.equal(errors.length, 1);
   assert.equal(errors[0].severity, "error");
   assert.match(errors[0].message, /not a recognized class/);
 });
 
-test("an age with no matching category produces a blocking error", () => {
+test("an age with no matching category produces an error and a row with Category blank", () => {
   const records = [
     {
       firstName: "Test",
@@ -110,7 +111,8 @@ test("an age with no matching category produces a blocking error", () => {
   };
 
   const { rows, errors } = generateImportRows(records, classesConfig);
-  assert.equal(rows.length, 0);
+  assert.equal(rows.length, 1);
+  assert.deepEqual([rows[0].classId, rows[0].category], ["MK1", ""]);
   assert.equal(errors.length, 1);
   assert.match(errors[0].message, /No category/);
 });
