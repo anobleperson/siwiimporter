@@ -16,6 +16,7 @@ const normalizeNamesInput = document.getElementById("normalize-names");
 const forerunnerInput = document.getElementById("forerunner");
 const allocateBibsInput = document.getElementById("allocate-bibs");
 const peopleOnlyInput = document.getElementById("people-only");
+const splitKayakCrossInput = document.getElementById("split-kayak-cross");
 const peopleOnlyNoteEl = document.getElementById("people-only-note");
 const peopleOnlySettingsEl = document.getElementById("people-only-settings");
 const boatTypeInputs = document.querySelectorAll('input[name="boat-type"]');
@@ -77,6 +78,7 @@ for (const input of yearInputs) {
 normalizeNamesInput.addEventListener("change", run);
 forerunnerInput.addEventListener("change", run);
 allocateBibsInput.addEventListener("change", run);
+splitKayakCrossInput.addEventListener("change", run);
 downloadBtn.addEventListener("click", () => {
   triggerDownload(latestCsvText, "siwi-import.csv");
 });
@@ -143,9 +145,14 @@ async function run() {
       classes: CANONICAL_CLASSES,
       competitionYear: selectedRaceYear(),
       boatType: selectedBoatType(),
+      splitKayakCrossU15: splitKayakCrossInput.checked,
     });
   } else {
-    const classesConfig = { classes: CANONICAL_CLASSES, competitionYear: selectedRaceYear() };
+    const classesConfig = {
+      classes: CANONICAL_CLASSES,
+      competitionYear: selectedRaceYear(),
+      splitKayakCrossU15: splitKayakCrossInput.checked,
+    };
     result = generateImportRows(parsed.records, classesConfig);
   }
   const { rows, errors, warnings } = result;

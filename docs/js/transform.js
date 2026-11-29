@@ -10,6 +10,7 @@
 import { parseAustralianDate, resolveClubField, extractClubIds } from "./justgo.js";
 import { buildScopedAbbreviations } from "./clubs.js";
 import { findCategory } from "./categories.js";
+import { KAYAK_CROSS_SPLIT, KAYAK_CROSS_U15_MAX_AGE } from "./canonicalClasses.js";
 import { countryNameToNoc } from "./noc.js";
 
 export const OUTPUT_HEADER = [
@@ -52,7 +53,7 @@ export const OUTPUT_HEADER = [
 
 /**
  * @param {import("./justgo.js").JustGoRecord[]} records
- * @param {{classes: Map<string, import("./categories.js").ClassDef>, competitionYear: number}} classesConfig
+ * @param {{classes: Map<string, import("./categories.js").ClassDef>, competitionYear: number, splitKayakCrossU15?: boolean}} classesConfig
  * @returns {{rows: OutputRow[], errors: Issue[], warnings: Issue[]}}
  */
 export function generateImportRows(records, classesConfig) {
@@ -102,7 +103,7 @@ export const PEOPLE_ONLY_BOAT_TYPES = ["K1", "C1", "X1"];
  * pairing doesn't apply. Callers filter records by ticket beforehand (FR21).
  *
  * @param {import("./justgo.js").JustGoRecord[]} records
- * @param {{classes: Map<string, import("./categories.js").ClassDef>, competitionYear: number, boatType: string}} config
+ * @param {{classes: Map<string, import("./categories.js").ClassDef>, competitionYear: number, boatType: string, splitKayakCrossU15?: boolean}} config
  * @returns {{rows: OutputRow[], errors: Issue[], warnings: Issue[]}}
  */
 export function generatePeopleOnlyRows(records, config) {
@@ -167,6 +168,13 @@ export function generatePeopleOnlyRows(records, config) {
         errors.push(issue(record, "Category", String(age), `No category in class "${classId}" covers age ${age}.`));
         continue;
       }
+    }
+
+    if (config.splitKayakCrossU15 && KAYAK_CROSS_SPLIT.has(classId)) {
+      const split = splitKayakCross(record, classId, age, errors);
+      if (!split) continue;
+      classId = split.classId;
+      category = { catId: split.catId };
     }
 
     const noc = countryNameToNoc(record.country);
@@ -322,6 +330,14 @@ function processSolo(record, classToken, ctx) {
     }
   }
 
+  let outClassId = classId;
+  if (ctx.classesConfig.splitKayakCrossU15 && KAYAK_CROSS_SPLIT.has(classId)) {
+    const split = splitKayakCross(record, classId, age, ctx.errors);
+    if (!split) return;
+    outClassId = split.classId;
+    category = { catId: split.catId };
+  }
+
   const noc = countryNameToNoc(record.country);
   if (record.country && !noc) {
     ctx.warnings.push(
@@ -337,7 +353,7 @@ function processSolo(record, classToken, ctx) {
     noc: noc ?? "",
     birthdate: formatIsoDate(dob),
     club: resolveClub(record, ctx),
-    classId,
+    classId: outClassId,
     category: category ? category.catId : "",
     categoryAge: age,
   });
@@ -476,6 +492,20 @@ function processC2(record, nameIndex, consumedC2, ctx) {
     category: category ? category.catId : "",
     categoryAge: age,
   });
+}
+
+/**
+ * Kayak Cross U15/Open split: picks the U15 or Open class (and its single
+ * category) by age in the race year. Returns null after recording an error
+ * when there's no age to go on.
+ */
+function splitKayakCross(record, classId, age, errors) {
+  if (age == null) {
+    errors.push(issue(record, "Race year", undefined, "No race year was selected (needed to split Kayak Cross into U15/Open)."));
+    return null;
+  }
+  const split = KAYAK_CROSS_SPLIT.get(classId);
+  return age <= KAYAK_CROSS_U15_MAX_AGE ? split.u15 : split.open;
 }
 
 function resolveClub(record, ctx) {

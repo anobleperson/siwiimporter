@@ -35,3 +35,15 @@ const ENTRIES = [
 ];
 
 export const CANONICAL_CLASSES = new Map(ENTRIES);
+
+// Kayak Cross U15/Open split (Tasmanian Open State Championships template).
+// Opt-in from the UI because other templates only have MX1/WX1. Paddlers
+// aged 15 or under in the race year go to the U15 class; everyone else goes
+// to Open. Ids and age bands match docs/templates/TasmanianOpenStateChampionships.tpl.
+export const KAYAK_CROSS_U15_MAX_AGE = 15;
+
+/** @type {Map<string, {u15: {classId: string, catId: string}, open: {classId: string, catId: string}}>} */
+export const KAYAK_CROSS_SPLIT = new Map([
+  ["MX1", { u15: { classId: "MX1U15", catId: "MX1U15" }, open: { classId: "MX1", catId: "MX1OPN" } }],
+  ["WX1", { u15: { classId: "WX1U15", catId: "WX1U15" }, open: { classId: "WX1", catId: "WX1OPN" } }],
+]);

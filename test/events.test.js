@@ -29,9 +29,9 @@ const STATE_CHAMPS_HEADER = header([
   "Champs - Club:K1 Team Members Name (2) - If applicable:",
 ]);
 
-function run(rows) {
+function run(rows, options = {}) {
   const records = parseJustGoCsv(toCsv([STATE_CHAMPS_HEADER, ...rows]));
-  return generateImportRows(records, { classes: CANONICAL_CLASSES, competitionYear: 2026 });
+  return generateImportRows(records, { classes: CANONICAL_CLASSES, competitionYear: 2026, ...options });
 }
 
 test("C2 partner column is found by header text, not a fixed position", () => {
@@ -73,4 +73,41 @@ test("team events are skipped with a warning listing the given team members", ()
   assert.equal(warnings.length, 2);
   assert.match(warnings[0].message, /"K1 Teams Event" not imported.*"Bo Baker", "TBC"/);
   assert.match(warnings[1].message, /"C1 Teams Event" not imported/);
+});
+
+test("Kayak Cross U15/Open split: 15 and under to U15, 16 and over to Open", () => {
+  const { rows, errors } = run(
+    [
+      row("Al", "Able", "1/1/2011", "Male", "K1|Kayak Cross", ["", "", ""]), // 15
+      row("Bo", "Baker", "31/12/2010", "Male", "Kayak Cross", ["", "", ""]), // 16
+      row("Cy", "Cole", "1/1/2014", "Female", "Kayak Cross", ["", "", ""]), // 12
+      row("Di", "Dunn", "1/1/1990", "Female", "Kayak Cross", ["", "", ""]), // 36
+    ],
+    { splitKayakCrossU15: true }
+  );
+  assert.deepEqual(errors, []);
+  assert.deepEqual(
+    rows.map((r) => [r.givenName, r.classId, r.category]),
+    [
+      ["Al", "MK1", "MK1U16"],
+      ["Al", "MX1U15", "MX1U15"],
+      ["Bo", "MX1", "MX1OPN"],
+      ["Cy", "WX1U15", "WX1U15"],
+      ["Di", "WX1", "WX1OPN"],
+    ]
+  );
+});
+
+test("Kayak Cross split is off by default (other templates only have MX1/WX1)", () => {
+  const { rows } = run([row("Al", "Able", "1/1/2014", "Male", "Kayak Cross", ["", "", ""])]);
+  assert.deepEqual([rows[0].classId, rows[0].category], ["MX1", ""]);
+});
+
+test("Kayak Cross split needs a race year", () => {
+  const { rows, errors } = run([row("Al", "Able", "1/1/2014", "Male", "Kayak Cross", ["", "", ""])], {
+    splitKayakCrossU15: true,
+    competitionYear: null,
+  });
+  assert.equal(rows.length, 0);
+  assert.match(errors[0].message, /U15\/Open/);
 });

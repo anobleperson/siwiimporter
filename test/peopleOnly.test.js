@@ -149,3 +149,19 @@ test("bib allocation groups blank-Class rows by gender, women first", () => {
     ]
   );
 });
+
+test("X1 with the Kayak Cross U15/Open split", () => {
+  const records = [
+    record({ firstName: "A", dob: "1/1/2011", gender: "Male" }), // 15
+    record({ firstName: "B", dob: "1/1/2000", gender: "Female" }), // 26
+  ];
+  const { rows, errors } = generatePeopleOnlyRows(records, { ...config("X1"), splitKayakCrossU15: true });
+  assert.deepEqual(errors, []);
+  assert.deepEqual(
+    rows.map((r) => [r.givenName, r.classId, r.category]),
+    [
+      ["A", "MX1U15", "MX1U15"],
+      ["B", "WX1", "WX1OPN"],
+    ]
+  );
+});
