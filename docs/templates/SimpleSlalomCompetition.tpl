@@ -306,6 +306,16 @@
     </Categories>
   </Classes>
   <Classes>
+    <ClassId>MWC</ClassId>
+    <Class>Men's Wildwater</Class>
+    <LongTitle>Men's Wildwater</LongTitle>
+  </Classes>
+  <Classes>
+    <ClassId>WWC</ClassId>
+    <Class>Women's Wildwater</Class>
+    <LongTitle>Women's Wildwater</LongTitle>
+  </Classes>
+  <Classes>
     <ClassId>NA</ClassId>
     <Class>Not entered/assigned</Class>
     <LongTitle>Not entered or not assigned</LongTitle>

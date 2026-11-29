@@ -19,8 +19,32 @@ export const JUSTGO_COLUMNS = {
   ticketName: 15,
   organisation: 35,
   classes: 44,
+  // Fallback only: the C2 partner column moves between events' registration
+  // forms (49 on the 2025 slalom form, 45 on the 2026 Tas State Champs
+  // form), so it's located by header text first — see findC2PartnerColumn.
   c2PartnerName: 49,
 };
+
+/**
+ * Index of the C2 partner column, found by header text (e.g. "...:C2
+ * Partner Name" or "...:C2 Partners name - if applicable:"), falling back
+ * to the fixed JUSTGO_COLUMNS.c2PartnerName position.
+ * @param {string[]} header
+ */
+export function findC2PartnerColumn(header) {
+  const index = header.findIndex((h) => /C2\s*Partner/i.test(h));
+  return index >= 0 ? index : JUSTGO_COLUMNS.c2PartnerName;
+}
+
+/**
+ * Indices of free-text team member columns (e.g. "...:K1 Team Members Name
+ * (1) - If applicable:"). Team events aren't imported, but these are
+ * surfaced in the skip warning to help build teams by hand.
+ * @param {string[]} header
+ */
+export function findTeamMemberColumns(header) {
+  return header.flatMap((h, i) => (/Team\s*Members?/i.test(h) ? [i] : []));
+}
 
 const STABLE_HEADER_CHECKS = [
   [0, "FirstName"],
@@ -56,6 +80,7 @@ export function assertStableHeader(header) {
  * @property {string} organisation
  * @property {string[]} classTokens
  * @property {string} c2PartnerName
+ * @property {string[]} teamMemberNotes non-blank free-text team member cells
  * @property {number} sourceRowIndex 1-based data-row index, for error messages
  */
 
@@ -83,7 +108,11 @@ export function parseJustGoFile(text) {
   const [header, ...dataRows] = rows;
   assertStableHeader(header);
   const hasClassColumn = (header[JUSTGO_COLUMNS.classes] ?? "").trim() !== "";
-  return { records: dataRows.map((row, i) => toRecord(row, i + 1)), hasClassColumn };
+  const columns = {
+    c2PartnerName: findC2PartnerColumn(header),
+    teamMembers: findTeamMemberColumns(header),
+  };
+  return { records: dataRows.map((row, i) => toRecord(row, i + 1, columns)), hasClassColumn };
 }
 
 /**
@@ -102,9 +131,10 @@ function isBlankRow(row) {
 /**
  * @param {string[]} row
  * @param {number} sourceRowIndex
+ * @param {{c2PartnerName: number, teamMembers: number[]}} columns
  * @returns {JustGoRecord}
  */
-function toRecord(row, sourceRowIndex) {
+function toRecord(row, sourceRowIndex, columns) {
   const cell = (index) => (row[index] ?? "").trim();
   const classesRaw = cell(JUSTGO_COLUMNS.classes);
   const classTokens = classesRaw
@@ -123,7 +153,8 @@ function toRecord(row, sourceRowIndex) {
     ticketName: cell(JUSTGO_COLUMNS.ticketName),
     organisation: cell(JUSTGO_COLUMNS.organisation),
     classTokens,
-    c2PartnerName: cell(JUSTGO_COLUMNS.c2PartnerName),
+    c2PartnerName: cell(columns.c2PartnerName),
+    teamMemberNotes: columns.teamMembers.map(cell).filter((v) => v.length > 0),
     sourceRowIndex,
   };
 }

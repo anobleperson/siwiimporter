@@ -592,6 +592,16 @@
     <LongTitle>Men's Kayak Cross</LongTitle>
   </Classes>
   <Classes>
+    <ClassId>MWC</ClassId>
+    <Class>Men's Wildwater</Class>
+    <LongTitle>Men's Wildwater</LongTitle>
+  </Classes>
+  <Classes>
+    <ClassId>WWC</ClassId>
+    <Class>Women's Wildwater</Class>
+    <LongTitle>Women's Wildwater</LongTitle>
+  </Classes>
+  <Classes>
     <ClassId>K1T</ClassId>
     <Class>K1 Teams</Class>
     <LongTitle>Kayak (K1) Teams</LongTitle>

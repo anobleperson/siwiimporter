@@ -24,6 +24,7 @@ function siwiConfigWithC2() {
     classes: new Map([
       ["MC2", { classId: "MC2", categories: [{ catId: "MC2OPN", firstYear: 15, lastYear: 99 }] }],
       ["WC2", { classId: "WC2", categories: [{ catId: "WC2OPN", firstYear: 15, lastYear: 99 }] }],
+      ["XC2", { classId: "XC2", categories: [] }],
     ]),
     competitionYear: 2025,
   };
@@ -131,7 +132,7 @@ test("ambiguous partner match (duplicate name in roster) is a blocking error", (
   assert.match(errors[0].message, /multiple entries/);
 });
 
-test("mismatched genders in a crew is a blocking error", () => {
+test("a mixed-gender crew is paired into XC2 with no category", () => {
   const alice = record({
     firstName: "Alice",
     lastName: "Anderson",
@@ -149,17 +150,26 @@ test("mismatched genders in a crew is a blocking error", () => {
     sourceRowIndex: 2,
   });
 
-  const { rows, errors } = generateImportRows([alice, bob], siwiConfigWithC2());
-  assert.equal(rows.length, 0);
-  // Both sides independently attempt pairing and both fail on the same
-  // root cause — surfaced once per person rather than deduplicated, so
-  // each of Alice's and Bob's rows is individually flagged.
-  assert.equal(errors.length, 2);
-  assert.ok(errors.every((e) => /mismatched genders/.test(e.message)));
-  assert.deepEqual(
-    errors.map((e) => e.person).sort(),
-    ["Alice Anderson", "Bob Brown"]
-  );
+  const { rows, errors, warnings } = generateImportRows([alice, bob], siwiConfigWithC2());
+  assert.deepEqual(errors, []);
+  assert.deepEqual(warnings, []);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].classId, "XC2");
+  assert.equal(rows[0].category, "");
+  assert.equal(rows[0].givenName2, "Bob");
+});
+
+test("partner who named someone else is still paired, with a warning", () => {
+  const hal = record({ firstName: "Hal", lastName: "Hill", classTokens: ["C2"], c2PartnerName: "Ari Hill", sourceRowIndex: 1 });
+  const ari = record({ firstName: "Ari", lastName: "Hill", classTokens: ["C2"], c2PartnerName: "Jo Jones", sourceRowIndex: 2 });
+
+  const { rows, errors, warnings } = generateImportRows([hal, ari], siwiConfigWithC2());
+  assert.deepEqual(errors, []);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].classId, "MC2");
+  assert.equal(warnings.length, 1);
+  assert.equal(warnings[0].person, "Ari Hill");
+  assert.match(warnings[0].message, /named "Jo Jones"/);
 });
 
 test("missing crew ClassId in the project is a blocking error", () => {

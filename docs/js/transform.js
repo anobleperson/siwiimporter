@@ -77,8 +77,10 @@ export function generateImportRows(records, classesConfig) {
     if (record.classTokens.length === 0) continue; // not competing, silent skip
 
     for (const token of record.classTokens) {
-      const normalized = normalizeClassToken(token);
-      if (normalized === "C2") {
+      const normalized = canonicalizeEventToken(normalizeClassToken(token));
+      if (isTeamEventToken(normalized)) {
+        warnTeamEventSkipped(record, token, ctx);
+      } else if (normalized === "C2") {
         processC2(record, nameIndex, consumedC2, ctx);
       } else {
         processSolo(record, normalized, ctx);
@@ -213,6 +215,44 @@ export function rowToCsvArray(row) {
 
 export function normalizeClassToken(token) {
   return token.trim().toUpperCase().replace(/[\s-]+/g, "");
+}
+
+// Event names some JustGo forms use instead of a boat-type token, mapped to
+// the class suffix the gender letter is prefixed onto (keys are already
+// normalized: upper-cased, whitespace/hyphens removed).
+const EVENT_TOKEN_ALIASES = new Map([
+  ["KAYAKCROSS", "X1"],
+  ["KX", "X1"],
+  ["WILDWATER", "WC"],
+  ["WILDWATEREVENT", "WC"],
+]);
+
+/** Maps an event name like "Kayak Cross" to its class suffix ("X1"). */
+export function canonicalizeEventToken(normalizedToken) {
+  return EVENT_TOKEN_ALIASES.get(normalizedToken) ?? normalizedToken;
+}
+
+/**
+ * Team events ("K1 Teams Event", "C1 Team", ...) aren't imported: JustGo's
+ * team member columns are free text ("see <name>", "TBC"), so teams
+ * are built by hand in Canoe123.
+ */
+export function isTeamEventToken(normalizedToken) {
+  return /^(K1|C1|C2)TEAMS?(EVENT)?$/.test(normalizedToken);
+}
+
+function warnTeamEventSkipped(record, token, ctx) {
+  const notes = record.teamMemberNotes ?? [];
+  const teamInfo = notes.length > 0 ? ` Team members given: ${notes.map((n) => `"${n}"`).join(", ")}.` : "";
+  ctx.warnings.push(
+    issue(
+      record,
+      "Class",
+      token,
+      `"${token}" not imported — team events must be set up by hand in Canoe123.${teamInfo}`,
+      "warning"
+    )
+  );
 }
 
 export function genderLetter(gender) {
@@ -351,19 +391,15 @@ function processC2(record, nameIndex, consumedC2, ctx) {
     return;
   }
   const partnerLetter = genderLetter(partner.gender);
-  if (letter !== partnerLetter) {
+  if (!partnerLetter) {
     ctx.errors.push(
-      issue(
-        record,
-        "Gender",
-        undefined,
-        `C2 crew with "${partnerNameRaw}" has mismatched genders (${record.gender} / ${partner.gender}); mixed crews aren't supported.`
-      )
+      issue(partner, "Gender", partner.gender, `Unrecognized gender "${partner.gender}" (expected Male/Female).`)
     );
     return;
   }
 
-  const crewClassId = letter + "C2";
+  // Same-gender crews race MC2/WC2; mixed crews race XC2.
+  const crewClassId = letter === partnerLetter ? letter + "C2" : "XC2";
   const classDef = ctx.classesConfig.classes.get(crewClassId);
   if (!classDef) {
     ctx.errors.push(issue(record, "Class", crewClassId, `Class "${crewClassId}" is not a recognized class.`));
@@ -406,6 +442,20 @@ function processC2(record, nameIndex, consumedC2, ctx) {
 
   consumedC2.add(record);
   consumedC2.add(partner);
+
+  // The partner named someone else as *their* C2 partner — paired anyway
+  // (first come, first served) but worth a check.
+  if (partner.c2PartnerName && normalizeName(partner.c2PartnerName, "") !== normalizeName(record.firstName, record.lastName)) {
+    ctx.warnings.push(
+      issue(
+        partner,
+        "C2 Partner Name",
+        partner.c2PartnerName,
+        `Paired in C2 with "${record.firstName} ${record.lastName}" (who named them), but they named "${partner.c2PartnerName}" as their partner.`,
+        "warning"
+      )
+    );
+  }
 
   const noc = countryNameToNoc(record.country);
   if (record.country && !noc) {

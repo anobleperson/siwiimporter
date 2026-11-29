@@ -50,9 +50,13 @@ all — paddlers assigned to them get a **blank Category** (not an error; see
 
 | ClassId | Class | Long title |
 |---|---|---|
+| `MC2` | Men's C2 | Men's Canoe Double |
+| `WC2` | Women's C2 | Women's Canoe Double |
 | `XC2` | Mixed C2 | Mixed Canoe Double |
 | `MX1` | Men's Kayak Cross | Men's Kayak Cross |
 | `WX1` | Women's Kayak Cross | Women's Kayak Cross |
+| `MWC` | Men's Wildwater | Men's Wildwater |
+| `WWC` | Women's Wildwater | Women's Wildwater |
 | `MK1x3` | Men's K1 Team | Men's Kayak Team |
 | `WK1x3` | Women's K1 Team | Women's Kayak Team |
 | `MC1x3` | Men's C1 Team | Men's Canoe Team |
@@ -61,13 +65,12 @@ all — paddlers assigned to them get a **blank Category** (not an error; see
 | `FR` | Forerunners | Forerunners |
 | `NA` | Not entered/assigned | Not entered or not assigned |
 
-**Note on `XC2`:** the canonical scheme models C2 (double canoe) as a single
-*mixed*-gender class, not separate `MC2`/`WC2` classes. The app's current C2
-pairing logic (in `docs/js/transform.js`) still requires both crew members
-to share a gender and computes the crew's class as `MC2`/`WC2` — this is a
-known open question, not yet reconciled with the canonical scheme above. See
-[`specification.md`](specification.md#43-known-open-issue--same-gender-c2-crews)
-for status.
+**Hand-added classes:** `MC2`, `WC2`, `MWC` and `WWC` aren't in
+`CategoryExplorationEmpty.xml`; they were added to `canonicalClasses.js` by
+hand to match `docs/templates/*.tpl`. Same-gender C2 crews get `MC2`/`WC2`,
+mixed crews `XC2`. JustGo's "Wildwater Event" maps to `MWC`/`WWC` and
+"Kayak Cross" to `MX1`/`WX1` (see `EVENT_TOKEN_ALIASES` in `transform.js`).
+Re-add them if you regenerate the file as below.
 
 ## Regenerating `canonicalClasses.js`
 
@@ -137,5 +140,5 @@ import("@xmldom/xmldom").then(async ({ DOMParser }) => {
 
 Then run `npm uninstall @xmldom/xmldom` (it's not a runtime or test
 dependency) and `npm test` — `test/canonicalClasses.test.js` checks the
-generated file's shape (14 classes, the 4 with 10 categories each, the 10
+generated file's shape (18 classes: the 4 with 10 categories each, the 14
 with none).

@@ -30,8 +30,14 @@ conventions documented in [`siwi-import-format.md`](siwi-import-format.md)).
   Slalom Classes K1 C1  - Club:Classes` (fixed index 44) is read, split on
   `|` into one or more class tokens per row (e.g. `K1|C1` → two entries). The
   parallel `2026 slalom Registration Compatible with Siwi - Club:*` columns
-  (45–48) are ignored entirely. Column 49 (`C2 Partner Name`) is used only
-  for C2 pairing.
+  (45–48) are ignored entirely. The C2 partner column is located by header
+  text (any header containing `C2 Partner` — column 49 on the 2025 slalom
+  form, 45 on the 2026 Tas State Champs form), falling back to column 49,
+  and is used only for C2 pairing. Columns whose header contains `Team
+  Members` are read only to enrich the team-event warning (FR8a).
+  Event-name tokens are aliased before the gender prefix is applied:
+  `Kayak Cross`/`KX` → `X1` (`MX1`/`WX1`), `Wildwater`/`Wildwater Event` →
+  `WC` (`MWC`/`WWC`).
 - **FR4 — Row filtering.** A row with a blank class column is not competing
   and is silently skipped — not an error or warning.
 - **FR5 — Class/category validation.** Each class token is mapped to a
@@ -53,14 +59,21 @@ conventions documented in [`siwi-import-format.md`](siwi-import-format.md)).
   `C2`/`C 2`/`C-2`) triggers partner lookup via the row's `C2 Partner Name`
   column, matched case-insensitively/whitespace-trimmed against other rows'
   First+Last name in the same file. A valid pair requires exactly one name
-  match, matching `Gender` on both sides, and a crew `ClassId` (gender
-  letter + `C2`) that exists in the canonical class list. A valid pair
+  match and a recognized `Gender` on both sides. Same-gender crews get
+  `MC2`/`WC2`; mixed crews get `XC2`. If the partner's own `C2 Partner
+  Name` names someone else, the pair is still made (first come, first
+  served) with a non-blocking warning on the partner. A valid pair
   produces one combined output row (`2nd Family Name`/`2nd G.Name` filled
   in); both source rows are marked consumed *for that token only* — a
   partner's other solo class tokens on their own row still process
   normally. Category uses the **older** paddler's birth year. Any pairing
-  failure (partner missing, ambiguous, gender mismatch, no crew `ClassId`)
-  is a blocking error, not a warning.
+  failure (partner missing, ambiguous, unrecognized gender, no crew
+  `ClassId`) is a blocking error, not a warning.
+- **FR8a — Team events.** Tokens like `K1 Teams Event`, `C1 Teams Event`
+  (or `K1 Team`, `C2 Teams`) aren't imported — JustGo's team member columns
+  are free text ("TBC", "see …"), so teams are built by hand in Canoe123.
+  Each such token produces a non-blocking warning naming the event and any
+  team member text the paddler gave.
 - **FR9 — Country → NOC.** Country name is looked up against a small
   built-in table to produce a 3-letter NOC/IOC code. A miss is a
   **non-blocking warning** (Ctry cell left blank) — NOC isn't a required
@@ -467,18 +480,12 @@ confused with it). This was removed:
   stays — it offers a starter Canoe123 project file to open directly in
   Canoe123, it's just no longer also accepted as an upload here.
 
-### 4.3 Known open issue — same-gender C2 crews
+### 4.3 C2 crew classes (resolved)
 
-The canonical class scheme (`classes-and-categories.md`) models C2 (double
-canoe) as a single **mixed**-gender class, `XC2`, with no separate `MC2`/
-`WC2`. The app's C2 pairing logic (FR8, `transform.js`) still requires both
-crew members to share a gender and computes the crew's class as `MC2`/`WC2`
-— classes that don't exist in `CANONICAL_CLASSES`, so a same-gender C2 pair
-currently always produces a blocking "not a recognized class" error. This is
-a real gap, not yet reconciled: the user has flagged they likely still need
-`MC2`/`WC2` support and this needs confirming before the gender-matching
-logic (or the canonical class table) is changed. Do not silently change
-this behavior.
+The original canonical class scheme had only a mixed `XC2` class. `MC2`/
+`WC2` (and the Wildwater classes `MWC`/`WWC`) have since been added to
+`CANONICAL_CLASSES` and to every template in `docs/templates/`, all with no
+age categories. Same-gender crews go to `MC2`/`WC2`, mixed crews to `XC2`.
 
 ### 4.4 Open question — C2 crew bib allocation
 
@@ -488,10 +495,8 @@ paddler, `familyName2`/`givenName2` for the partner) — `bibAllocation.js`
 assigns that row's `bib` from the primary paddler's normalized name only,
 so the row's Bib reflects the primary paddler; the partner doesn't get a
 bib of their own on that row, and if they also race solo elsewhere and get
-a bib there, the two aren't reconciled. This is low-stakes today since
-same-gender C2 crews can't currently generate successfully at all
-([§4.3](#43-known-open-issue--same-gender-c2-crews)) — revisit once that's
-resolved.
+a bib there, the two aren't reconciled. Now that C2 crews generate
+successfully ([§4.3](#43-c2-crew-classes-resolved)), this needs revisiting.
 
 ## 5. Testing strategy
 
@@ -504,9 +509,10 @@ external devDependencies. 69/69 passing as of this writing.
 | `justgo.test.js` | Australian date parsing, `extractClubIds`/`resolveClubField` (multi-club splitting, unknown-club fallback, no-code passthrough), `assertStableHeader`, end-to-end parse of the real example CSV |
 | `clubs.test.js` | `CLUB_BASE_ABBREVIATIONS` un-disambiguated lookups, `buildScopedAbbreviations` suffixing both clubs on an in-scope clash, leaving an out-of-scope clash unsuffixed, ignoring repeats of one club ID, omitting unknown club IDs |
 | `categories.test.js` | `findCategory` range selection, no-categories case, missing classDef |
-| `canonicalClasses.test.js` | shape of the built-in table (14 classes; the 4 with 10 categories each; the 10 with none) |
+| `canonicalClasses.test.js` | shape of the built-in table (18 classes; the 4 with 10 categories each; the 14 with none) |
 | `transform.test.js` | full end-to-end against the real example CSV (6 rows, zero errors/warnings), output row shape, unrecognized-class error, out-of-range-age error, no-categories class producing a blank category (not an error), unmapped-country warning, club-abbreviation disambiguation scoped to competing entrants (in-scope clash, out-of-scope clash, non-competing record excluded from scope) |
-| `transform.c2.test.js` | hand-crafted fixtures (the real example file has no C2 usage): valid pair, partner's other solo class still emitted separately, blank/not-found/ambiguous partner name, gender mismatch, missing crew `ClassId` |
+| `transform.c2.test.js` | hand-crafted fixtures (the real example file has no C2 usage): valid pair, partner's other solo class still emitted separately, blank/not-found/ambiguous partner name, mixed crew → `XC2`, partner who named someone else (warning), missing crew `ClassId` |
+| `events.test.js` | synthetic Tas State Champs layout: C2 partner column found by header, Kayak Cross → `MX1`/`WX1`, Wildwater → `MWC`/`WWC`, team events skipped with a warning |
 | `peopleOnly.test.js` | FR20/FR21 against the synthetic `examples/Attendees - People Only Kayak Cross Example.csv`: missing-Classes-column detection, ticket names, X1/K1/None class assignment, unrecognized-gender and bad-DOB handling, out-of-range age error, blank-name skip, bib grouping of blank-Class rows by gender |
 | `nameCase.test.js` | `toUpperFamilyCase`/`toTitleGivenCase` on plain and hyphenated/multi-word values, `normalizeRowNames` touching only the four name fields |
 | `forerunners.test.js` | `buildForerunnerRows` shape and order (2 rows, `classId: "FR"`, blank Given Name/Category, `categoryAge: null`) |
@@ -545,9 +551,8 @@ code.
    erroring if a paddler ages out of every bracket — expected).
 6. For the C2 path (unexercisable by the given example): hand-edit a
    throw-away copy of the CSV with two rows sharing a `C2` token and
-   matching partner names/gender, and confirm the app reports the known
-   "not a recognized class" error for `MC2`/`WC2` per [§4.3](#43-known-open-issue--same-gender-c2-crews)
-   rather than crashing.
+   matching partner names/gender, and confirm one combined `MC2`/`WC2` row
+   is produced (or `XC2` for a mixed crew) per [§4.3](#43-c2-crew-classes-resolved).
 6a. With the example CSV loaded, confirm all three "Optional output" boxes
     (FR17-19) are checked by default and that: the preview and both outputs
     have a trailing Bib column; two `FORE RUNNER 1`/`FORE RUNNER 2` rows

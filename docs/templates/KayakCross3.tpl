@@ -21,6 +21,16 @@
     <LongTitle>Women's Canoe</LongTitle>
   </Classes>
   <Classes>
+    <ClassId>MC2</ClassId>
+    <Class>Men's C2</Class>
+    <LongTitle>Men's Canoe Double</LongTitle>
+  </Classes>
+  <Classes>
+    <ClassId>WC2</ClassId>
+    <Class>Women's C2</Class>
+    <LongTitle>Women's Canoe Double</LongTitle>
+  </Classes>
+  <Classes>
     <ClassId>XC2</ClassId>
     <Class>Mixed C2</Class>
     <LongTitle>Mixed Canoe Double</LongTitle>
@@ -34,6 +44,16 @@
     <ClassId>WX1</ClassId>
     <Class>Women's Kayak Cross</Class>
     <LongTitle>Women's Kayak Cross</LongTitle>
+  </Classes>
+  <Classes>
+    <ClassId>MWC</ClassId>
+    <Class>Men's Wildwater</Class>
+    <LongTitle>Men's Wildwater</LongTitle>
+  </Classes>
+  <Classes>
+    <ClassId>WWC</ClassId>
+    <Class>Women's Wildwater</Class>
+    <LongTitle>Women's Wildwater</LongTitle>
   </Classes>
   <Classes>
     <ClassId>MK1x3</ClassId>

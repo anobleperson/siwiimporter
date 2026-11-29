@@ -326,6 +326,16 @@
     <LongTitle>Women's Kayak Cross</LongTitle>
   </Classes>
   <Classes>
+    <ClassId>MWC</ClassId>
+    <Class>Men's Wildwater</Class>
+    <LongTitle>Men's Wildwater</LongTitle>
+  </Classes>
+  <Classes>
+    <ClassId>WWC</ClassId>
+    <Class>Women's Wildwater</Class>
+    <LongTitle>Women's Wildwater</LongTitle>
+  </Classes>
+  <Classes>
     <ClassId>MK1x3</ClassId>
     <Class>Men's K1 Team</Class>
     <LongTitle>Men's Kayak Team</LongTitle>
