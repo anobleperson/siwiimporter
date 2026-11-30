@@ -673,13 +673,41 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>WX1U15_XT_5</RaceId>
+    <RaceId>MWC_SR_5</RaceId>
     <RaceOrder>1</RaceOrder>
+    <StartTime>2026-12-05T11:00:00+11:00</StartTime>
+    <Time>11:00:00</Time>
+    <ClassId>MWC</ClassId>
+    <DisId>SR</DisId>
+    <FirstBib>1</FirstBib>
+    <StartInterval>0:45</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>3</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>WWC_SR_5</RaceId>
+    <RaceOrder>2</RaceOrder>
+    <StartTime>2026-12-05T11:15:00+11:00</StartTime>
+    <Time>11:15:00</Time>
+    <ClassId>WWC</ClassId>
+    <DisId>SR</DisId>
+    <FirstBib>+1</FirstBib>
+    <StartInterval>0:45</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>3</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>WX1U15_XT_5</RaceId>
+    <RaceOrder>3</RaceOrder>
     <StartTime>2026-12-05T13:00:00+11:00</StartTime>
     <Time>13:00:00</Time>
     <ClassId>WX1U15</ClassId>
     <DisId>XT</DisId>
-    <FirstBib>1</FirstBib>
+    <FirstBib>+1</FirstBib>
     <MaxStarters>16</MaxStarters>
     <StartInterval>0:45</StartInterval>
     <JuryNr>1</JuryNr>
@@ -689,7 +717,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MX1U15_XT_5</RaceId>
-    <RaceOrder>2</RaceOrder>
+    <RaceOrder>4</RaceOrder>
     <StartTime>2026-12-05T13:12:00+11:00</StartTime>
     <Time>13:12:00</Time>
     <ClassId>MX1U15</ClassId>
@@ -704,7 +732,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WX1_XT_5</RaceId>
-    <RaceOrder>3</RaceOrder>
+    <RaceOrder>5</RaceOrder>
     <StartTime>2026-12-05T13:24:00+11:00</StartTime>
     <Time>13:24:00</Time>
     <ClassId>WX1</ClassId>
@@ -719,7 +747,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MX1_XT_5</RaceId>
-    <RaceOrder>4</RaceOrder>
+    <RaceOrder>6</RaceOrder>
     <StartTime>2026-12-05T13:36:00+11:00</StartTime>
     <Time>13:36:00</Time>
     <ClassId>MX1</ClassId>
@@ -734,7 +762,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MX1_X4_5</RaceId>
-    <RaceOrder>5</RaceOrder>
+    <RaceOrder>7</RaceOrder>
     <StartTime>2026-12-05T14:00:00+11:00</StartTime>
     <Time>14:00:00</Time>
     <ClassId>MX1</ClassId>
@@ -747,7 +775,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WX1U15_XS_5</RaceId>
-    <RaceOrder>6</RaceOrder>
+    <RaceOrder>8</RaceOrder>
     <StartTime>2026-12-05T14:16:00+11:00</StartTime>
     <Time>14:16:00</Time>
     <ClassId>WX1U15</ClassId>
@@ -760,7 +788,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MX1U15_XS_5</RaceId>
-    <RaceOrder>7</RaceOrder>
+    <RaceOrder>9</RaceOrder>
     <StartTime>2026-12-05T14:24:00+11:00</StartTime>
     <Time>14:24:00</Time>
     <ClassId>MX1U15</ClassId>
@@ -773,7 +801,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WX1_XS_5</RaceId>
-    <RaceOrder>8</RaceOrder>
+    <RaceOrder>10</RaceOrder>
     <StartTime>2026-12-05T14:32:00+11:00</StartTime>
     <Time>14:32:00</Time>
     <ClassId>WX1</ClassId>
@@ -786,7 +814,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MX1_XS_5</RaceId>
-    <RaceOrder>9</RaceOrder>
+    <RaceOrder>11</RaceOrder>
     <StartTime>2026-12-05T14:40:00+11:00</StartTime>
     <Time>14:40:00</Time>
     <ClassId>MX1</ClassId>
@@ -799,7 +827,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WX1U15_XF_5</RaceId>
-    <RaceOrder>10</RaceOrder>
+    <RaceOrder>12</RaceOrder>
     <StartTime>2026-12-05T15:00:00+11:00</StartTime>
     <Time>15:00:00</Time>
     <ClassId>WX1U15</ClassId>
@@ -812,7 +840,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MX1U15_XF_5</RaceId>
-    <RaceOrder>11</RaceOrder>
+    <RaceOrder>13</RaceOrder>
     <StartTime>2026-12-05T15:05:00+11:00</StartTime>
     <Time>15:05:00</Time>
     <ClassId>MX1U15</ClassId>
@@ -825,7 +853,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WX1_XF_5</RaceId>
-    <RaceOrder>12</RaceOrder>
+    <RaceOrder>14</RaceOrder>
     <StartTime>2026-12-05T15:10:00+11:00</StartTime>
     <Time>15:10:00</Time>
     <ClassId>WX1</ClassId>
@@ -838,7 +866,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MX1_XF_5</RaceId>
-    <RaceOrder>13</RaceOrder>
+    <RaceOrder>15</RaceOrder>
     <StartTime>2026-12-05T15:15:00+11:00</StartTime>
     <Time>15:15:00</Time>
     <ClassId>MX1</ClassId>
@@ -851,7 +879,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WX1U15_XER_5</RaceId>
-    <RaceOrder>14</RaceOrder>
+    <RaceOrder>16</RaceOrder>
     <StartTime>2026-12-05T15:30:00+11:00</StartTime>
     <Time>15:30:00</Time>
     <ClassId>WX1U15</ClassId>
@@ -864,7 +892,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MX1U15_XER_5</RaceId>
-    <RaceOrder>15</RaceOrder>
+    <RaceOrder>17</RaceOrder>
     <StartTime>2026-12-05T15:30:00+11:00</StartTime>
     <Time>15:30:00</Time>
     <ClassId>MX1U15</ClassId>
@@ -877,7 +905,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WX1_XER_5</RaceId>
-    <RaceOrder>16</RaceOrder>
+    <RaceOrder>18</RaceOrder>
     <StartTime>2026-12-05T15:30:00+11:00</StartTime>
     <Time>15:30:00</Time>
     <ClassId>WX1</ClassId>
@@ -890,7 +918,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MX1_XER_5</RaceId>
-    <RaceOrder>17</RaceOrder>
+    <RaceOrder>19</RaceOrder>
     <StartTime>2026-12-05T15:30:00+11:00</StartTime>
     <Time>15:30:00</Time>
     <ClassId>MX1</ClassId>
@@ -903,7 +931,7 @@
   </Schedule>
   <Schedule>
     <RaceId>FR_BR1_6</RaceId>
-    <RaceOrder>18</RaceOrder>
+    <RaceOrder>20</RaceOrder>
     <StartTime>2026-12-06T09:30:00+11:00</StartTime>
     <Time>09:30:00</Time>
     <ClassId>FR</ClassId>
@@ -916,7 +944,7 @@
   </Schedule>
   <Schedule>
     <RaceId>C1M_BR1_6</RaceId>
-    <RaceOrder>19</RaceOrder>
+    <RaceOrder>21</RaceOrder>
     <StartTime>2026-12-06T09:45:00+11:00</StartTime>
     <Time>09:45:00</Time>
     <ClassId>C1M</ClassId>
@@ -930,7 +958,7 @@
   </Schedule>
   <Schedule>
     <RaceId>K1W_BR1_6</RaceId>
-    <RaceOrder>20</RaceOrder>
+    <RaceOrder>22</RaceOrder>
     <StartTime>2026-12-06T09:58:00+11:00</StartTime>
     <Time>09:58:00</Time>
     <ClassId>K1W</ClassId>
@@ -943,10 +971,24 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>K1M_BR1_6</RaceId>
-    <RaceOrder>21</RaceOrder>
+    <RaceId>C2M_SR_6</RaceId>
+    <RaceOrder>23</RaceOrder>
     <StartTime>2026-12-06T10:14:00+11:00</StartTime>
     <Time>10:14:00</Time>
+    <ClassId>C2M</ClassId>
+    <DisId>SR</DisId>
+    <FirstBib>+1</FirstBib>
+    <StartInterval>3:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>K1M_BR1_6</RaceId>
+    <RaceOrder>24</RaceOrder>
+    <StartTime>2026-12-06T10:23:00+11:00</StartTime>
+    <Time>10:23:00</Time>
     <ClassId>K1M</ClassId>
     <DisId>BR1</DisId>
     <FirstBib>+1</FirstBib>
@@ -957,10 +999,24 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
+    <RaceId>C2W_SR_6</RaceId>
+    <RaceOrder>25</RaceOrder>
+    <StartTime>2026-12-06T10:57:00+11:00</StartTime>
+    <Time>10:57:00</Time>
+    <ClassId>C2W</ClassId>
+    <DisId>SR</DisId>
+    <FirstBib>+1</FirstBib>
+    <StartInterval>3:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
     <RaceId>C1W_BR1_6</RaceId>
-    <RaceOrder>22</RaceOrder>
-    <StartTime>2026-12-06T10:48:00+11:00</StartTime>
-    <Time>10:48:00</Time>
+    <RaceOrder>26</RaceOrder>
+    <StartTime>2026-12-06T11:05:00+11:00</StartTime>
+    <Time>11:05:00</Time>
     <ClassId>C1W</ClassId>
     <DisId>BR1</DisId>
     <FirstBib>+1</FirstBib>
@@ -972,9 +1028,9 @@
   </Schedule>
   <Schedule>
     <RaceId>C1M_BR2_6</RaceId>
-    <RaceOrder>23</RaceOrder>
-    <StartTime>2026-12-06T10:58:00+11:00</StartTime>
-    <Time>10:58:00</Time>
+    <RaceOrder>27</RaceOrder>
+    <StartTime>2026-12-06T11:15:00+11:00</StartTime>
+    <Time>11:15:00</Time>
     <ClassId>C1M</ClassId>
     <DisId>BR2</DisId>
     <FirstBib>+1</FirstBib>
@@ -986,9 +1042,9 @@
   </Schedule>
   <Schedule>
     <RaceId>K1W_BR2_6</RaceId>
-    <RaceOrder>24</RaceOrder>
-    <StartTime>2026-12-06T11:11:00+11:00</StartTime>
-    <Time>11:11:00</Time>
+    <RaceOrder>28</RaceOrder>
+    <StartTime>2026-12-06T11:28:00+11:00</StartTime>
+    <Time>11:28:00</Time>
     <ClassId>K1W</ClassId>
     <DisId>BR2</DisId>
     <FirstBib>+1</FirstBib>
@@ -1000,9 +1056,9 @@
   </Schedule>
   <Schedule>
     <RaceId>K1M_BR2_6</RaceId>
-    <RaceOrder>25</RaceOrder>
-    <StartTime>2026-12-06T11:27:00+11:00</StartTime>
-    <Time>11:27:00</Time>
+    <RaceOrder>29</RaceOrder>
+    <StartTime>2026-12-06T11:44:00+11:00</StartTime>
+    <Time>11:44:00</Time>
     <ClassId>K1M</ClassId>
     <DisId>BR2</DisId>
     <FirstBib>+1</FirstBib>
@@ -1014,9 +1070,9 @@
   </Schedule>
   <Schedule>
     <RaceId>C1W_BR2_6</RaceId>
-    <RaceOrder>26</RaceOrder>
-    <StartTime>2026-12-06T12:01:00+11:00</StartTime>
-    <Time>12:01:00</Time>
+    <RaceOrder>30</RaceOrder>
+    <StartTime>2026-12-06T12:18:00+11:00</StartTime>
+    <Time>12:18:00</Time>
     <ClassId>C1W</ClassId>
     <DisId>BR2</DisId>
     <FirstBib>+1</FirstBib>
@@ -1027,52 +1083,10 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>C2M_SR_6</RaceId>
-    <RaceOrder>27</RaceOrder>
-    <StartTime>2026-12-06T12:07:00+11:00</StartTime>
-    <Time>12:07:00</Time>
-    <ClassId>C2M</ClassId>
-    <DisId>SR</DisId>
-    <FirstBib>+1</FirstBib>
-    <StartInterval>3:00</StartInterval>
-    <JuryNr>1</JuryNr>
-    <CourseNr>1</CourseNr>
-    <RaceStatus>0</RaceStatus>
-    <WorldRankingEvent>false</WorldRankingEvent>
-  </Schedule>
-  <Schedule>
-    <RaceId>C2W_SR_6</RaceId>
-    <RaceOrder>28</RaceOrder>
-    <StartTime>2026-12-06T12:16:00+11:00</StartTime>
-    <Time>12:16:00</Time>
-    <ClassId>C2W</ClassId>
-    <DisId>SR</DisId>
-    <FirstBib>+1</FirstBib>
-    <StartInterval>3:00</StartInterval>
-    <JuryNr>1</JuryNr>
-    <CourseNr>1</CourseNr>
-    <RaceStatus>0</RaceStatus>
-    <WorldRankingEvent>false</WorldRankingEvent>
-  </Schedule>
-  <Schedule>
-    <RaceId>C2MX_SR_6</RaceId>
-    <RaceOrder>29</RaceOrder>
+    <RaceId>K1T_SR_6</RaceId>
+    <RaceOrder>31</RaceOrder>
     <StartTime>2026-12-06T12:24:00+11:00</StartTime>
     <Time>12:24:00</Time>
-    <ClassId>C2MX</ClassId>
-    <DisId>SR</DisId>
-    <FirstBib>+1</FirstBib>
-    <StartInterval>3:00</StartInterval>
-    <JuryNr>1</JuryNr>
-    <CourseNr>1</CourseNr>
-    <RaceStatus>0</RaceStatus>
-    <WorldRankingEvent>false</WorldRankingEvent>
-  </Schedule>
-  <Schedule>
-    <RaceId>K1T_SR_6</RaceId>
-    <RaceOrder>30</RaceOrder>
-    <StartTime>2026-12-06T12:40:00+11:00</StartTime>
-    <Time>12:40:00</Time>
     <ClassId>K1T</ClassId>
     <DisId>SR</DisId>
     <FirstBib>+1</FirstBib>
@@ -1083,8 +1097,22 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
+    <RaceId>C2MX_SR_6</RaceId>
+    <RaceOrder>32</RaceOrder>
+    <StartTime>2026-12-06T12:39:00+11:00</StartTime>
+    <Time>12:39:00</Time>
+    <ClassId>C2MX</ClassId>
+    <DisId>SR</DisId>
+    <FirstBib>+1</FirstBib>
+    <StartInterval>3:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
     <RaceId>C1T_SR_6</RaceId>
-    <RaceOrder>31</RaceOrder>
+    <RaceOrder>33</RaceOrder>
     <StartTime>2026-12-06T12:55:00+11:00</StartTime>
     <Time>12:55:00</Time>
     <ClassId>C1T</ClassId>
@@ -1103,6 +1131,10 @@
   <CourseData>
     <CourseNr>2</CourseNr>
     <CourseConfig>DRNENS</CourseConfig>
+  </CourseData>
+  <CourseData>
+    <CourseNr>3</CourseNr>
+    <CourseConfig>S</CourseConfig>
   </CourseData>
   <Events>
     <EventId />
