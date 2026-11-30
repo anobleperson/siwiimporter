@@ -1083,28 +1083,28 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>K1T_SR_6</RaceId>
+    <RaceId>C2MX_SR_6</RaceId>
     <RaceOrder>31</RaceOrder>
     <StartTime>2026-12-06T12:24:00+11:00</StartTime>
     <Time>12:24:00</Time>
-    <ClassId>K1T</ClassId>
+    <ClassId>C2MX</ClassId>
     <DisId>SR</DisId>
     <FirstBib>+1</FirstBib>
-    <StartInterval>2:00</StartInterval>
+    <StartInterval>3:00</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>1</CourseNr>
     <RaceStatus>0</RaceStatus>
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>C2MX_SR_6</RaceId>
+    <RaceId>K1T_SR_6</RaceId>
     <RaceOrder>32</RaceOrder>
-    <StartTime>2026-12-06T12:39:00+11:00</StartTime>
-    <Time>12:39:00</Time>
-    <ClassId>C2MX</ClassId>
+    <StartTime>2026-12-06T12:40:00+11:00</StartTime>
+    <Time>12:40:00</Time>
+    <ClassId>K1T</ClassId>
     <DisId>SR</DisId>
     <FirstBib>+1</FirstBib>
-    <StartInterval>3:00</StartInterval>
+    <StartInterval>2:00</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>1</CourseNr>
     <RaceStatus>0</RaceStatus>
