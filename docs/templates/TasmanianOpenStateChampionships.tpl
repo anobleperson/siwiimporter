@@ -1181,7 +1181,7 @@
   </CourseData>
   <Events>
     <EventId />
-    <Description />
+    <Description>v1.0 · 2026-12-02 15:18</Description>
     <MainTitle>SLALOM Tasmanian Open and Junior State Championships December 2026</MainTitle>
     <SubTitle>SLALOM
 Open - 19 Years and Over
