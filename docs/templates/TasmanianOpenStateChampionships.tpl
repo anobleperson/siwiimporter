@@ -1,581 +1,581 @@
 <?xml version="1.0" standalone="yes"?>
 <Canoe123Data xmlns="http://siwidata.com/Canoe123/Data.xsd">
   <Classes>
-    <ClassId>K1M</ClassId>
+    <ClassId>MK1</ClassId>
     <Class>K1-Men</Class>
     <LongTitle>Kayak (K1) Men</LongTitle>
     <Categories>
       <CatId>MK1U10</CatId>
-      <ClassId>K1M</ClassId>
+      <ClassId>MK1</ClassId>
       <Category>MK1 U10</Category>
       <FirstYear>1</FirstYear>
       <LastYear>10</LastYear>
     </Categories>
     <Categories>
       <CatId>MK1U11</CatId>
-      <ClassId>K1M</ClassId>
+      <ClassId>MK1</ClassId>
       <Category>MK1 U11</Category>
       <FirstYear>11</FirstYear>
       <LastYear>11</LastYear>
     </Categories>
     <Categories>
       <CatId>MK1U12</CatId>
-      <ClassId>K1M</ClassId>
+      <ClassId>MK1</ClassId>
       <Category>MK1 U12</Category>
       <FirstYear>12</FirstYear>
       <LastYear>12</LastYear>
     </Categories>
     <Categories>
       <CatId>MK1U13</CatId>
-      <ClassId>K1M</ClassId>
+      <ClassId>MK1</ClassId>
       <Category>MK1 U13</Category>
       <FirstYear>13</FirstYear>
       <LastYear>13</LastYear>
     </Categories>
     <Categories>
       <CatId>MK1U14</CatId>
-      <ClassId>K1M</ClassId>
+      <ClassId>MK1</ClassId>
       <Category>MK1U14</Category>
       <FirstYear>14</FirstYear>
       <LastYear>14</LastYear>
     </Categories>
     <Categories>
       <CatId>MK1U16</CatId>
-      <ClassId>K1M</ClassId>
+      <ClassId>MK1</ClassId>
       <Category>MK1U16</Category>
       <FirstYear>15</FirstYear>
       <LastYear>16</LastYear>
     </Categories>
     <Categories>
       <CatId>MK1U18</CatId>
-      <ClassId>K1M</ClassId>
+      <ClassId>MK1</ClassId>
       <Category>MK1U18</Category>
       <FirstYear>17</FirstYear>
       <LastYear>18</LastYear>
     </Categories>
     <Categories>
       <CatId>MK1U23</CatId>
-      <ClassId>K1M</ClassId>
+      <ClassId>MK1</ClassId>
       <Category>MK1U23 </Category>
       <FirstYear>19</FirstYear>
       <LastYear>23</LastYear>
     </Categories>
     <Categories>
       <CatId>MK1OPN</CatId>
-      <ClassId>K1M</ClassId>
+      <ClassId>MK1</ClassId>
       <Category>MK1 OPEN</Category>
       <FirstYear>24</FirstYear>
       <LastYear>34</LastYear>
     </Categories>
     <Categories>
       <CatId>MK1MAS</CatId>
-      <ClassId>K1M</ClassId>
+      <ClassId>MK1</ClassId>
       <Category>MK1 MASTERS</Category>
       <FirstYear>35</FirstYear>
       <LastYear>44</LastYear>
     </Categories>
     <Categories>
       <CatId>MK1VET</CatId>
-      <ClassId>K1M</ClassId>
+      <ClassId>MK1</ClassId>
       <Category>MK1 VETERAN</Category>
       <FirstYear>45</FirstYear>
       <LastYear>54</LastYear>
     </Categories>
     <Categories>
       <CatId>MK1VINT</CatId>
-      <ClassId>K1M</ClassId>
+      <ClassId>MK1</ClassId>
       <Category>MK1 VINTAGE</Category>
       <FirstYear>55</FirstYear>
       <LastYear>100</LastYear>
     </Categories>
   </Classes>
   <Classes>
-    <ClassId>K1W</ClassId>
+    <ClassId>WK1</ClassId>
     <Class>K1-Women</Class>
     <LongTitle>Kayak (K1) Women</LongTitle>
     <Categories>
       <CatId>WK1U10</CatId>
-      <ClassId>K1W</ClassId>
+      <ClassId>WK1</ClassId>
       <Category>WK1 U10</Category>
       <FirstYear>1</FirstYear>
       <LastYear>10</LastYear>
     </Categories>
     <Categories>
       <CatId>WK1U11</CatId>
-      <ClassId>K1W</ClassId>
+      <ClassId>WK1</ClassId>
       <Category>WK1 U11</Category>
       <FirstYear>11</FirstYear>
       <LastYear>11</LastYear>
     </Categories>
     <Categories>
       <CatId>WK1U12</CatId>
-      <ClassId>K1W</ClassId>
+      <ClassId>WK1</ClassId>
       <Category>WK1 U12</Category>
       <FirstYear>12</FirstYear>
       <LastYear>12</LastYear>
     </Categories>
     <Categories>
       <CatId>WK1U13</CatId>
-      <ClassId>K1W</ClassId>
+      <ClassId>WK1</ClassId>
       <Category>WK1 U13</Category>
       <FirstYear>13</FirstYear>
       <LastYear>13</LastYear>
     </Categories>
     <Categories>
       <CatId>WK1U14</CatId>
-      <ClassId>K1W</ClassId>
+      <ClassId>WK1</ClassId>
       <Category>WK1 U14</Category>
       <FirstYear>14</FirstYear>
       <LastYear>14</LastYear>
     </Categories>
     <Categories>
       <CatId>WK1U16</CatId>
-      <ClassId>K1W</ClassId>
+      <ClassId>WK1</ClassId>
       <Category>WK1 U16</Category>
       <FirstYear>15</FirstYear>
       <LastYear>16</LastYear>
     </Categories>
     <Categories>
       <CatId>WK1U18</CatId>
-      <ClassId>K1W</ClassId>
+      <ClassId>WK1</ClassId>
       <Category>WK1 U18</Category>
       <FirstYear>17</FirstYear>
       <LastYear>18</LastYear>
     </Categories>
     <Categories>
       <CatId>WK1U23</CatId>
-      <ClassId>K1W</ClassId>
+      <ClassId>WK1</ClassId>
       <Category>WK1 U23</Category>
       <FirstYear>19</FirstYear>
       <LastYear>23</LastYear>
     </Categories>
     <Categories>
       <CatId>WK1OPN</CatId>
-      <ClassId>K1W</ClassId>
+      <ClassId>WK1</ClassId>
       <Category>WK1 OPEN</Category>
       <FirstYear>24</FirstYear>
       <LastYear>34</LastYear>
     </Categories>
     <Categories>
       <CatId>WK1MAS</CatId>
-      <ClassId>K1W</ClassId>
+      <ClassId>WK1</ClassId>
       <Category>WK1 MASTERS</Category>
       <FirstYear>35</FirstYear>
       <LastYear>44</LastYear>
     </Categories>
     <Categories>
       <CatId>WK1VET</CatId>
-      <ClassId>K1W</ClassId>
+      <ClassId>WK1</ClassId>
       <Category>WK1 VETERAN</Category>
       <FirstYear>45</FirstYear>
       <LastYear>54</LastYear>
     </Categories>
     <Categories>
       <CatId>WK1VINT</CatId>
-      <ClassId>K1W</ClassId>
+      <ClassId>WK1</ClassId>
       <Category>WK1 VINTAGE</Category>
       <FirstYear>55</FirstYear>
       <LastYear>100</LastYear>
     </Categories>
   </Classes>
   <Classes>
-    <ClassId>C1M</ClassId>
+    <ClassId>MC1</ClassId>
     <Class>C1-Men</Class>
     <LongTitle>Canoe Single (C1) Men</LongTitle>
     <Categories>
       <CatId>MC1U10</CatId>
-      <ClassId>C1M</ClassId>
+      <ClassId>MC1</ClassId>
       <Category>MC1 U10</Category>
       <FirstYear>1</FirstYear>
       <LastYear>10</LastYear>
     </Categories>
     <Categories>
       <CatId>MC1U11</CatId>
-      <ClassId>C1M</ClassId>
+      <ClassId>MC1</ClassId>
       <Category>MC1 U11</Category>
       <FirstYear>11</FirstYear>
       <LastYear>11</LastYear>
     </Categories>
     <Categories>
       <CatId>MC1U12</CatId>
-      <ClassId>C1M</ClassId>
+      <ClassId>MC1</ClassId>
       <Category>MC1 U12</Category>
       <FirstYear>12</FirstYear>
       <LastYear>12</LastYear>
     </Categories>
     <Categories>
       <CatId>MC1U13</CatId>
-      <ClassId>C1M</ClassId>
+      <ClassId>MC1</ClassId>
       <Category>MC1 U13</Category>
       <FirstYear>13</FirstYear>
       <LastYear>13</LastYear>
     </Categories>
     <Categories>
       <CatId>MC1U14</CatId>
-      <ClassId>C1M</ClassId>
+      <ClassId>MC1</ClassId>
       <Category>MC1 U14</Category>
       <FirstYear>14</FirstYear>
       <LastYear>14</LastYear>
     </Categories>
     <Categories>
       <CatId>MC1U16</CatId>
-      <ClassId>C1M</ClassId>
+      <ClassId>MC1</ClassId>
       <Category>MC1 U16</Category>
       <FirstYear>15</FirstYear>
       <LastYear>16</LastYear>
     </Categories>
     <Categories>
       <CatId>MC1U18</CatId>
-      <ClassId>C1M</ClassId>
+      <ClassId>MC1</ClassId>
       <Category>MC1 U18</Category>
       <FirstYear>17</FirstYear>
       <LastYear>18</LastYear>
     </Categories>
     <Categories>
       <CatId>MC1U23</CatId>
-      <ClassId>C1M</ClassId>
+      <ClassId>MC1</ClassId>
       <Category>MC1 U23</Category>
       <FirstYear>19</FirstYear>
       <LastYear>23</LastYear>
     </Categories>
     <Categories>
       <CatId>MC1OPN</CatId>
-      <ClassId>C1M</ClassId>
+      <ClassId>MC1</ClassId>
       <Category>MC1 OPEN</Category>
       <FirstYear>24</FirstYear>
       <LastYear>34</LastYear>
     </Categories>
     <Categories>
       <CatId>MC1MAS</CatId>
-      <ClassId>C1M</ClassId>
+      <ClassId>MC1</ClassId>
       <Category>MC1 MASTERS</Category>
       <FirstYear>35</FirstYear>
       <LastYear>44</LastYear>
     </Categories>
     <Categories>
       <CatId>MC1VET</CatId>
-      <ClassId>C1M</ClassId>
+      <ClassId>MC1</ClassId>
       <Category>MC1 VETERAN</Category>
       <FirstYear>45</FirstYear>
       <LastYear>54</LastYear>
     </Categories>
     <Categories>
       <CatId>MC1VINT</CatId>
-      <ClassId>C1M</ClassId>
+      <ClassId>MC1</ClassId>
       <Category>MC1 VINTAGE</Category>
       <FirstYear>55</FirstYear>
       <LastYear>100</LastYear>
     </Categories>
   </Classes>
   <Classes>
-    <ClassId>C1W</ClassId>
+    <ClassId>WC1</ClassId>
     <Class>C1-Women</Class>
     <LongTitle>Canoe Single (C1) Women</LongTitle>
     <Categories>
       <CatId>WC1U10</CatId>
-      <ClassId>C1W</ClassId>
+      <ClassId>WC1</ClassId>
       <Category>WC1 U10</Category>
       <FirstYear>1</FirstYear>
       <LastYear>10</LastYear>
     </Categories>
     <Categories>
       <CatId>WC1U11</CatId>
-      <ClassId>C1W</ClassId>
+      <ClassId>WC1</ClassId>
       <Category>WC1 U11</Category>
       <FirstYear>11</FirstYear>
       <LastYear>11</LastYear>
     </Categories>
     <Categories>
       <CatId>WC1U12</CatId>
-      <ClassId>C1W</ClassId>
+      <ClassId>WC1</ClassId>
       <Category>WC1 U12</Category>
       <FirstYear>12</FirstYear>
       <LastYear>12</LastYear>
     </Categories>
     <Categories>
       <CatId>WC1U13</CatId>
-      <ClassId>C1W</ClassId>
+      <ClassId>WC1</ClassId>
       <Category>WC1 U13</Category>
       <FirstYear>13</FirstYear>
       <LastYear>13</LastYear>
     </Categories>
     <Categories>
       <CatId>WC1U14</CatId>
-      <ClassId>C1W</ClassId>
+      <ClassId>WC1</ClassId>
       <Category>WC1U14</Category>
       <FirstYear>14</FirstYear>
       <LastYear>14</LastYear>
     </Categories>
     <Categories>
       <CatId>WC1U16</CatId>
-      <ClassId>C1W</ClassId>
+      <ClassId>WC1</ClassId>
       <Category>WC1U16</Category>
       <FirstYear>15</FirstYear>
       <LastYear>16</LastYear>
     </Categories>
     <Categories>
       <CatId>WC1U18</CatId>
-      <ClassId>C1W</ClassId>
+      <ClassId>WC1</ClassId>
       <Category>WC1 U18</Category>
       <FirstYear>17</FirstYear>
       <LastYear>18</LastYear>
     </Categories>
     <Categories>
       <CatId>WC1U23</CatId>
-      <ClassId>C1W</ClassId>
+      <ClassId>WC1</ClassId>
       <Category>WC1 U23</Category>
       <FirstYear>19</FirstYear>
       <LastYear>23</LastYear>
     </Categories>
     <Categories>
       <CatId>WC1OPN</CatId>
-      <ClassId>C1W</ClassId>
+      <ClassId>WC1</ClassId>
       <Category>WC1 OPEN</Category>
       <FirstYear>24</FirstYear>
       <LastYear>34</LastYear>
     </Categories>
     <Categories>
       <CatId>WC1MAS</CatId>
-      <ClassId>C1W</ClassId>
+      <ClassId>WC1</ClassId>
       <Category>WC1 MASTERS</Category>
       <FirstYear>35</FirstYear>
       <LastYear>44</LastYear>
     </Categories>
     <Categories>
       <CatId>WC1VET</CatId>
-      <ClassId>C1W</ClassId>
+      <ClassId>WC1</ClassId>
       <Category>WC1 VETERAN</Category>
       <FirstYear>45</FirstYear>
       <LastYear>54</LastYear>
     </Categories>
     <Categories>
       <CatId>WC1VINT</CatId>
-      <ClassId>C1W</ClassId>
+      <ClassId>WC1</ClassId>
       <Category>WC1 VINTAGE</Category>
       <FirstYear>55</FirstYear>
       <LastYear>100</LastYear>
     </Categories>
   </Classes>
   <Classes>
-    <ClassId>C2M</ClassId>
+    <ClassId>MC2</ClassId>
     <Class>C2-Men</Class>
     <LongTitle>Canoe Double (C2) Men</LongTitle>
     <Categories>
       <CatId>MC2U10</CatId>
-      <ClassId>C2M</ClassId>
+      <ClassId>MC2</ClassId>
       <Category>MC2 U10</Category>
       <FirstYear>1</FirstYear>
       <LastYear>10</LastYear>
     </Categories>
     <Categories>
       <CatId>MC2U12</CatId>
-      <ClassId>C2M</ClassId>
+      <ClassId>MC2</ClassId>
       <Category>MC2 U12</Category>
       <FirstYear>11</FirstYear>
       <LastYear>12</LastYear>
     </Categories>
     <Categories>
       <CatId>MC2U14</CatId>
-      <ClassId>C2M</ClassId>
+      <ClassId>MC2</ClassId>
       <Category>MC2 U14</Category>
       <FirstYear>13</FirstYear>
       <LastYear>14</LastYear>
     </Categories>
     <Categories>
       <CatId>MC2U16</CatId>
-      <ClassId>C2M</ClassId>
+      <ClassId>MC2</ClassId>
       <Category>MC2 U16</Category>
       <FirstYear>15</FirstYear>
       <LastYear>16</LastYear>
     </Categories>
     <Categories>
       <CatId>MC2U18</CatId>
-      <ClassId>C2M</ClassId>
+      <ClassId>MC2</ClassId>
       <Category>MC2 U18</Category>
       <FirstYear>17</FirstYear>
       <LastYear>18</LastYear>
     </Categories>
     <Categories>
       <CatId>MC2U23</CatId>
-      <ClassId>C2M</ClassId>
+      <ClassId>MC2</ClassId>
       <Category>MC2 U23</Category>
       <FirstYear>19</FirstYear>
       <LastYear>23</LastYear>
     </Categories>
     <Categories>
       <CatId>MC2OPN</CatId>
-      <ClassId>C2M</ClassId>
+      <ClassId>MC2</ClassId>
       <Category>MC2 OPEN</Category>
       <FirstYear>24</FirstYear>
       <LastYear>34</LastYear>
     </Categories>
     <Categories>
       <CatId>MC2MST</CatId>
-      <ClassId>C2M</ClassId>
+      <ClassId>MC2</ClassId>
       <Category>MC2 MASTERS</Category>
       <FirstYear>35</FirstYear>
       <LastYear>44</LastYear>
     </Categories>
     <Categories>
       <CatId>MC2VET</CatId>
-      <ClassId>C2M</ClassId>
+      <ClassId>MC2</ClassId>
       <Category>MC2 VETERAN</Category>
       <FirstYear>45</FirstYear>
       <LastYear>54</LastYear>
     </Categories>
     <Categories>
       <CatId>MC2VINT</CatId>
-      <ClassId>C2M</ClassId>
+      <ClassId>MC2</ClassId>
       <Category>MC2 VINTAGE</Category>
       <FirstYear>55</FirstYear>
       <LastYear>100</LastYear>
     </Categories>
   </Classes>
   <Classes>
-    <ClassId>C2W</ClassId>
+    <ClassId>WC2</ClassId>
     <Class>C2-Women</Class>
     <LongTitle>Canoe Double (C2) Women</LongTitle>
     <Categories>
       <CatId>WC2U10</CatId>
-      <ClassId>C2W</ClassId>
+      <ClassId>WC2</ClassId>
       <Category>WC2 U10</Category>
       <FirstYear>1</FirstYear>
       <LastYear>10</LastYear>
     </Categories>
     <Categories>
       <CatId>WC2U12</CatId>
-      <ClassId>C2W</ClassId>
+      <ClassId>WC2</ClassId>
       <Category>WC2U12</Category>
       <FirstYear>11</FirstYear>
       <LastYear>12</LastYear>
     </Categories>
     <Categories>
       <CatId>WC2U14</CatId>
-      <ClassId>C2W</ClassId>
+      <ClassId>WC2</ClassId>
       <Category>WC2 U14</Category>
       <FirstYear>13</FirstYear>
       <LastYear>14</LastYear>
     </Categories>
     <Categories>
       <CatId>WC2U16</CatId>
-      <ClassId>C2W</ClassId>
+      <ClassId>WC2</ClassId>
       <Category>WC2 U16</Category>
       <FirstYear>15</FirstYear>
       <LastYear>16</LastYear>
     </Categories>
     <Categories>
       <CatId>WC2U18</CatId>
-      <ClassId>C2W</ClassId>
+      <ClassId>WC2</ClassId>
       <Category>WC2 U18</Category>
       <FirstYear>17</FirstYear>
       <LastYear>18</LastYear>
     </Categories>
     <Categories>
       <CatId>WC2U23</CatId>
-      <ClassId>C2W</ClassId>
+      <ClassId>WC2</ClassId>
       <Category>WC2 U23</Category>
       <FirstYear>19</FirstYear>
       <LastYear>23</LastYear>
     </Categories>
     <Categories>
       <CatId>WC2OPN</CatId>
-      <ClassId>C2W</ClassId>
+      <ClassId>WC2</ClassId>
       <Category>WC2 OPEN</Category>
       <FirstYear>24</FirstYear>
       <LastYear>34</LastYear>
     </Categories>
     <Categories>
       <CatId>WC2MST</CatId>
-      <ClassId>C2W</ClassId>
+      <ClassId>WC2</ClassId>
       <Category>WC2 MASTERS</Category>
       <FirstYear>35</FirstYear>
       <LastYear>44</LastYear>
     </Categories>
     <Categories>
       <CatId>WC2VET</CatId>
-      <ClassId>C2W</ClassId>
+      <ClassId>WC2</ClassId>
       <Category>WC2 VETERAN</Category>
       <FirstYear>45</FirstYear>
       <LastYear>54</LastYear>
     </Categories>
     <Categories>
       <CatId>WC2VINT</CatId>
-      <ClassId>C2W</ClassId>
+      <ClassId>WC2</ClassId>
       <Category>WC2 VINTAGE</Category>
       <FirstYear>55</FirstYear>
       <LastYear>100</LastYear>
     </Categories>
   </Classes>
   <Classes>
-    <ClassId>C2MX</ClassId>
+    <ClassId>XC2</ClassId>
     <Class>C2-Mixed</Class>
     <LongTitle>Canoe Double (C2) Mixed</LongTitle>
     <Categories>
       <CatId>MXC2U10</CatId>
-      <ClassId>C2MX</ClassId>
+      <ClassId>XC2</ClassId>
       <Category>MXC2 U10</Category>
       <FirstYear>1</FirstYear>
       <LastYear>10</LastYear>
     </Categories>
     <Categories>
       <CatId>MXC2U12</CatId>
-      <ClassId>C2MX</ClassId>
+      <ClassId>XC2</ClassId>
       <Category>MXC2 U12</Category>
       <FirstYear>11</FirstYear>
       <LastYear>12</LastYear>
     </Categories>
     <Categories>
       <CatId>MXC2U14</CatId>
-      <ClassId>C2MX</ClassId>
+      <ClassId>XC2</ClassId>
       <Category>MXC2 U14</Category>
       <FirstYear>13</FirstYear>
       <LastYear>14</LastYear>
     </Categories>
     <Categories>
       <CatId>MXC2U16</CatId>
-      <ClassId>C2MX</ClassId>
+      <ClassId>XC2</ClassId>
       <Category>MXC2 U16</Category>
       <FirstYear>15</FirstYear>
       <LastYear>16</LastYear>
     </Categories>
     <Categories>
       <CatId>MXC2U18</CatId>
-      <ClassId>C2MX</ClassId>
+      <ClassId>XC2</ClassId>
       <Category>MXC2 U18</Category>
       <FirstYear>17</FirstYear>
       <LastYear>18</LastYear>
     </Categories>
     <Categories>
       <CatId>MXC2U23</CatId>
-      <ClassId>C2MX</ClassId>
+      <ClassId>XC2</ClassId>
       <Category>MXC2 U23</Category>
       <FirstYear>19</FirstYear>
       <LastYear>23</LastYear>
     </Categories>
     <Categories>
       <CatId>MXC2OPN</CatId>
-      <ClassId>C2MX</ClassId>
+      <ClassId>XC2</ClassId>
       <Category>MXC2 OPEN</Category>
       <FirstYear>24</FirstYear>
       <LastYear>34</LastYear>
     </Categories>
     <Categories>
       <CatId>MXC2MST</CatId>
-      <ClassId>C2MX</ClassId>
+      <ClassId>XC2</ClassId>
       <Category>MXC2 MASTERS</Category>
       <FirstYear>35</FirstYear>
       <LastYear>44</LastYear>
     </Categories>
     <Categories>
       <CatId>MXC2VET</CatId>
-      <ClassId>C2MX</ClassId>
+      <ClassId>XC2</ClassId>
       <Category>MXC2 VETERAN</Category>
       <FirstYear>45</FirstYear>
       <LastYear>54</LastYear>
     </Categories>
     <Categories>
       <CatId>MXC2VINT</CatId>
-      <ClassId>C2MX</ClassId>
+      <ClassId>XC2</ClassId>
       <Category>MXC2 VINTAGE</Category>
       <FirstYear>55</FirstYear>
       <LastYear>100</LastYear>
@@ -640,14 +640,29 @@
     <LongTitle>Women's Wildwater</LongTitle>
   </Classes>
   <Classes>
-    <ClassId>K1T</ClassId>
-    <Class>K1 Teams</Class>
-    <LongTitle>Kayak (K1) Teams</LongTitle>
+    <ClassId>MK1x3</ClassId>
+    <Class>Men's K1 Team</Class>
+    <LongTitle>Men's Kayak Team</LongTitle>
   </Classes>
   <Classes>
-    <ClassId>C1T</ClassId>
-    <Class>C1 Teams</Class>
-    <LongTitle>Canoe Single (C1) Teams</LongTitle>
+    <ClassId>WK1x3</ClassId>
+    <Class>Women's K1 Team</Class>
+    <LongTitle>Women's Kayak Team</LongTitle>
+  </Classes>
+  <Classes>
+    <ClassId>MC1x3</ClassId>
+    <Class>Men's C1 Team</Class>
+    <LongTitle>Men's Canoe Team</LongTitle>
+  </Classes>
+  <Classes>
+    <ClassId>WC1x3</ClassId>
+    <Class>Women's C1 Team</Class>
+    <LongTitle>Women's Canoe Team</LongTitle>
+  </Classes>
+  <Classes>
+    <ClassId>XC2x3</ClassId>
+    <Class>Mixed C2 Team</Class>
+    <LongTitle>Mixed Canoe Double Team</LongTitle>
   </Classes>
   <Classes>
     <ClassId>FR</ClassId>
@@ -943,11 +958,11 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>C1M_BR1_6</RaceId>
+    <RaceId>MC1_BR1_6</RaceId>
     <RaceOrder>21</RaceOrder>
     <StartTime>2026-12-06T09:45:00+11:00</StartTime>
     <Time>+5:00</Time>
-    <ClassId>C1M</ClassId>
+    <ClassId>MC1</ClassId>
     <DisId>BR1</DisId>
     <FirstBib>+1</FirstBib>
     <StartInterval>1:00</StartInterval>
@@ -957,11 +972,11 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>K1W_BR1_6</RaceId>
+    <RaceId>WK1_BR1_6</RaceId>
     <RaceOrder>22</RaceOrder>
     <StartTime>2026-12-06T09:58:00+11:00</StartTime>
     <Time>+5:00</Time>
-    <ClassId>K1W</ClassId>
+    <ClassId>WK1</ClassId>
     <DisId>BR1</DisId>
     <FirstBib>+1</FirstBib>
     <StartInterval>1:00</StartInterval>
@@ -971,11 +986,11 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>C2M_SR_6</RaceId>
+    <RaceId>MC2_SR_6</RaceId>
     <RaceOrder>23</RaceOrder>
     <StartTime>2026-12-06T10:14:00+11:00</StartTime>
     <Time>+5:00</Time>
-    <ClassId>C2M</ClassId>
+    <ClassId>MC2</ClassId>
     <DisId>SR</DisId>
     <FirstBib>+1</FirstBib>
     <StartInterval>3:00</StartInterval>
@@ -985,11 +1000,11 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>K1M_BR1_6</RaceId>
+    <RaceId>MK1_BR1_6</RaceId>
     <RaceOrder>24</RaceOrder>
     <StartTime>2026-12-06T10:23:00+11:00</StartTime>
     <Time>+10:00</Time>
-    <ClassId>K1M</ClassId>
+    <ClassId>MK1</ClassId>
     <DisId>BR1</DisId>
     <FirstBib>+1</FirstBib>
     <StartInterval>1:00</StartInterval>
@@ -999,11 +1014,11 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>C2W_SR_6</RaceId>
+    <RaceId>WC2_SR_6</RaceId>
     <RaceOrder>25</RaceOrder>
     <StartTime>2026-12-06T10:57:00+11:00</StartTime>
     <Time>+5:00</Time>
-    <ClassId>C2W</ClassId>
+    <ClassId>WC2</ClassId>
     <DisId>SR</DisId>
     <FirstBib>+1</FirstBib>
     <StartInterval>3:00</StartInterval>
@@ -1013,11 +1028,11 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>C1W_BR1_6</RaceId>
+    <RaceId>WC1_BR1_6</RaceId>
     <RaceOrder>26</RaceOrder>
     <StartTime>2026-12-06T11:05:00+11:00</StartTime>
     <Time>+10:00</Time>
-    <ClassId>C1W</ClassId>
+    <ClassId>WC1</ClassId>
     <DisId>BR1</DisId>
     <FirstBib>+1</FirstBib>
     <StartInterval>1:00</StartInterval>
@@ -1027,11 +1042,11 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>C1M_BR2_6</RaceId>
+    <RaceId>MC1_BR2_6</RaceId>
     <RaceOrder>27</RaceOrder>
     <StartTime>2026-12-06T11:15:00+11:00</StartTime>
     <Time>+5:00</Time>
-    <ClassId>C1M</ClassId>
+    <ClassId>MC1</ClassId>
     <DisId>BR2</DisId>
     <FirstBib>+1</FirstBib>
     <StartInterval>1:00</StartInterval>
@@ -1041,11 +1056,11 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>K1W_BR2_6</RaceId>
+    <RaceId>WK1_BR2_6</RaceId>
     <RaceOrder>28</RaceOrder>
     <StartTime>2026-12-06T11:28:00+11:00</StartTime>
     <Time>+5:00</Time>
-    <ClassId>K1W</ClassId>
+    <ClassId>WK1</ClassId>
     <DisId>BR2</DisId>
     <FirstBib>+1</FirstBib>
     <StartInterval>1:00</StartInterval>
@@ -1055,11 +1070,11 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>K1M_BR2_6</RaceId>
+    <RaceId>MK1_BR2_6</RaceId>
     <RaceOrder>29</RaceOrder>
     <StartTime>2026-12-06T11:44:00+11:00</StartTime>
     <Time>+10:00</Time>
-    <ClassId>K1M</ClassId>
+    <ClassId>MK1</ClassId>
     <DisId>BR2</DisId>
     <FirstBib>+1</FirstBib>
     <StartInterval>1:00</StartInterval>
@@ -1069,11 +1084,11 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>C1W_BR2_6</RaceId>
+    <RaceId>WC1_BR2_6</RaceId>
     <RaceOrder>30</RaceOrder>
     <StartTime>2026-12-06T12:18:00+11:00</StartTime>
     <Time>+10:00</Time>
-    <ClassId>C1W</ClassId>
+    <ClassId>WC1</ClassId>
     <DisId>BR2</DisId>
     <FirstBib>+1</FirstBib>
     <StartInterval>1:00</StartInterval>
@@ -1083,11 +1098,11 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>C2MX_SR_6</RaceId>
+    <RaceId>XC2_SR_6</RaceId>
     <RaceOrder>31</RaceOrder>
     <StartTime>2026-12-06T12:24:00+11:00</StartTime>
     <Time>+10:00</Time>
-    <ClassId>C2MX</ClassId>
+    <ClassId>XC2</ClassId>
     <DisId>SR</DisId>
     <FirstBib>+1</FirstBib>
     <StartInterval>3:00</StartInterval>
@@ -1097,11 +1112,11 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>K1T_SR_6</RaceId>
+    <RaceId>MK1x3_SR_6</RaceId>
     <RaceOrder>32</RaceOrder>
     <StartTime>2026-12-06T12:40:00+11:00</StartTime>
     <Time>+5:00</Time>
-    <ClassId>K1T</ClassId>
+    <ClassId>MK1x3</ClassId>
     <DisId>TSR</DisId>
     <FirstBib>+1</FirstBib>
     <StartInterval>2:00</StartInterval>
@@ -1111,11 +1126,39 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>C1T_SR_6</RaceId>
+    <RaceId>WK1x3_SR_6</RaceId>
     <RaceOrder>33</RaceOrder>
+    <StartTime>2026-12-06T12:45:00+11:00</StartTime>
+    <Time>+5:00</Time>
+    <ClassId>WK1x3</ClassId>
+    <DisId>TSR</DisId>
+    <FirstBib>+1</FirstBib>
+    <StartInterval>2:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MC1x3_SR_6</RaceId>
+    <RaceOrder>34</RaceOrder>
+    <StartTime>2026-12-06T12:50:00+11:00</StartTime>
+    <Time>+5:00</Time>
+    <ClassId>MC1x3</ClassId>
+    <DisId>TSR</DisId>
+    <FirstBib>+1</FirstBib>
+    <StartInterval>2:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>WC1x3_SR_6</RaceId>
+    <RaceOrder>35</RaceOrder>
     <StartTime>2026-12-06T12:55:00+11:00</StartTime>
     <Time>+5:00</Time>
-    <ClassId>C1T</ClassId>
+    <ClassId>WC1x3</ClassId>
     <DisId>TSR</DisId>
     <FirstBib>+1</FirstBib>
     <StartInterval>2:00</StartInterval>
