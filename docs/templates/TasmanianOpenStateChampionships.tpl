@@ -946,7 +946,7 @@
     <RaceId>C1M_BR1_6</RaceId>
     <RaceOrder>21</RaceOrder>
     <StartTime>2026-12-06T09:45:00+11:00</StartTime>
-    <Time>09:45:00</Time>
+    <Time>+5:00</Time>
     <ClassId>C1M</ClassId>
     <DisId>BR1</DisId>
     <FirstBib>+1</FirstBib>
@@ -960,7 +960,7 @@
     <RaceId>K1W_BR1_6</RaceId>
     <RaceOrder>22</RaceOrder>
     <StartTime>2026-12-06T09:58:00+11:00</StartTime>
-    <Time>09:58:00</Time>
+    <Time>+5:00</Time>
     <ClassId>K1W</ClassId>
     <DisId>BR1</DisId>
     <FirstBib>+1</FirstBib>
@@ -974,7 +974,7 @@
     <RaceId>C2M_SR_6</RaceId>
     <RaceOrder>23</RaceOrder>
     <StartTime>2026-12-06T10:14:00+11:00</StartTime>
-    <Time>10:14:00</Time>
+    <Time>+5:00</Time>
     <ClassId>C2M</ClassId>
     <DisId>SR</DisId>
     <FirstBib>+1</FirstBib>
@@ -988,7 +988,7 @@
     <RaceId>K1M_BR1_6</RaceId>
     <RaceOrder>24</RaceOrder>
     <StartTime>2026-12-06T10:23:00+11:00</StartTime>
-    <Time>10:23:00</Time>
+    <Time>+10:00</Time>
     <ClassId>K1M</ClassId>
     <DisId>BR1</DisId>
     <FirstBib>+1</FirstBib>
@@ -1002,7 +1002,7 @@
     <RaceId>C2W_SR_6</RaceId>
     <RaceOrder>25</RaceOrder>
     <StartTime>2026-12-06T10:57:00+11:00</StartTime>
-    <Time>10:57:00</Time>
+    <Time>+5:00</Time>
     <ClassId>C2W</ClassId>
     <DisId>SR</DisId>
     <FirstBib>+1</FirstBib>
@@ -1016,7 +1016,7 @@
     <RaceId>C1W_BR1_6</RaceId>
     <RaceOrder>26</RaceOrder>
     <StartTime>2026-12-06T11:05:00+11:00</StartTime>
-    <Time>11:05:00</Time>
+    <Time>+10:00</Time>
     <ClassId>C1W</ClassId>
     <DisId>BR1</DisId>
     <FirstBib>+1</FirstBib>
@@ -1030,7 +1030,7 @@
     <RaceId>C1M_BR2_6</RaceId>
     <RaceOrder>27</RaceOrder>
     <StartTime>2026-12-06T11:15:00+11:00</StartTime>
-    <Time>11:15:00</Time>
+    <Time>+5:00</Time>
     <ClassId>C1M</ClassId>
     <DisId>BR2</DisId>
     <FirstBib>+1</FirstBib>
@@ -1044,7 +1044,7 @@
     <RaceId>K1W_BR2_6</RaceId>
     <RaceOrder>28</RaceOrder>
     <StartTime>2026-12-06T11:28:00+11:00</StartTime>
-    <Time>11:28:00</Time>
+    <Time>+5:00</Time>
     <ClassId>K1W</ClassId>
     <DisId>BR2</DisId>
     <FirstBib>+1</FirstBib>
@@ -1058,7 +1058,7 @@
     <RaceId>K1M_BR2_6</RaceId>
     <RaceOrder>29</RaceOrder>
     <StartTime>2026-12-06T11:44:00+11:00</StartTime>
-    <Time>11:44:00</Time>
+    <Time>+10:00</Time>
     <ClassId>K1M</ClassId>
     <DisId>BR2</DisId>
     <FirstBib>+1</FirstBib>
@@ -1072,7 +1072,7 @@
     <RaceId>C1W_BR2_6</RaceId>
     <RaceOrder>30</RaceOrder>
     <StartTime>2026-12-06T12:18:00+11:00</StartTime>
-    <Time>12:18:00</Time>
+    <Time>+10:00</Time>
     <ClassId>C1W</ClassId>
     <DisId>BR2</DisId>
     <FirstBib>+1</FirstBib>
@@ -1086,7 +1086,7 @@
     <RaceId>C2MX_SR_6</RaceId>
     <RaceOrder>31</RaceOrder>
     <StartTime>2026-12-06T12:24:00+11:00</StartTime>
-    <Time>12:24:00</Time>
+    <Time>+10:00</Time>
     <ClassId>C2MX</ClassId>
     <DisId>SR</DisId>
     <FirstBib>+1</FirstBib>
@@ -1100,7 +1100,7 @@
     <RaceId>K1T_SR_6</RaceId>
     <RaceOrder>32</RaceOrder>
     <StartTime>2026-12-06T12:40:00+11:00</StartTime>
-    <Time>12:40:00</Time>
+    <Time>+5:00</Time>
     <ClassId>K1T</ClassId>
     <DisId>TSR</DisId>
     <FirstBib>+1</FirstBib>
@@ -1114,7 +1114,7 @@
     <RaceId>C1T_SR_6</RaceId>
     <RaceOrder>33</RaceOrder>
     <StartTime>2026-12-06T12:55:00+11:00</StartTime>
-    <Time>12:55:00</Time>
+    <Time>+5:00</Time>
     <ClassId>C1T</ClassId>
     <DisId>TSR</DisId>
     <FirstBib>+1</FirstBib>
