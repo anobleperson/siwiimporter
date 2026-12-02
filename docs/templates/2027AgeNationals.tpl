@@ -544,7 +544,7 @@
     <StartTime>2027-01-10T13:30:00+11:00</StartTime>
     <Time>13:30:00</Time>
     <ClassId>WK1x3</ClassId>
-    <DisId>SR</DisId>
+    <DisId>TSR</DisId>
     <FirstBib>+1</FirstBib>
     <StartInterval>2:00</StartInterval>
     <JuryNr>1</JuryNr>
@@ -558,7 +558,7 @@
     <StartTime>2027-01-10T14:05:00+11:00</StartTime>
     <Time>14:05:00</Time>
     <ClassId>MK1x3</ClassId>
-    <DisId>SR</DisId>
+    <DisId>TSR</DisId>
     <FirstBib>+1</FirstBib>
     <StartInterval>2:00</StartInterval>
     <JuryNr>1</JuryNr>
@@ -572,7 +572,7 @@
     <StartTime>2027-01-10T14:55:00+11:00</StartTime>
     <Time>14:55:00</Time>
     <ClassId>WC1x3</ClassId>
-    <DisId>SR</DisId>
+    <DisId>TSR</DisId>
     <FirstBib>+1</FirstBib>
     <StartInterval>2:00</StartInterval>
     <JuryNr>1</JuryNr>
@@ -586,7 +586,7 @@
     <StartTime>2027-01-10T15:20:00+11:00</StartTime>
     <Time>15:20:00</Time>
     <ClassId>MC1x3</ClassId>
-    <DisId>SR</DisId>
+    <DisId>TSR</DisId>
     <FirstBib>+1</FirstBib>
     <StartInterval>2:00</StartInterval>
     <JuryNr>1</JuryNr>

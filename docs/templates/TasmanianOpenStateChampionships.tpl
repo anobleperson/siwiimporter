@@ -1102,7 +1102,7 @@
     <StartTime>2026-12-06T12:40:00+11:00</StartTime>
     <Time>12:40:00</Time>
     <ClassId>K1T</ClassId>
-    <DisId>SR</DisId>
+    <DisId>TSR</DisId>
     <FirstBib>+1</FirstBib>
     <StartInterval>2:00</StartInterval>
     <JuryNr>1</JuryNr>
@@ -1116,7 +1116,7 @@
     <StartTime>2026-12-06T12:55:00+11:00</StartTime>
     <Time>12:55:00</Time>
     <ClassId>C1T</ClassId>
-    <DisId>SR</DisId>
+    <DisId>TSR</DisId>
     <FirstBib>+1</FirstBib>
     <StartInterval>2:00</StartInterval>
     <JuryNr>1</JuryNr>
