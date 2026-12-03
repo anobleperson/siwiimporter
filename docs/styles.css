@@ -138,6 +138,14 @@ body {
   margin-top: 0.75rem;
 }
 
+ul.hint {
+  padding-left: 1.2rem;
+}
+
+ul.hint li + li {
+  margin-top: 0.2rem;
+}
+
 button {
   font-size: 1rem;
   padding: 0.5rem 1.25rem;
@@ -172,6 +180,12 @@ td {
 
 thead {
   background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+/* C2 partner row: needed in the import, but not an entry of its own. */
+tr.partner-row td {
+  opacity: 0.55;
+  font-style: italic;
 }
 
 .options.people-only {

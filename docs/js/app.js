@@ -1,6 +1,6 @@
 import { parseJustGoFile, distinctTicketNames } from "./justgo.js";
 import { CANONICAL_CLASSES } from "./canonicalClasses.js";
-import { generateImportRows, generatePeopleOnlyRows, OUTPUT_HEADER, rowToCsvArray } from "./transform.js";
+import { generateImportRows, generatePeopleOnlyRows, buildOutputTable } from "./transform.js";
 import { serializeCsv } from "./csv.js";
 import { triggerDownload } from "./download.js";
 import { copyToClipboard } from "./clipboard.js";
@@ -177,9 +177,7 @@ async function run() {
   const bibEnabled = allocateBibsInput.checked;
   renderPreview(outputRows, bibEnabled);
 
-  const header = bibEnabled ? [...OUTPUT_HEADER, "Bib"] : OUTPUT_HEADER;
-  const toCsvRow = bibEnabled ? (row) => [...rowToCsvArray(row), String(row.bib ?? "")] : rowToCsvArray;
-  latestCsvText = serializeCsv([header, ...outputRows.map(toCsvRow)]);
+  latestCsvText = serializeCsv(buildOutputTable(outputRows, bibEnabled).map((line) => line.cells));
   latestClipboardText = formatClipboardRows(outputRows);
   downloadBtn.disabled = outputRows.length === 0;
   copyBtn.disabled = outputRows.length === 0;
@@ -272,12 +270,11 @@ function renderIssues(panel, listContainer, issues) {
 function renderPreview(rows, bibEnabled) {
   if (rows.length === 0) return;
   const table = document.createElement("table");
-  const header = bibEnabled ? [...OUTPUT_HEADER, "Bib"] : OUTPUT_HEADER;
-  const toCsvRow = bibEnabled ? (row) => [...rowToCsvArray(row), String(row.bib ?? "")] : rowToCsvArray;
+  const [header, ...body] = buildOutputTable(rows, bibEnabled);
 
   const thead = document.createElement("thead");
   const headRow = document.createElement("tr");
-  for (const label of header) {
+  for (const label of header.cells) {
     const th = document.createElement("th");
     th.textContent = label;
     headRow.appendChild(th);
@@ -286,9 +283,13 @@ function renderPreview(rows, bibEnabled) {
   table.appendChild(thead);
 
   const tbody = document.createElement("tbody");
-  for (const row of rows) {
+  for (const line of body) {
     const tr = document.createElement("tr");
-    for (const value of toCsvRow(row)) {
+    if (line.isPartnerRow) {
+      tr.className = "partner-row";
+      tr.title = "C2 partner row: leave it in";
+    }
+    for (const value of line.cells) {
       const td = document.createElement("td");
       td.textContent = value;
       tr.appendChild(td);

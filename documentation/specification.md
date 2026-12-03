@@ -97,9 +97,10 @@ conventions documented in [`siwi-import-format.md`](siwi-import-format.md)).
   code at all is passed through unchanged.
 - **FR11 — Birthdate output.** ISO `YYYY-MM-DD` format, to avoid
   locale-ambiguous `DateTime.TryParse` behavior on the Canoe123 side.
-- **FR12 — Output shape (CSV download).** Header row: `Family Name, G.Name,
-  2nd Family Name, 2nd G. Name, Ctry, Birthdate, Club, Class, Category` —
-  matching the UI labels in [`siwi-import-format.md`](siwi-import-format.md)
+- **FR12 — Output shape (preview, CSV download, clipboard).** One layout for
+  all three. Header row: `Family Name, G.Name, Ctry., Birthdate, Club, Class,
+  2nd Family Name, 2nd G. Name, Category` (+ `Bib\No.` when bibs are
+  allocated) — matching the UI labels in [`siwi-import-format.md`](siwi-import-format.md)
   so they're recognizable in Canoe123's manual column-chooser dropdown.
   Comma-delimited, RFC4180-ish quoting via `csv.serializeCsv`.
 - **FR13 — Error/warning reporting.** Errors block generation entirely (no
@@ -117,22 +118,22 @@ conventions documented in [`siwi-import-format.md`](siwi-import-format.md)).
     the paste handler's parsing rules (`CheckAndTransformClipboardContent` /
     `TransformClipboard` in `frmCanoe123.cs`), which has no escaping
     mechanism at all.
-  - Row 1 is a label row using Canoe123's own column names — `Family Name,
-    G.Name, Ctry., Birthdate, Club, Class, Category, Bib\No., Ranking,
-    Start\Order` — for the operator's one-time positional column mapping.
+  - Row 1 is a label row using Canoe123's own column names — the FR12
+    columns plus `Bib\No., Ranking, Start\Order` — for the operator's one-time positional column mapping.
     Canoe123 doesn't auto-detect this as a header (every pasted row is
     data), so it must be deleted before "Save to Participants" or it saves
     as a bogus entry.
-  - Fixed 10-column positional order per row: Family Name, Given Name, NOC,
-    Birthdate, Club, Class, Category, Bib, Ranking, Start Order. The last
-    three are always blank (this app has no bib/ranking/start-order data)
-    but the columns are kept for alignment.
-  - C2 crews: unlike the CSV download (which uses dedicated "2nd Family
-    Name"/"2nd G.Name" columns), the clipboard format has no such columns —
-    Canoe123's paste handler instead expects the second crew member's name
-    on its own row directly below, name fields only. This requires the "2nd
-    C2 Name in 2nd row" toggle enabled in Canoe123, which is UI state this
-    app cannot set — documented as a prerequisite in the in-page hint text.
+  - Fixed 12-column positional order per row (FR12 + Bib, Ranking, Start
+    Order). Ranking/Start Order are always blank but kept for alignment.
+  - C2 crews (all three outputs): the partner is in the 2nd-name columns,
+    which sit after Class, AND every C2-class row is followed by a partner
+    row (partner's names in Family Name/G.Name, everything else blank —
+    blank names when the partner is unknown). This works with Canoe123's
+    "2nd C2 Name in 2nd row" toggle either way: on, reading the Class cell
+    copies the next row's names in and skips that row, then the 2nd-name
+    columns (read later, left to right) override them; off, the partner
+    row has no Class and is ignored. Without the partner row, a toggle-on
+    import would swallow the next real entry (and its bib) as the partner.
   - Clicking the button shows transient "Copied!"/"Copy failed" feedback on
     the button label for 1.5s.
 - **FR16 — Malformed-input handling.** A thrown parse error (unparseable
@@ -406,9 +407,9 @@ which is what makes them unit-testable under Node.
   temporary `<a>` click.
 - **`clipboardFormat.js`** — `formatClipboardRows(rows)` → tab-delimited,
   `\r\n`-joined text per FR15: a Canoe123-labeled header row, then per row
-  the 10-column positional layout (with `row.bib`, if set by FR19, written
-  into the Bib column), with a C2 partner's name emitted as a separate
-  following row, unbibbed. `sanitizeField` strips stray tab/CR/LF from a
+  the 12-column positional layout (with `row.bib`, if set by FR19, written
+  into the Bib column), with a partner row after every C2-class row (see FR15),
+  unbibbed. `sanitizeField` strips stray tab/CR/LF from a
   value (the paste format has no quoting mechanism to protect against
   those splitting a row into the wrong columns).
 - **`clipboard.js`** — `copyToClipboard(text)`: `navigator.clipboard.writeText`

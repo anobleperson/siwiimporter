@@ -118,9 +118,9 @@ test("partner not found is an error, but the crew is imported with the name as t
 });
 
 test("a partner typed as a first name only goes in the 2nd given name", () => {
-  const alice = record({ classTokens: ["C2"], c2PartnerName: "Nia" });
+  const alice = record({ classTokens: ["C2"], c2PartnerName: "Kim" });
   const { rows } = generateImportRows([alice], siwiConfigWithC2());
-  assert.deepEqual([rows[0].givenName2, rows[0].familyName2], ["Nia", ""]);
+  assert.deepEqual([rows[0].givenName2, rows[0].familyName2], ["Kim", ""]);
 });
 
 test("ambiguous partner match (duplicate name in roster) is an error; crew imported with the name as typed", () => {
@@ -204,4 +204,61 @@ test("missing crew ClassId in the project is an error; crew imported with Class 
   assert.equal(rows[0].givenName2, "Beth");
   assert.equal(errors.length, 1);
   assert.match(errors[0].message, /not a recognized class/);
+});
+
+test("crew forms when only one paddler named the other, by first name; one row, from the earlier paddler", () => {
+  // The paddler who left the partner blank comes first in the file — the
+  // case that used to produce two half-crews.
+  const kim = record({ firstName: "Kim", lastName: "Kerr", gender: "Female", dob: "14/3/2000", classTokens: ["C2"], sourceRowIndex: 1 });
+  const lou = record({ firstName: "Lou", lastName: "Lane", gender: "Female", dob: "29/10/2000", classTokens: ["C2"], c2PartnerName: "Kim", sourceRowIndex: 2 });
+
+  const { rows, errors, warnings } = generateImportRows([kim, lou], siwiConfigWithC2());
+  assert.deepEqual(errors.map((e) => e.message), []);
+  assert.equal(rows.length, 1);
+  assert.deepEqual(
+    [rows[0].familyName, rows[0].givenName, rows[0].familyName2, rows[0].givenName2, rows[0].classId],
+    ["Kerr", "Kim", "Lane", "Lou", "WC2"]
+  );
+  assert.equal(warnings.length, 1);
+  assert.equal(warnings[0].person, "Lou Lane");
+  assert.match(warnings[0].message, /matched to "Kim Kerr" by first name only/);
+});
+
+test("first-name-only partner shared by two entrants is ambiguous", () => {
+  const alice = record({ firstName: "Alice", lastName: "Anderson", classTokens: ["C2"], c2PartnerName: "Kim", sourceRowIndex: 1 });
+  const kim1 = record({ firstName: "Kim", lastName: "Kerr", sourceRowIndex: 2 });
+  const kim2 = record({ firstName: "Kim", lastName: "Smith", sourceRowIndex: 3 });
+
+  const { rows, errors } = generateImportRows([alice, kim1, kim2], siwiConfigWithC2());
+  assert.equal(rows.length, 1);
+  assert.deepEqual([rows[0].givenName2, rows[0].familyName2], ["Kim", ""]);
+  assert.equal(errors.length, 1);
+  assert.match(errors[0].message, /multiple entries/);
+});
+
+test("mutual pairs are settled before one-sided claims", () => {
+  // Cy names Beth, but Beth and Alice named each other: Alice+Beth crew,
+  // Cy left unpaired.
+  const cy = record({ firstName: "Cy", lastName: "Cole", gender: "Female", classTokens: ["C2"], c2PartnerName: "Beth Brown", sourceRowIndex: 1 });
+  const alice = record({ firstName: "Alice", lastName: "Anderson", gender: "Female", classTokens: ["C2"], c2PartnerName: "Beth Brown", sourceRowIndex: 2 });
+  const beth = record({ firstName: "Beth", lastName: "Brown", gender: "Female", classTokens: ["C2"], c2PartnerName: "Alice Anderson", sourceRowIndex: 3 });
+
+  const { rows, errors } = generateImportRows([cy, alice, beth], siwiConfigWithC2());
+  assert.equal(rows.length, 2);
+  assert.deepEqual([rows[0].givenName, rows[0].givenName2], ["Cy", "Beth"]);
+  assert.deepEqual([rows[1].givenName, rows[1].givenName2], ["Alice", "Beth"]);
+  assert.equal(errors.length, 1);
+  assert.match(errors[0].message, /already paired with someone else/);
+});
+
+test("partner who didn't enter C2 themselves is still paired, even when earlier in the file", () => {
+  const beth = record({ firstName: "Beth", lastName: "Brown", gender: "Female", classTokens: ["K1"], sourceRowIndex: 1 });
+  const alice = record({ firstName: "Alice", lastName: "Anderson", gender: "Female", classTokens: ["C2"], c2PartnerName: "Beth Brown", sourceRowIndex: 2 });
+  const config = siwiConfigWithC2();
+  config.classes.set("WK1", { classId: "WK1", categories: [] });
+
+  const { rows } = generateImportRows([beth, alice], config);
+  const crew = rows.filter((r) => r.classId === "WC2");
+  assert.equal(crew.length, 1);
+  assert.deepEqual([crew[0].givenName, crew[0].givenName2], ["Alice", "Beth"]);
 });

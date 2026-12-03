@@ -13,17 +13,25 @@ import { findCategory } from "./categories.js";
 import { KAYAK_CROSS_SPLIT, KAYAK_CROSS_U15_MAX_AGE } from "./canonicalClasses.js";
 import { countryNameToNoc } from "./noc.js";
 
+// One column layout for the preview, CSV download and clipboard. Labels
+// match Canoe123's Import tab column chooser. The 2nd-name columns sit
+// AFTER Class on purpose: Canoe123 reads a row's cells left to right, and
+// with "2nd C2 Name in 2nd row" on, reading the Class cell copies the next
+// row's names into the 2nd-name fields — the 2nd-name columns, read
+// afterwards, then overwrite that with the intended partner.
 export const OUTPUT_HEADER = [
   "Family Name",
   "G.Name",
-  "2nd Family Name",
-  "2nd G. Name",
-  "Ctry",
+  "Ctry.",
   "Birthdate",
   "Club",
   "Class",
+  "2nd Family Name",
+  "2nd G. Name",
   "Category",
 ];
+
+export const BIB_HEADER = "Bib\\No.";
 
 /**
  * @typedef {Object} Issue
@@ -60,8 +68,7 @@ export function generateImportRows(records, classesConfig) {
   const rows = [];
   const errors = [];
   const warnings = [];
-  const nameIndex = buildNameIndex(records);
-  const consumedC2 = new Set();
+  const c2Plan = planC2Crews(records);
 
   // Disambiguation (FR10) is scoped to this event's actual participants —
   // records with no class tokens never produce a Club output cell, so their
@@ -82,7 +89,7 @@ export function generateImportRows(records, classesConfig) {
       if (isTeamEventToken(normalized)) {
         warnTeamEventSkipped(record, token, ctx);
       } else if (normalized === "C2") {
-        processC2(record, nameIndex, consumedC2, ctx);
+        processC2(record, c2Plan, ctx);
       } else {
         processSolo(record, normalized, ctx);
       }
@@ -199,14 +206,62 @@ export function rowToCsvArray(row) {
   return [
     row.familyName,
     row.givenName,
-    row.familyName2,
-    row.givenName2,
     row.noc,
     row.birthdate,
     row.club,
     row.classId,
+    row.familyName2,
+    row.givenName2,
     row.category,
   ];
+}
+
+/**
+ * Same substring test Canoe123 applies to the Class cell on import
+ * (frmCanoe123.cs, toolImportSavetoParticipants_Click).
+ */
+export function isC2Class(classId) {
+  const value = String(classId ?? "");
+  return value.includes("C2") || value.includes("C 2") || value.includes("C-2");
+}
+
+/**
+ * Does this row get a partner row under it? Every C2-class row does, even
+ * with no partner known: with "2nd C2 Name in 2nd row" on, Canoe123 treats
+ * the row after ANY C2-class row as the partner and skips it, so without
+ * this row it would swallow the next real entry (and its bib).
+ */
+export function needsPartnerRow(row) {
+  return isC2Class(row.classId) || Boolean(row.familyName2 || row.givenName2);
+}
+
+/**
+ * The partner row: the partner's names in Family Name / G.Name, everything
+ * else blank. With the Canoe123 toggle on it's consumed as the partner
+ * (then overridden by the 2nd-name columns); with it off, its blank Class
+ * means Canoe123 ignores it. Either way it's never saved as an entry.
+ */
+export function partnerRowArray(row, width) {
+  const cells = [row.familyName2, row.givenName2];
+  while (cells.length < width) cells.push("");
+  return cells;
+}
+
+/**
+ * Header + data rows (each C2 crew followed by its partner row) for the
+ * preview and the CSV download.
+ * @returns {{cells: string[], isPartnerRow: boolean}[]}
+ */
+export function buildOutputTable(rows, bibEnabled) {
+  const header = bibEnabled ? [...OUTPUT_HEADER, BIB_HEADER] : [...OUTPUT_HEADER];
+  const table = [{ cells: header, isPartnerRow: false }];
+  for (const row of rows) {
+    const cells = rowToCsvArray(row);
+    if (bibEnabled) cells.push(String(row.bib ?? ""));
+    table.push({ cells, isPartnerRow: false });
+    if (needsPartnerRow(row)) table.push({ cells: partnerRowArray(row, header.length), isPartnerRow: true });
+  }
+  return table;
 }
 
 export function normalizeClassToken(token) {
@@ -333,29 +388,89 @@ function processSolo(record, classToken, ctx) {
   });
 }
 
-function processC2(record, nameIndex, consumedC2, ctx) {
-  if (consumedC2.has(record)) return; // already paired via a partner's row
-  const { errors } = ctx;
+function hasC2Token(record) {
+  return record.classTokens.some((token) => canonicalizeEventToken(normalizeClassToken(token)) === "C2");
+}
 
-  // Find the partner. If that fails, the row is still imported with the
-  // partner name exactly as typed in the 2nd name columns.
-  const partnerNameRaw = (record.c2PartnerName ?? "").trim();
-  let partner = null;
-  let partnerProblem = null; // [field value, message start]
-  if (!partnerNameRaw) {
-    partnerProblem = [undefined, "C2 class selected but no partner name was given"];
-  } else {
-    const key = partnerNameRaw.toLowerCase().replace(/\s+/g, " ");
-    const candidates = (nameIndex.get(key) ?? []).filter((r) => r !== record);
-    if (candidates.length === 0) {
-      partnerProblem = [partnerNameRaw, `C2 partner "${partnerNameRaw}" was not found among the entries`];
-    } else if (candidates.length > 1) {
-      partnerProblem = [partnerNameRaw, `C2 partner name "${partnerNameRaw}" matches multiple entries; cannot determine which one`];
-    } else if (consumedC2.has(candidates[0])) {
-      partnerProblem = [partnerNameRaw, `C2 partner "${partnerNameRaw}" is already paired with someone else`];
-    } else {
-      partner = candidates[0];
+/**
+ * Looks up the partner a C2 entrant typed. A full-name match wins; a single
+ * word that matches no full name falls back to a first-name match, accepted
+ * only when exactly one other entrant has that first name.
+ * @returns {{partner: object|null, viaFirstName?: boolean, problem?: [string|undefined, string]}}
+ */
+function lookupC2Partner(record, nameIndex, firstNameIndex) {
+  const raw = (record.c2PartnerName ?? "").trim();
+  if (!raw) return { partner: null, problem: [undefined, "C2 class selected but no partner name was given"] };
+
+  const key = raw.toLowerCase().replace(/\s+/g, " ");
+  let candidates = (nameIndex.get(key) ?? []).filter((r) => r !== record);
+  let viaFirstName = false;
+  if (candidates.length === 0 && !key.includes(" ")) {
+    candidates = (firstNameIndex.get(key) ?? []).filter((r) => r !== record);
+    viaFirstName = true;
+  }
+  if (candidates.length === 0) {
+    return { partner: null, problem: [raw, `C2 partner "${raw}" was not found among the entries`] };
+  }
+  if (candidates.length > 1) {
+    return { partner: null, problem: [raw, `C2 partner name "${raw}" matches multiple entries; cannot determine which one`] };
+  }
+  return { partner: candidates[0], viaFirstName };
+}
+
+/**
+ * Works out every C2 crew before any row is emitted, so a crew is formed
+ * whichever of the two paddlers named the other — including when only one
+ * of them did (the other left the partner field blank or typo'd it).
+ * Mutual pairings are settled first, then one-sided ones in file order.
+ * The crew's row comes from whichever paddler appears first in the file.
+ */
+function planC2Crews(records) {
+  const nameIndex = buildNameIndex(records);
+  const firstNameIndex = new Map();
+  for (const record of records) {
+    const key = (record.firstName ?? "").trim().toLowerCase();
+    if (!key) continue;
+    if (!firstNameIndex.has(key)) firstNameIndex.set(key, []);
+    firstNameIndex.get(key).push(record);
+  }
+
+  const entrants = records.filter(hasC2Token);
+  const lookups = new Map(entrants.map((r) => [r, lookupC2Partner(r, nameIndex, firstNameIndex)]));
+  const order = new Map(records.map((r, i) => [r, i]));
+  const partnerOf = new Map();
+
+  const pair = (a, b) => {
+    partnerOf.set(a, b);
+    partnerOf.set(b, a);
+  };
+  for (const record of entrants) {
+    const { partner } = lookups.get(record);
+    if (partner && !partnerOf.has(record) && !partnerOf.has(partner) && lookups.get(partner)?.partner === record) {
+      pair(record, partner);
     }
+  }
+  for (const record of entrants) {
+    const { partner } = lookups.get(record);
+    if (partner && !partnerOf.has(record) && !partnerOf.has(partner)) pair(record, partner);
+  }
+
+  return { lookups, partnerOf, order };
+}
+
+function processC2(record, plan, ctx) {
+  const { errors } = ctx;
+  const partner = plan.partnerOf.get(record) ?? null;
+  // The crew is emitted once, from whichever paddler comes first in the file.
+  // (A partner who didn't enter C2 themselves never reaches here, so the
+  // entrant who named them always emits the crew.)
+  if (partner && hasC2Token(partner) && plan.order.get(partner) < plan.order.get(record)) return;
+
+  const lookup = plan.lookups.get(record);
+  const partnerNameRaw = (record.c2PartnerName ?? "").trim();
+  let partnerProblem = null; // [field value, message start]
+  if (!partner) {
+    partnerProblem = lookup.problem ?? [partnerNameRaw, `C2 partner "${partnerNameRaw}" is already paired with someone else`];
   }
 
   const letter = genderLetter(record.gender);
@@ -408,22 +523,7 @@ function processC2(record, nameIndex, consumedC2, ctx) {
     ? resolveCategory(record, crewClassId, classDef, age, birthYears.length > 0, errors)
     : null;
 
-  consumedC2.add(record);
-  if (partner) consumedC2.add(partner);
-
-  // The partner named someone else as *their* C2 partner — paired anyway
-  // (first come, first served) but worth a check.
-  if (partner && partner.c2PartnerName && normalizeName(partner.c2PartnerName, "") !== normalizeName(record.firstName, record.lastName)) {
-    ctx.warnings.push(
-      issue(
-        partner,
-        "C2 Partner Name",
-        partner.c2PartnerName,
-        `Paired in C2 with "${record.firstName} ${record.lastName}" (who named them), but they named "${partner.c2PartnerName}" as their partner.`,
-        "warning"
-      )
-    );
-  }
+  if (partner) warnAboutCrewPairing(record, partner, plan, ctx);
 
   // Unmatched partner: first word as given name, the rest as family name.
   const [typedGiven = "", ...typedFamily] = partnerNameRaw ? partnerNameRaw.split(/\s+/) : [];
@@ -440,6 +540,25 @@ function processC2(record, nameIndex, consumedC2, ctx) {
     category: category ? category.catId : "",
     categoryAge: age,
   });
+}
+
+// Pairings worth a second look: a partner matched on first name only, or a
+// paddler paired with someone other than the partner they named (first
+// come, first served).
+function warnAboutCrewPairing(a, b, plan, ctx) {
+  for (const [member, other] of [[a, b], [b, a]]) {
+    const lookup = plan.lookups.get(member);
+    const typed = (member.c2PartnerName ?? "").trim();
+    if (!typed) continue;
+    const otherName = `${other.firstName} ${other.lastName}`;
+    let message = null;
+    if (lookup?.partner === other && lookup.viaFirstName) {
+      message = `C2 partner "${typed}" matched to "${otherName}" by first name only; check this is the right paddler.`;
+    } else if (lookup?.partner !== other) {
+      message = `Paired in C2 with "${otherName}" (who named them), but they named "${typed}" as their partner.`;
+    }
+    if (message) ctx.warnings.push(issue(member, "C2 Partner Name", typed, message, "warning"));
+  }
 }
 
 /**

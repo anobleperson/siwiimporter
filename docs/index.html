@@ -10,9 +10,8 @@
   <main>
     <h1>SIWI Importer</h1>
     <p class="lede">
-      Cross-references a JustGo attendee export against Canoe123's standard classes and
-      categories and generates a CSV ready to paste into Canoe123's Import tab.
-      Everything runs in your browser — no files are uploaded anywhere.
+      Turns a JustGo attendee export into entries for Canoe123's Import tab.
+      Runs in your browser; nothing is uploaded.
     </p>
 
     <div class="uploads">
@@ -75,16 +74,15 @@
       </label>
       <label>
         <input type="checkbox" id="split-kayak-cross" />
-        Split Kayak Cross into U15 and Open (for the Tasmanian Open State Championships template)
+        Split Kayak Cross into U15 and Open (Tas Open template)
       </label>
-      <p class="field-note">Paddlers aged 15 or under in the race year go to MX1U15/WX1U15; everyone else to MX1/WX1 (Open). Leave off for templates that only have MX1/WX1.</p>
+      <p class="field-note">15 and under → MX1U15/WX1U15; others → MX1/WX1.</p>
     </fieldset>
 
     <section class="templates">
       <h2>Siwi templates</h2>
       <p class="lede">
-        Starter Canoe123 project files with classes and categories already configured.
-        Open one directly in Canoe123.
+        Canoe123 project files with classes and categories set up. Open one in Canoe123.
       </p>
       <ul id="templates-list"></ul>
     </section>
@@ -104,16 +102,12 @@
       <button id="download-btn" disabled>Download CSV</button>
       <button id="copy-btn" disabled>Copy to clipboard</button>
     </div>
-    <p class="hint">
-      "Copy to clipboard" pastes directly into Canoe123's Import tab (tab-delimited).
-      Row 1 is a label row, matching Canoe123's own column names — Family Name,
-      G.Name, Ctry., Birthdate, Club, Class, Category, Bib\No., Ranking,
-      Start\Order — for setting the column mapping on your first paste; Canoe123
-      doesn't recognize it as a header, so delete that row
-      before "Save to Participants" or it'll be saved as a bogus entry. For C2 crews,
-      enable "2nd C2 Name in 2nd row" in Canoe123 first, since the second paddler's name
-      is supplied on its own row immediately below the crew's row.
-    </p>
+    <ul class="hint">
+      <li>Paste into Canoe123's Import tab. The CSV and preview match the clipboard.</li>
+      <li>Row 1 holds column labels: use them to map columns, then <strong>delete it</strong> before saving.</li>
+      <li><strong>C2 partners</strong> go in the 2nd Family Name / 2nd G. Name columns. Fill in missing ones there.</li>
+      <li>Leave the greyed row under each C2 crew in place.</li>
+    </ul>
 
     <div id="preview" class="preview"></div>
   </main>
