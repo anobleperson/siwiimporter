@@ -132,9 +132,9 @@ test("a person on two rows still shares one bib when missing bibs are skipped", 
 
 test("an XC2 crew takes its lead paddler's bib from their other entry", () => {
   const rows = [
-    row({ familyName: "Wakefield", givenName: "Andrew", classId: "XC2", categoryAge: 58 }),
-    row({ familyName: "Wakefield", givenName: "Andrew", classId: "MK1", categoryAge: 58 }),
-    row({ familyName: "Kimber", givenName: "Bronwyn", classId: "WK1", categoryAge: 46 }),
+    row({ familyName: "Lead", givenName: "Pat", classId: "XC2", categoryAge: 58 }),
+    row({ familyName: "Lead", givenName: "Pat", classId: "MK1", categoryAge: 58 }),
+    row({ familyName: "Other", givenName: "Sam", classId: "WK1", categoryAge: 46 }),
   ];
   const result = allocateBibs(rows);
   const mk1 = result.find((r) => r.classId === "MK1");
