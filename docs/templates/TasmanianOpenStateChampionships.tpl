@@ -723,7 +723,7 @@
     <ClassId>WX1U15</ClassId>
     <DisId>XT</DisId>
     <FirstBib>+1</FirstBib>
-    <MaxStarters>16</MaxStarters>
+    <MaxStarters>8</MaxStarters>
     <StartInterval>0:45</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>2</CourseNr>
@@ -738,7 +738,7 @@
     <ClassId>MX1U15</ClassId>
     <DisId>XT</DisId>
     <FirstBib>+1</FirstBib>
-    <MaxStarters>16</MaxStarters>
+    <MaxStarters>8</MaxStarters>
     <StartInterval>0:45</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>2</CourseNr>
@@ -753,7 +753,7 @@
     <ClassId>WX1</ClassId>
     <DisId>XT</DisId>
     <FirstBib>+1</FirstBib>
-    <MaxStarters>16</MaxStarters>
+    <MaxStarters>8</MaxStarters>
     <StartInterval>0:45</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>2</CourseNr>
@@ -1185,14 +1185,14 @@
   </CourseData>
   <Events>
     <EventId />
-    <Description>v1.1 · 2026-12-04 13:58</Description>
+    <Description>Tasmanian Open and Junior State Championships December 2026 v1.3 · 2026-12-04 14:07</Description>
     <MainTitle>SLALOM Tasmanian Open and Junior State Championships December 2026</MainTitle>
     <SubTitle>SLALOM
 Open - 19 Years and Over
 Junior - 18 Years and Under as at 31 Dec 2026</SubTitle>
-    <Location>Forth, Tasmania</Location>
+    <Location>Gretna, Tasmania</Location>
     <Country>Australia</Country>
-    <Facility>River Forth</Facility>
+    <Facility>Gretna</Facility>
     <StartDate>2026-12-05T00:00:00+11:00</StartDate>
     <EndDate>2026-12-06T00:00:00+11:00</EndDate>
     <CanoeDiscipline>Slalom</CanoeDiscipline>
