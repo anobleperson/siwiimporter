@@ -244,6 +244,29 @@ immediately, like the race-year radios.
   default. Records whose ticket is unticked are left out (e.g. a
   non-paddler BBQ ticket). The selection survives changing other options
   and resets when a new file is chosen.
+- **FR22 — Kayak Cross bracket bibs in downloaded templates.** When
+  Canoe123 builds the first bracket round of a Kayak Cross class (Heats
+  `X8`, Quarterfinals `X4` or Semifinals `XS`) from the Time Trial, it gives
+  every qualifier a new bib, `(that round's FirstBib − 1) + seed`, whatever
+  the event's bib handling and ignoring Canoe123's Missing Bibs list. The
+  "Kayak Cross bracket bibs" options in the templates section control
+  those numbers:
+  - **Start new bibs at** (default `100`).
+  - **Missing bib numbers**: comma-separated numbers and `a-b` ranges,
+    pre-filled with DCC's missing bibs `126, 131, 150-160`. Anything else
+    is reported under the field and blocks the patched download.
+
+  Downloading a template that has Kayak Cross bracket rounds sets
+  `FirstBib` on each class's first bracket round (the earliest of `X8`,
+  `X4`, `XS` it has), replacing any value already there. Classes are taken
+  in schedule (`RaceOrder`) order. Each range holds a full bracket (32 /
+  16 / 8); the first starts at the start bib, each later one at the lowest
+  multiple of 10 above the previous range's last bib, and a range that
+  would contain a missing bib moves up 10 at a time. Each template's list
+  entry shows the ranges its download will get, updated as the options
+  change. Templates with no bracket rounds download unchanged, and if the
+  template can't be fetched the plain link is used. The static files in
+  `docs/templates/` carry the ranges for the defaults.
 
 ### 2.2 Non-functional requirements
 
@@ -286,6 +309,7 @@ docs/
     nameCase.js             FR17: family/given name casing, pure
     forerunners.js          FR18: synthetic Forerunner OutputRow builder, pure
     bibAllocation.js        FR19: bib numbering + group reordering, pure
+    kayakCrossBibs.js       FR22: Kayak Cross bracket FirstBib ranges for template downloads, pure
     app.js                 wires file input + race-year radios + option checkboxes, orchestrates, renders results
 documentation/            reference docs, not deployed by GitHub Pages
   specification.md         this document
@@ -517,6 +541,7 @@ external devDependencies. 69/69 passing as of this writing.
 | `peopleOnly.test.js` | FR20/FR21 against the synthetic `examples/Attendees - People Only Kayak Cross Example.csv`: missing-Classes-column detection, ticket names, X1/K1/None class assignment, unrecognized-gender and bad-DOB handling, out-of-range age error, blank-name skip, bib grouping of blank-Class rows by gender |
 | `nameCase.test.js` | `toUpperFamilyCase`/`toTitleGivenCase` on plain and hyphenated/multi-word values, `normalizeRowNames` touching only the four name fields |
 | `forerunners.test.js` | `buildForerunnerRows` shape and order (2 rows, `classId: "FR"`, blank Given Name/Category, `categoryAge: null`) |
+| `kayakCrossBibs.test.js` | FR22: bib-list parsing (numbers, ranges, bad tokens), first bracket round per class, next-ten spacing in schedule order, skipping missing bibs (Tas Open and Nationals layouts with DCC's list), FirstBib inserted after DisId with CRLF kept or replaced, non-KX templates unchanged, every shipped KX template patched once per class |
 | `bibAllocation.test.js` | forerunner ordering, sorting youngest-first then by name, one shared bib per person across multiple rows, the multiple-of-5 rounding (including off an exact multiple), an empty group not breaking the rounding, no-forerunners/no-women edge cases, and that the returned array is reordered into bib order rather than preserving upload order |
 
 `clipboardFormat.js` (FR15) still has no automated unit test — it's

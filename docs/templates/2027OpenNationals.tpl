@@ -415,6 +415,7 @@
     <Time>13:15:00</Time>
     <ClassId>WX1</ClassId>
     <DisId>X8</DisId>
+    <FirstBib>170</FirstBib>
     <StartInterval>4:00</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>1</CourseNr>
@@ -428,6 +429,7 @@
     <Time>13:50:00</Time>
     <ClassId>MX1</ClassId>
     <DisId>X8</DisId>
+    <FirstBib>210</FirstBib>
     <StartInterval>4:00</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>1</CourseNr>
@@ -796,7 +798,7 @@
   </CourseData>
   <Events>
     <EventId />
-    <Description />
+    <Description>v1.0 · 2026-12-04 13:58</Description>
     <MainTitle>2027 Canoe Slalom Open National Championships and Kayak Cross</MainTitle>
     <SubTitle>Bradys, Tasmania</SubTitle>
     <Location>Tasmania</Location>

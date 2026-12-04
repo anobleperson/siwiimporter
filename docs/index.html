@@ -84,6 +84,25 @@
       <p class="lede">
         Canoe123 project files with classes and categories set up. Open one in Canoe123.
       </p>
+      <fieldset class="options kx-bibs">
+        <legend>Kayak Cross bracket bibs</legend>
+        <label>
+          Start new bibs at
+          <input type="number" id="kx-start-bib" min="1" step="1" value="100" inputmode="numeric" />
+        </label>
+        <label class="kx-missing">
+          Missing bib numbers
+          <input type="text" id="kx-missing-bibs" value="126, 131, 150-160" spellcheck="false" />
+        </label>
+        <p class="field-note">
+          Canoe123 gives every qualifier a new bib (their seed) in the first bracket round after the
+          Time Trial. Downloaded templates set each class's range: a full bracket (Heats 32,
+          Quarterfinals 16, Semifinals 8), the next class starting at the next ten, skipping any range
+          with a missing bib. Separate numbers with commas; use 150-160 for a run. Pre-filled with DCC's
+          missing bibs.
+        </p>
+        <p id="kx-bibs-error" class="field-note field-error" hidden></p>
+      </fieldset>
       <ul id="templates-list"></ul>
     </section>
 

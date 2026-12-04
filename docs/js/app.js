@@ -9,6 +9,7 @@ import { normalizeRowNames } from "./nameCase.js";
 import { buildForerunnerRows } from "./forerunners.js";
 import { allocateBibs } from "./bibAllocation.js";
 import { TEMPLATES } from "./templates.js";
+import { applyBracketBibs, parseBibList } from "./kayakCrossBibs.js";
 
 const justgoInput = document.getElementById("justgo-file");
 const yearInputs = document.querySelectorAll('input[name="race-year"]');
@@ -28,6 +29,14 @@ const warningsEl = document.getElementById("warnings");
 const warningsListEl = document.getElementById("warnings-list");
 const previewEl = document.getElementById("preview");
 const templatesListEl = document.getElementById("templates-list");
+const kxStartBibInput = document.getElementById("kx-start-bib");
+const kxMissingBibsInput = document.getElementById("kx-missing-bibs");
+const kxBibsErrorEl = document.getElementById("kx-bibs-error");
+// Template text, fetched once, keyed by file. Kayak Cross bracket FirstBibs
+// (FR22) are written into the download from the current options, so each
+// list entry shows the ranges the download will get.
+const templateText = new Map();
+const templateRangesEl = new Map();
 const downloadBtn = document.getElementById("download-btn");
 const copyBtn = document.getElementById("copy-btn");
 const statusEl = document.getElementById("status");
@@ -241,13 +250,69 @@ function renderTemplates() {
     a.href = template.file;
     a.setAttribute("download", "");
     a.textContent = template.name;
+    a.addEventListener("click", (event) => downloadTemplate(event, template));
     li.appendChild(a);
     const desc = document.createElement("span");
     desc.className = "template-description";
     desc.textContent = ` — ${template.description}`;
     li.appendChild(desc);
+    const ranges = document.createElement("div");
+    ranges.className = "template-ranges";
+    ranges.hidden = true;
+    li.appendChild(ranges);
+    templateRangesEl.set(template.file, ranges);
     templatesListEl.appendChild(li);
   }
+  for (const template of TEMPLATES) {
+    fetch(template.file)
+      .then((response) => (response.ok ? response.text() : Promise.reject(new Error(response.statusText))))
+      .then((text) => {
+        templateText.set(template.file, text);
+        renderTemplateRanges();
+      })
+      .catch(() => {
+        // The plain link download still works; it just won't get the options.
+      });
+  }
+  kxStartBibInput.addEventListener("input", renderTemplateRanges);
+  kxMissingBibsInput.addEventListener("input", renderTemplateRanges);
+}
+
+/** @returns {{startBib: number, missingBibs: Set<number>} | null} null when invalid */
+function readKxBibOptions() {
+  const startBib = Number(kxStartBibInput.value);
+  const { bibs, invalid } = parseBibList(kxMissingBibsInput.value);
+  const problems = [];
+  if (!Number.isInteger(startBib) || startBib < 1) problems.push("Start new bibs at must be a whole number of 1 or more.");
+  if (invalid.length > 0) problems.push(`Not a bib number or range: ${invalid.join(", ")}.`);
+  kxBibsErrorEl.hidden = problems.length === 0;
+  kxBibsErrorEl.textContent = problems.join(" ");
+  return problems.length === 0 ? { startBib, missingBibs: bibs } : null;
+}
+
+function renderTemplateRanges() {
+  const options = readKxBibOptions();
+  for (const [file, el] of templateRangesEl) {
+    const text = templateText.get(file);
+    const plan = text && options ? applyBracketBibs(text, options).plan : [];
+    el.hidden = plan.length === 0;
+    el.textContent = plan.map((p) => `${p.classId} ${p.disId} ${p.firstBib}–${p.lastBib}`).join(" · ");
+  }
+}
+
+function downloadTemplate(event, template) {
+  const text = templateText.get(template.file);
+  if (!text) return; // not fetched (yet): fall back to the plain link
+  const options = readKxBibOptions();
+  if (!options) {
+    event.preventDefault();
+    kxMissingBibsInput.focus();
+    return;
+  }
+  const { text: out, plan } = applyBracketBibs(text, options);
+  if (plan.length === 0) return; // nothing to change: the plain link is identical
+  event.preventDefault();
+  triggerDownload(out, template.file.split("/").pop(), "application/octet-stream");
 }
 
 function renderFatal(err) {

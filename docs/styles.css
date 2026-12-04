@@ -96,6 +96,35 @@ body {
   color: #667085;
 }
 
+.template-ranges {
+  color: #667085;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.kx-bibs input[type="number"] {
+  width: 6rem;
+}
+
+.kx-bibs .kx-missing {
+  flex: 1 1 18rem;
+}
+
+.kx-bibs .kx-missing input {
+  flex: 1;
+  min-width: 0;
+}
+
+.kx-bibs .field-note {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.field-error {
+  color: var(--error-fg);
+  font-weight: 600;
+}
+
 .panel {
   border: 1px solid var(--border);
   border-radius: 8px;

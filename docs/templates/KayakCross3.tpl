@@ -120,6 +120,7 @@
     <Time>14:30:00</Time>
     <ClassId>MX1</ClassId>
     <DisId>X4</DisId>
+    <FirstBib>100</FirstBib>
     <StartInterval>4:00</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>1</CourseNr>
@@ -158,7 +159,7 @@
   </CourseData>
   <Events>
     <EventId />
-    <Description />
+    <Description>v1.0 · 2026-12-04 13:58</Description>
     <MainTitle>Kayak Cross</MainTitle>
     <SubTitle />
     <Location />

@@ -782,6 +782,7 @@
     <Time>14:00:00</Time>
     <ClassId>MX1</ClassId>
     <DisId>X4</DisId>
+    <FirstBib>100</FirstBib>
     <StartInterval>4:00</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>2</CourseNr>
@@ -795,6 +796,7 @@
     <Time>14:16:00</Time>
     <ClassId>WX1U15</ClassId>
     <DisId>XS</DisId>
+    <FirstBib>140</FirstBib>
     <StartInterval>4:00</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>2</CourseNr>
@@ -808,6 +810,7 @@
     <Time>14:24:00</Time>
     <ClassId>MX1U15</ClassId>
     <DisId>XS</DisId>
+    <FirstBib>170</FirstBib>
     <StartInterval>4:00</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>2</CourseNr>
@@ -821,6 +824,7 @@
     <Time>14:32:00</Time>
     <ClassId>WX1</ClassId>
     <DisId>XS</DisId>
+    <FirstBib>180</FirstBib>
     <StartInterval>4:00</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>2</CourseNr>
@@ -1181,7 +1185,7 @@
   </CourseData>
   <Events>
     <EventId />
-    <Description>v1.0 · 2026-12-02 15:18</Description>
+    <Description>v1.1 · 2026-12-04 13:58</Description>
     <MainTitle>SLALOM Tasmanian Open and Junior State Championships December 2026</MainTitle>
     <SubTitle>SLALOM
 Open - 19 Years and Over
