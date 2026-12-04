@@ -29,8 +29,9 @@ const warningsEl = document.getElementById("warnings");
 const warningsListEl = document.getElementById("warnings-list");
 const previewEl = document.getElementById("preview");
 const templatesListEl = document.getElementById("templates-list");
+const missingBibsInput = document.getElementById("missing-bibs");
+const missingBibsErrorEl = document.getElementById("missing-bibs-error");
 const kxStartBibInput = document.getElementById("kx-start-bib");
-const kxMissingBibsInput = document.getElementById("kx-missing-bibs");
 const kxBibsErrorEl = document.getElementById("kx-bibs-error");
 // Template text, fetched once, keyed by file. Kayak Cross bracket FirstBibs
 // (FR22) are written into the download from the current options, so each
@@ -87,6 +88,10 @@ for (const input of yearInputs) {
 normalizeNamesInput.addEventListener("change", run);
 forerunnerInput.addEventListener("change", run);
 allocateBibsInput.addEventListener("change", run);
+missingBibsInput.addEventListener("input", () => {
+  run();
+  renderTemplateRanges();
+});
 splitKayakCrossInput.addEventListener("change", run);
 downloadBtn.addEventListener("click", () => {
   triggerDownload(latestCsvText, "siwi-import.csv");
@@ -177,7 +182,7 @@ async function run() {
     outputRows = [...buildForerunnerRows(), ...outputRows];
   }
   if (allocateBibsInput.checked) {
-    outputRows = allocateBibs(outputRows);
+    outputRows = allocateBibs(outputRows, { missingBibs: readMissingBibs().bibs });
   }
   // C2 crews last, after bibs are allocated, so they're easy to find.
   outputRows = moveC2RowsToEnd(outputRows);
@@ -277,19 +282,30 @@ function renderTemplates() {
       });
   }
   kxStartBibInput.addEventListener("input", renderTemplateRanges);
-  kxMissingBibsInput.addEventListener("input", renderTemplateRanges);
+}
+
+/**
+ * Missing bib numbers, shared by bib allocation (FR19) and the Kayak Cross
+ * bracket ranges (FR22). Unreadable entries are reported under the field;
+ * allocation still skips the numbers that could be read.
+ *
+ * @returns {{bibs: Set<number>, invalid: string[]}}
+ */
+function readMissingBibs() {
+  const parsedBibs = parseBibList(missingBibsInput.value);
+  missingBibsErrorEl.hidden = parsedBibs.invalid.length === 0;
+  missingBibsErrorEl.textContent = `Not a bib number or range: ${parsedBibs.invalid.join(", ")}.`;
+  return parsedBibs;
 }
 
 /** @returns {{startBib: number, missingBibs: Set<number>} | null} null when invalid */
 function readKxBibOptions() {
   const startBib = Number(kxStartBibInput.value);
-  const { bibs, invalid } = parseBibList(kxMissingBibsInput.value);
-  const problems = [];
-  if (!Number.isInteger(startBib) || startBib < 1) problems.push("Start new bibs at must be a whole number of 1 or more.");
-  if (invalid.length > 0) problems.push(`Not a bib number or range: ${invalid.join(", ")}.`);
-  kxBibsErrorEl.hidden = problems.length === 0;
-  kxBibsErrorEl.textContent = problems.join(" ");
-  return problems.length === 0 ? { startBib, missingBibs: bibs } : null;
+  const startOk = Number.isInteger(startBib) && startBib >= 1;
+  kxBibsErrorEl.hidden = startOk;
+  kxBibsErrorEl.textContent = "Start new bibs at must be a whole number of 1 or more.";
+  const { bibs, invalid } = readMissingBibs();
+  return startOk && invalid.length === 0 ? { startBib, missingBibs: bibs } : null;
 }
 
 function renderTemplateRanges() {
@@ -308,7 +324,7 @@ function downloadTemplate(event, template) {
   const options = readKxBibOptions();
   if (!options) {
     event.preventDefault();
-    kxMissingBibsInput.focus();
+    (kxBibsErrorEl.hidden ? missingBibsInput : kxStartBibInput).focus();
     return;
   }
   const { text: out, plan } = applyBracketBibs(text, options);

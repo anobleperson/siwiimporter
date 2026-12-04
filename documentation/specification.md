@@ -211,6 +211,11 @@ immediately, like the race-year radios.
   group" case to handle, since the rounding rule already only cares about
   the running highest bib, not which named group produced it.
 
+  Bib numbers listed under **Missing bib numbers** (FR23) are never given
+  out: whenever the counter lands on one, including a group's rounded
+  start, it moves on to the next number that isn't missing. A person on
+  several rows still shares one bib.
+
   **Open question, not yet confirmed** (see [§4.4](#44-open-question--c2-crew-bib-allocation)):
   a C2 crew is written as one combined row. The current behavior is that
   row's Bib reflects the *primary* paddler's bib only; the partner doesn't
@@ -249,12 +254,11 @@ immediately, like the race-year radios.
   `X8`, Quarterfinals `X4` or Semifinals `XS`) from the Time Trial, it gives
   every qualifier a new bib, `(that round's FirstBib − 1) + seed`, whatever
   the event's bib handling and ignoring Canoe123's Missing Bibs list. The
-  "Kayak Cross bracket bibs" options in the templates section control
-  those numbers:
-  - **Start new bibs at** (default `100`).
-  - **Missing bib numbers**: comma-separated numbers and `a-b` ranges,
-    pre-filled with DCC's missing bibs `126, 131, 150-160`. Anything else
-    is reported under the field and blocks the patched download.
+  numbers are controlled by **Start new bibs at** (default `100`) in the
+  "Kayak Cross bracket bibs" box (above the templates section), and by the
+  shared **Missing bib numbers** (FR23). A start bib that isn't a whole
+  number of 1 or more, or a missing-bib entry that can't be read, is
+  reported under its field and blocks the patched download.
 
   Downloading a template that has Kayak Cross bracket rounds sets
   `FirstBib` on each class's first bracket round (the earliest of `X8`,
@@ -266,7 +270,15 @@ immediately, like the race-year radios.
   entry shows the ranges its download will get, updated as the options
   change. Templates with no bracket rounds download unchanged, and if the
   template can't be fetched the plain link is used. The static files in
-  `docs/templates/` carry the ranges for the defaults.
+  `docs/templates/` carry the ranges for the defaults. The templates
+  section has a note telling the user to store downloaded templates in
+  `Documents\Canoe123\Templates` (text only; nothing checks the folder).
+- **FR23 — Missing bib numbers.** A "Missing bib numbers" box above the
+  templates section lists bibs the club doesn't have: comma-separated
+  numbers and `a-b` ranges, pre-filled with DCC's `126, 131, 150-160`. The
+  list is used by Allocate Bibs (FR19) and by the Kayak Cross bracket
+  ranges (FR22). Entries that can't be read are reported under the field;
+  bib allocation still skips the numbers that could be read.
 
 ### 2.2 Non-functional requirements
 
@@ -541,6 +553,7 @@ external devDependencies. 69/69 passing as of this writing.
 | `peopleOnly.test.js` | FR20/FR21 against the synthetic `examples/Attendees - People Only Kayak Cross Example.csv`: missing-Classes-column detection, ticket names, X1/K1/None class assignment, unrecognized-gender and bad-DOB handling, out-of-range age error, blank-name skip, bib grouping of blank-Class rows by gender |
 | `nameCase.test.js` | `toUpperFamilyCase`/`toTitleGivenCase` on plain and hyphenated/multi-word values, `normalizeRowNames` touching only the four name fields |
 | `forerunners.test.js` | `buildForerunnerRows` shape and order (2 rows, `classId: "FR"`, blank Given Name/Category, `categoryAge: null`) |
+| `bibAllocation.test.js` (FR23) | missing bibs skipped within a group and at a group's rounded start, shared bib for a person on two rows kept |
 | `kayakCrossBibs.test.js` | FR22: bib-list parsing (numbers, ranges, bad tokens), first bracket round per class, next-ten spacing in schedule order, skipping missing bibs (Tas Open and Nationals layouts with DCC's list), FirstBib inserted after DisId with CRLF kept or replaced, non-KX templates unchanged, every shipped KX template patched once per class |
 | `bibAllocation.test.js` | forerunner ordering, sorting youngest-first then by name, one shared bib per person across multiple rows, the multiple-of-5 rounding (including off an exact multiple), an empty group not breaking the rounding, no-forerunners/no-women edge cases, and that the returned array is reordered into bib order rather than preserving upload order |
 

@@ -79,30 +79,38 @@
       <p class="field-note">15 and under → MX1U15/WX1U15; others → MX1/WX1.</p>
     </fieldset>
 
+    <fieldset class="options missing-bibs">
+      <legend>Missing bib numbers</legend>
+      <label class="missing-bibs-field">
+        Never give out
+        <input type="text" id="missing-bibs" value="126, 131, 150-160" spellcheck="false" />
+      </label>
+      <p class="field-note">
+        Bibs the club doesn't have. Skipped when allocating bibs above and in the Kayak Cross bracket
+        ranges below. Separate numbers with commas; use 150-160 for a run. Pre-filled with DCC's missing
+        bibs.
+      </p>
+      <p id="missing-bibs-error" class="field-note field-error" hidden></p>
+    </fieldset>
+
+    <fieldset class="options kx-bibs">
+      <legend>Kayak Cross bracket bibs</legend>
+      <label>
+        Start new bibs at
+        <input type="number" id="kx-start-bib" min="1" step="1" value="100" inputmode="numeric" />
+      </label>
+      <p class="field-note">
+        Qualifiers get new bibs from this number in the first bracket round. Set in the templates below.
+      </p>
+      <p id="kx-bibs-error" class="field-note field-error" hidden></p>
+    </fieldset>
+
     <section class="templates">
       <h2>Siwi templates</h2>
       <p class="lede">
-        Canoe123 project files with classes and categories set up. Open one in Canoe123.
+        Canoe123 project files with classes and categories set up. Store downloaded templates in
+        <code>Documents\Canoe123\Templates</code>.
       </p>
-      <fieldset class="options kx-bibs">
-        <legend>Kayak Cross bracket bibs</legend>
-        <label>
-          Start new bibs at
-          <input type="number" id="kx-start-bib" min="1" step="1" value="100" inputmode="numeric" />
-        </label>
-        <label class="kx-missing">
-          Missing bib numbers
-          <input type="text" id="kx-missing-bibs" value="126, 131, 150-160" spellcheck="false" />
-        </label>
-        <p class="field-note">
-          Canoe123 gives every qualifier a new bib (their seed) in the first bracket round after the
-          Time Trial. Downloaded templates set each class's range: a full bracket (Heats 32,
-          Quarterfinals 16, Semifinals 8), the next class starting at the next ten, skipping any range
-          with a missing bib. Separate numbers with commas; use 150-160 for a run. Pre-filled with DCC's
-          missing bibs.
-        </p>
-        <p id="kx-bibs-error" class="field-note field-error" hidden></p>
-      </fieldset>
       <ul id="templates-list"></ul>
     </section>
 

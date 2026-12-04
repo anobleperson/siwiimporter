@@ -108,6 +108,28 @@ test("no forerunners and no women means men start at bib 1", () => {
   assert.equal(rows[0].bib, 1);
 });
 
+test("missing bibs are skipped, including a group's rounded start", () => {
+  const women = Array.from({ length: 4 }, (_, i) =>
+    row({ familyName: `W${i}`, givenName: "W", classId: "WK1", categoryAge: 20 + i })
+  );
+  const men = Array.from({ length: 2 }, (_, i) =>
+    row({ familyName: `M${i}`, givenName: "M", classId: "MK1", categoryAge: 20 + i })
+  );
+  allocateBibs([...women, ...men], { missingBibs: new Set([2, 3, 10]) });
+  assert.deepEqual(women.map((r) => r.bib), [1, 4, 5, 6]);
+  assert.deepEqual(men.map((r) => r.bib), [11, 12]); // group starts at 10, which is missing
+});
+
+test("a person on two rows still shares one bib when missing bibs are skipped", () => {
+  const rows = [
+    row({ familyName: "Alpha", givenName: "W", classId: "WK1", categoryAge: 20 }),
+    row({ familyName: "Bravo", givenName: "W", classId: "WK1", categoryAge: 20 }),
+    row({ familyName: "Bravo", givenName: "W", classId: "WC1", categoryAge: 20 }),
+  ];
+  allocateBibs(rows, { missingBibs: new Set([2]) });
+  assert.deepEqual(rows.map((r) => r.bib), [1, 3, 3]);
+});
+
 test("an XC2 crew takes its lead paddler's bib from their other entry", () => {
   const rows = [
     row({ familyName: "Wakefield", givenName: "Andrew", classId: "XC2", categoryAge: 58 }),

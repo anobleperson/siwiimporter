@@ -106,16 +106,17 @@ body {
   width: 6rem;
 }
 
-.kx-bibs .kx-missing {
+.missing-bibs .missing-bibs-field {
   flex: 1 1 18rem;
 }
 
-.kx-bibs .kx-missing input {
+.missing-bibs .missing-bibs-field input {
   flex: 1;
   min-width: 0;
 }
 
-.kx-bibs .field-note {
+.kx-bibs .field-note,
+.missing-bibs .field-note {
   flex-basis: 100%;
   margin: 0;
 }
