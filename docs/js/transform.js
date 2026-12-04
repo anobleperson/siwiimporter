@@ -226,6 +226,15 @@ export function isC2Class(classId) {
 }
 
 /**
+ * Stable-moves every C2-class crew to the end of the list, so crews are
+ * easy to find in the preview, download and clipboard. Run after bib
+ * allocation so bib numbers are unaffected.
+ */
+export function moveC2RowsToEnd(rows) {
+  return [...rows.filter((row) => !isC2Class(row.classId)), ...rows.filter((row) => isC2Class(row.classId))];
+}
+
+/**
  * Does this row get a partner row under it? Every C2-class row does, even
  * with no partner known: with "2nd C2 Name in 2nd row" on, Canoe123 treats
  * the row after ANY C2-class row as the partner and skips it, so without

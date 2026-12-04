@@ -1,6 +1,6 @@
 import { parseJustGoFile, distinctTicketNames } from "./justgo.js";
 import { CANONICAL_CLASSES } from "./canonicalClasses.js";
-import { generateImportRows, generatePeopleOnlyRows, buildOutputTable } from "./transform.js";
+import { generateImportRows, generatePeopleOnlyRows, buildOutputTable, moveC2RowsToEnd } from "./transform.js";
 import { serializeCsv } from "./csv.js";
 import { triggerDownload } from "./download.js";
 import { copyToClipboard } from "./clipboard.js";
@@ -179,6 +179,8 @@ async function run() {
   if (allocateBibsInput.checked) {
     outputRows = allocateBibs(outputRows);
   }
+  // C2 crews last, after bibs are allocated, so they're easy to find.
+  outputRows = moveC2RowsToEnd(outputRows);
   if (normalizeNamesInput.checked) {
     outputRows = outputRows.map(normalizeRowNames);
   }

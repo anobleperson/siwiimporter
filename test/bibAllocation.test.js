@@ -107,3 +107,27 @@ test("no forerunners and no women means men start at bib 1", () => {
   allocateBibs(rows);
   assert.equal(rows[0].bib, 1);
 });
+
+test("an XC2 crew takes its lead paddler's bib from their other entry", () => {
+  const rows = [
+    row({ familyName: "Wakefield", givenName: "Andrew", classId: "XC2", categoryAge: 58 }),
+    row({ familyName: "Wakefield", givenName: "Andrew", classId: "MK1", categoryAge: 58 }),
+    row({ familyName: "Kimber", givenName: "Bronwyn", classId: "WK1", categoryAge: 46 }),
+  ];
+  const result = allocateBibs(rows);
+  const mk1 = result.find((r) => r.classId === "MK1");
+  const xc2 = result.find((r) => r.classId === "XC2");
+  assert.equal(mk1.bib, 5);
+  assert.equal(xc2.bib, 5);
+  assert.equal(result[result.length - 1], xc2);
+});
+
+test("an XC2 lead with no other entry gets the next bib after the men", () => {
+  const rows = [
+    row({ familyName: "Solo", givenName: "M", classId: "MK1", categoryAge: 20 }),
+    row({ familyName: "Crew", givenName: "X", classId: "XC2", categoryAge: 30 }),
+  ];
+  const result = allocateBibs(rows);
+  assert.equal(result.find((r) => r.classId === "MK1").bib, 1);
+  assert.equal(result.find((r) => r.classId === "XC2").bib, 2);
+});

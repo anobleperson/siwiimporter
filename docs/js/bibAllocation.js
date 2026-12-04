@@ -9,9 +9,10 @@ import { normalizeName } from "./transform.js";
  * then Men (ClassId starting "M") — this is a start-list feature, so the
  * output order follows bib order rather than preserving upload order. Any
  * row with a blank ClassId (people-only mode, FR20) is grouped by its
- * `gender` letter instead. Any
- * row matching none of those three (shouldn't happen with the canonical
- * class list, but not dropped either) is appended at the end, unbibbed.
+ * `gender` letter instead. Mixed-class rows (ClassId starting "X", e.g.
+ * XC2) are appended at the end with their lead paddler's bib, or the next
+ * number after the men if the lead has no other entry. Any other row
+ * matching none of those groups is appended at the end, unbibbed.
  *
  * Forerunners keep their given order; Women/Men are sorted youngest-first
  * (by `categoryAge`), then alphabetically by familyName/givenName. One bib
@@ -53,6 +54,16 @@ export function allocateBibs(rows) {
   assignGroup(womenRows);
   nextBib = nextGroupStart(highestBib);
   assignGroup(menRows);
+
+  // Mixed classes (ClassId starting "X", e.g. XC2) aren't a gender group.
+  // The crew takes its lead paddler's bib from their other entries; a lead
+  // with no other entry gets the next number after the men.
+  const mixedRows = otherRows.filter((row) => groupLetter(row) === "X");
+  for (const row of mixedRows) {
+    const key = normalizeName(row.givenName, row.familyName);
+    if (bibByPerson.has(key)) row.bib = bibByPerson.get(key);
+  }
+  assignGroup(mixedRows.filter((row) => row.bib == null));
 
   return [...forerunnerRows, ...womenRows, ...menRows, ...otherRows];
 }

@@ -2,7 +2,7 @@
 // so this exercises the pairing logic against constructed records.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { generateImportRows } from "../docs/js/transform.js";
+import { generateImportRows, moveC2RowsToEnd } from "../docs/js/transform.js";
 
 function record(overrides) {
   return {
@@ -261,4 +261,15 @@ test("partner who didn't enter C2 themselves is still paired, even when earlier 
   const crew = rows.filter((r) => r.classId === "WC2");
   assert.equal(crew.length, 1);
   assert.deepEqual([crew[0].givenName, crew[0].givenName2], ["Alice", "Beth"]);
+});
+
+test("moveC2RowsToEnd puts C2 crews last, keeping relative order", () => {
+  const rows = [
+    { familyName: "A", classId: "MC2" },
+    { familyName: "B", classId: "MK1" },
+    { familyName: "C", classId: "XC2" },
+    { familyName: "D", classId: "WC1" },
+    { familyName: "E", classId: "WC2" },
+  ];
+  assert.deepEqual(moveC2RowsToEnd(rows).map((r) => r.familyName), ["B", "D", "A", "C", "E"]);
 });
