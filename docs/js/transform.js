@@ -76,7 +76,7 @@ export function generateImportRows(records, classesConfig) {
   // gets a "-<club number>" suffix.
   const competingClubIds = records
     .filter((record) => record.classTokens.length > 0)
-    .flatMap((record) => extractClubIds(record.organisation));
+    .flatMap((record) => extractClubIds(record.organisation, record.representingClub));
   const clubAbbreviations = buildScopedAbbreviations(competingClubIds);
 
   const ctx = { classesConfig, rows, errors, warnings, clubAbbreviations };
@@ -88,6 +88,8 @@ export function generateImportRows(records, classesConfig) {
       const normalized = canonicalizeEventToken(normalizeClassToken(token));
       if (isTeamEventToken(normalized)) {
         warnTeamEventSkipped(record, token, ctx);
+      } else if (isNonSlalomEventToken(normalized)) {
+        warnNonSlalomEventSkipped(record, token, ctx);
       } else if (normalized === "C2") {
         processC2(record, c2Plan, ctx);
       } else {
@@ -118,7 +120,7 @@ export function generatePeopleOnlyRows(records, config) {
   const errors = [];
   const warnings = [];
   const clubAbbreviations = buildScopedAbbreviations(
-    records.flatMap((record) => extractClubIds(record.organisation))
+    records.flatMap((record) => extractClubIds(record.organisation, record.representingClub))
   );
   const ctx = { classesConfig: config, rows, errors, warnings, clubAbbreviations };
   const boatType = normalizeClassToken(config.boatType ?? "");
@@ -287,9 +289,15 @@ const EVENT_TOKEN_ALIASES = new Map([
   ["WILDWATEREVENT", "WC"],
 ]);
 
+// Gendered event names ("Women's K1", "Men's Kayak Cross", "Mixed C2"), as
+// used by the 2027 Nationals v1 entry form. The gender word is dropped: the
+// class letter comes from the paddler's Gender (and, for C2, the crew).
+const GENDERED_EVENT_PREFIX = /^(WOMEN|MEN|MIXED)'?S?(?=.)/;
+
 /** Maps an event name like "Kayak Cross" to its class suffix ("X1"). */
 export function canonicalizeEventToken(normalizedToken) {
-  return EVENT_TOKEN_ALIASES.get(normalizedToken) ?? normalizedToken;
+  const token = normalizedToken.replace(GENDERED_EVENT_PREFIX, "");
+  return EVENT_TOKEN_ALIASES.get(token) ?? token;
 }
 
 /**
@@ -298,7 +306,21 @@ export function canonicalizeEventToken(normalizedToken) {
  * are built by hand in Canoe123.
  */
 export function isTeamEventToken(normalizedToken) {
-  return /^(K1|C1|C2)TEAMS?(EVENT)?$/.test(normalizedToken);
+  return /^(K1|C1|C2)?TEAMS?(EVENT)?$/.test(normalizedToken);
+}
+
+/**
+ * Events entered on the same form that aren't timed in Canoe123 (e.g.
+ * "Canoe Freestyle - Jam Session" on the 2027 Nationals form).
+ */
+export function isNonSlalomEventToken(normalizedToken) {
+  return /FREESTYLE|JAMSESSION/.test(normalizedToken);
+}
+
+function warnNonSlalomEventSkipped(record, token, ctx) {
+  ctx.warnings.push(
+    issue(record, "Class", token, `"${token}" not imported — it isn't a Canoe123 slalom/kayak cross event.`, "warning")
+  );
 }
 
 function warnTeamEventSkipped(record, token, ctx) {
@@ -401,6 +423,17 @@ function hasC2Token(record) {
   return record.classTokens.some((token) => canonicalizeEventToken(normalizeClassToken(token)) === "C2");
 }
 
+// Partner-name answers that mean "not decided yet" ("TBC", "To be
+// confirmed", "Unknown at this stage", ...). Treated as no partner, so they
+// never end up in Canoe123 as the partner's name.
+const PARTNER_PLACEHOLDER = /^(tb[acd]|to be (confirmed|advised|decided|announced)|un\w{0,3}own( at this stage)?|n\/?a|none|not sure|\?+|-+)\.?$/i;
+
+/** The C2 partner name as typed, or "" if blank or a placeholder. */
+export function typedPartnerName(record) {
+  const raw = (record.c2PartnerName ?? "").trim().replace(/\s+/g, " ");
+  return PARTNER_PLACEHOLDER.test(raw) ? "" : raw;
+}
+
 /**
  * Looks up the partner a C2 entrant typed. A full-name match wins; a single
  * word that matches no full name falls back to a first-name match, accepted
@@ -408,8 +441,12 @@ function hasC2Token(record) {
  * @returns {{partner: object|null, viaFirstName?: boolean, problem?: [string|undefined, string]}}
  */
 function lookupC2Partner(record, nameIndex, firstNameIndex) {
-  const raw = (record.c2PartnerName ?? "").trim();
-  if (!raw) return { partner: null, problem: [undefined, "C2 class selected but no partner name was given"] };
+  const raw = typedPartnerName(record);
+  if (!raw) {
+    const given = (record.c2PartnerName ?? "").trim();
+    const what = given ? `only "${given}" was given as the partner` : "no partner name was given";
+    return { partner: null, problem: [given || undefined, `C2 class selected but ${what}`] };
+  }
 
   const key = raw.toLowerCase().replace(/\s+/g, " ");
   let candidates = (nameIndex.get(key) ?? []).filter((r) => r !== record);
@@ -476,7 +513,7 @@ function processC2(record, plan, ctx) {
   if (partner && hasC2Token(partner) && plan.order.get(partner) < plan.order.get(record)) return;
 
   const lookup = plan.lookups.get(record);
-  const partnerNameRaw = (record.c2PartnerName ?? "").trim();
+  const partnerNameRaw = typedPartnerName(record);
   let partnerProblem = null; // [field value, message start]
   if (!partner) {
     partnerProblem = lookup.problem ?? [partnerNameRaw, `C2 partner "${partnerNameRaw}" is already paired with someone else`];
@@ -557,7 +594,7 @@ function processC2(record, plan, ctx) {
 function warnAboutCrewPairing(a, b, plan, ctx) {
   for (const [member, other] of [[a, b], [b, a]]) {
     const lookup = plan.lookups.get(member);
-    const typed = (member.c2PartnerName ?? "").trim();
+    const typed = typedPartnerName(member);
     if (!typed) continue;
     const otherName = `${other.firstName} ${other.lastName}`;
     let message = null;
@@ -619,7 +656,26 @@ function resolveNoc(record, ctx) {
 }
 
 function resolveClub(record, ctx) {
-  const { club, unknownClubIds } = resolveClubField(record.organisation, ctx.clubAbbreviations);
+  const { club, unknownClubIds, representingStatus } = resolveClubField(
+    record.organisation,
+    ctx.clubAbbreviations,
+    record.representingClub
+  );
+  // Once per paddler, not once per class row.
+  ctx.representingWarned ??= new Set();
+  if ((representingStatus === "unmatched" || representingStatus === "ambiguous") && !ctx.representingWarned.has(record)) {
+    ctx.representingWarned.add(record);
+    const why = representingStatus === "unmatched" ? "doesn't match any" : "matches more than one";
+    ctx.warnings.push(
+      issue(
+        record,
+        "Club",
+        record.representingClub,
+        `Club they are representing ("${record.representingClub}") ${why} of their club memberships; all clubs listed (${club}).`,
+        "warning"
+      )
+    );
+  }
   for (const clubId of unknownClubIds) {
     ctx.warnings.push(
       issue(

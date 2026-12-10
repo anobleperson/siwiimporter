@@ -1,14 +1,20 @@
 // JustGo attendee CSV adapter. Pure, DOM-free.
 //
-// Column positions are fixed indices rather than header-name lookups,
-// because the "Simple Slalom Classes" column's header text embeds the
-// event's specific offered classes (e.g. "Simple Slalom Classes K1 C1")
-// and will differ per event even though its position in the export
-// shouldn't. assertStableHeader() sanity-checks a handful of columns that
-// should never move as cheap insurance against a JustGo export layout
-// change going undetected.
+// The fixed columns (name, DOB, gender, ...) are read by position, and
+// assertStableHeader() sanity-checks a handful of them as cheap insurance
+// against a JustGo export layout change going undetected.
+//
+// The registration-form columns (classes, C2 partner, team members) are
+// found by header text instead, because they move from event to event: the
+// 2025/2026 club forms put classes at column 44 ("Simple Slalom Classes K1
+// C1 - Club:Classes"), the 2027 Nationals form at 38 ("2027 Canoe Slalom Age
+// Nationals - Entry v2 - NGB:1. Events Entered"). When an event's form was
+// revised mid-registration the export carries BOTH versions' columns (plus
+// duplicates with a GUID suffix), and a paddler who re-entered can have
+// answers in both — so each row reads the newest form version it answered.
 
 import { parseCsv } from "./csv.js";
+import { CLUB_BASE_ABBREVIATIONS } from "./clubs.js";
 
 export const JUSTGO_COLUMNS = {
   firstName: 0,
@@ -18,22 +24,77 @@ export const JUSTGO_COLUMNS = {
   country: 10,
   ticketName: 15,
   organisation: 35,
+  // Fallbacks only, for exports whose headers match none of the patterns
+  // below — see findClassColumns / findC2PartnerColumns.
   classes: 44,
-  // Fallback only: the C2 partner column moves between events' registration
-  // forms (49 on the 2025 slalom form, 45 on the 2026 Tas State Champs
-  // form), so it's located by header text first — see findC2PartnerColumn.
   c2PartnerName: 49,
 };
 
+const EVENTS_ENTERED_HEADER = /Events\s*Entered/i;
+const C2_PARTNER_HEADER = /C2\s*Partner/i;
+const TEAM_MEMBERS_HEADER = /Team\s*Members?/i;
+const REPRESENTING_CLUB_HEADER = /Club\s+they\s+are\s+representing/i;
+
 /**
- * Index of the C2 partner column, found by header text (e.g. "...:C2
- * Partner Name" or "...:C2 Partners name - if applicable:"), falling back
- * to the fixed JUSTGO_COLUMNS.c2PartnerName position.
+ * Form version from a header like "2027 ... - Entry v2 - NGB:..."; 1 when
+ * the header names no version.
+ * @param {string} h
+ */
+function formVersion(h) {
+  const match = /\bv(\d+)\b/i.exec(h.split(":")[0]);
+  return match ? Number(match[1]) : 1;
+}
+
+/**
+ * Indices of the header columns matching `pattern`, newest form version
+ * first (ties keep file order, so a GUID-suffixed duplicate comes after
+ * its original).
+ * @param {string[]} header
+ * @param {RegExp} pattern
+ */
+function columnsByVersion(header, pattern) {
+  return header
+    .flatMap((h, i) => (pattern.test(h) ? [i] : []))
+    .sort((a, b) => formVersion(header[b]) - formVersion(header[a]) || a - b);
+}
+
+/**
+ * Candidate class columns, preferred first: every "Events Entered" column
+ * (newest form version first), else the fixed column 44 when it has a
+ * header, else none (people-only export, FR20).
+ * @param {string[]} header
+ * @returns {number[]}
+ */
+export function findClassColumns(header) {
+  const matched = columnsByVersion(header, EVENTS_ENTERED_HEADER);
+  if (matched.length > 0) return matched;
+  return (header[JUSTGO_COLUMNS.classes] ?? "").trim() !== "" ? [JUSTGO_COLUMNS.classes] : [];
+}
+
+/**
+ * Candidate C2 partner columns, preferred first, found by header text (e.g.
+ * "...:C2 Partner Name" or "...:C2 Partners name - if applicable:"),
+ * falling back to the fixed JUSTGO_COLUMNS.c2PartnerName position.
+ * @param {string[]} header
+ * @returns {number[]}
+ */
+export function findC2PartnerColumns(header) {
+  const matched = columnsByVersion(header, C2_PARTNER_HEADER);
+  return matched.length > 0 ? matched : [JUSTGO_COLUMNS.c2PartnerName];
+}
+
+/** The preferred C2 partner column. Kept for callers that want just one. */
+export function findC2PartnerColumn(header) {
+  return findC2PartnerColumns(header)[0];
+}
+
+/**
+ * Candidate "Paddlers Club they are representing" columns (2027 Nationals
+ * form), newest form version first. Empty when the form doesn't ask.
  * @param {string[]} header
  */
-export function findC2PartnerColumn(header) {
-  const index = header.findIndex((h) => /C2\s*Partner/i.test(h));
-  return index >= 0 ? index : JUSTGO_COLUMNS.c2PartnerName;
+export function findRepresentingClubColumns(header) {
+  return columnsByVersion(header, REPRESENTING_CLUB_HEADER);
 }
 
 /**
@@ -43,7 +104,7 @@ export function findC2PartnerColumn(header) {
  * @param {string[]} header
  */
 export function findTeamMemberColumns(header) {
-  return header.flatMap((h, i) => (/Team\s*Members?/i.test(h) ? [i] : []));
+  return columnsByVersion(header, TEAM_MEMBERS_HEADER);
 }
 
 const STABLE_HEADER_CHECKS = [
@@ -78,6 +139,8 @@ export function assertStableHeader(header) {
  * @property {string} country
  * @property {string} ticketName
  * @property {string} organisation
+ * @property {string} representingClub free-text "club they are representing"
+ *   answer, used to pick one club for multi-club members (FR10a)
  * @property {string[]} classTokens
  * @property {string} c2PartnerName
  * @property {string[]} teamMemberNotes non-blank free-text team member cells
@@ -93,10 +156,9 @@ export function parseJustGoCsv(text) {
 }
 
 /**
- * Like parseJustGoCsv, but also reports whether the export carries the
+ * Like parseJustGoCsv, but also reports whether the export carries a
  * class column at all (FR20). Some events' registration forms have no
- * class question, so the export stops before column 44 — those files can
- * only be imported in people-only mode.
+ * class question — those files can only be imported in people-only mode.
  * @param {string} text
  * @returns {{records: JustGoRecord[], hasClassColumn: boolean}}
  */
@@ -107,11 +169,13 @@ export function parseJustGoFile(text) {
   }
   const [header, ...dataRows] = rows;
   assertStableHeader(header);
-  const hasClassColumn = (header[JUSTGO_COLUMNS.classes] ?? "").trim() !== "";
   const columns = {
-    c2PartnerName: findC2PartnerColumn(header),
+    classes: findClassColumns(header),
+    c2PartnerName: findC2PartnerColumns(header),
     teamMembers: findTeamMemberColumns(header),
+    representingClub: findRepresentingClubColumns(header),
   };
+  const hasClassColumn = columns.classes.length > 0;
   return { records: dataRows.map((row, i) => toRecord(row, i + 1, columns)), hasClassColumn };
 }
 
@@ -131,12 +195,14 @@ function isBlankRow(row) {
 /**
  * @param {string[]} row
  * @param {number} sourceRowIndex
- * @param {{c2PartnerName: number, teamMembers: number[]}} columns
+ * @param {{classes: number[], c2PartnerName: number[], teamMembers: number[], representingClub: number[]}} columns
  * @returns {JustGoRecord}
  */
 function toRecord(row, sourceRowIndex, columns) {
   const cell = (index) => (row[index] ?? "").trim();
-  const classesRaw = cell(JUSTGO_COLUMNS.classes);
+  // First non-blank answer among the candidate columns (newest form first).
+  const firstAnswer = (indices) => indices.map(cell).find((v) => v.length > 0) ?? "";
+  const classesRaw = firstAnswer(columns.classes);
   const classTokens = classesRaw
     ? classesRaw
         .split("|")
@@ -152,9 +218,11 @@ function toRecord(row, sourceRowIndex, columns) {
     country: cell(JUSTGO_COLUMNS.country),
     ticketName: cell(JUSTGO_COLUMNS.ticketName),
     organisation: cell(JUSTGO_COLUMNS.organisation),
+    representingClub: firstAnswer(columns.representingClub),
     classTokens,
-    c2PartnerName: cell(columns.c2PartnerName),
-    teamMemberNotes: columns.teamMembers.map(cell).filter((v) => v.length > 0),
+    c2PartnerName: firstAnswer(columns.c2PartnerName),
+    // De-duplicated: a paddler who answered two form versions repeats them.
+    teamMemberNotes: [...new Set(columns.teamMembers.map(cell).filter((v) => v.length > 0))],
     sourceRowIndex,
   };
 }
@@ -192,16 +260,71 @@ function parseOrganisationSegments(org) {
     });
 }
 
+// Words that carry no meaning when matching a free-text club answer.
+const CLUB_NAME_FILLER = new Set(["inc", "incorporated", "the", "of", "and"]);
+// Words shared by most club names: an answer made only of these ("Canoe
+// Club") doesn't single out a club.
+const CLUB_NAME_GENERIC = new Set(["canoe", "canoeing", "kayak", "kayaking", "club", "paddle", "paddlers", "paddling", "association"]);
+
+function clubWords(text) {
+  return (text ?? "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .split(" ")
+    .filter((w) => w && !CLUB_NAME_FILLER.has(w));
+}
+
+/**
+ * Does one piece of a "club they are representing" answer (e.g. "WSWC",
+ * "Western Sydney Whitewater club", "Illawarra") name this membership? By
+ * abbreviation, by the name's initials, or by the name (or a run of 4+
+ * letters of whole words from it).
+ */
+function answerPieceNamesClub(piece, { name, clubId }) {
+  const words = clubWords(piece);
+  if (words.length === 0) return false;
+  const joined = words.join("");
+  const nameWords = clubWords(name);
+  const abbreviation = clubId ? (CLUB_BASE_ABBREVIATIONS.get(clubId) ?? "").toLowerCase() : "";
+  if (abbreviation && joined === abbreviation) return true;
+  if (words.length === 1 && joined === nameWords.map((w) => w[0]).join("")) return true;
+  if (words.every((w) => CLUB_NAME_GENERIC.has(w))) return false;
+  const phrase = words.join(" ");
+  return phrase.length >= 4 && ` ${nameWords.join(" ")} `.includes(` ${phrase} `);
+}
+
+/**
+ * Narrows a multi-club member's memberships to the club they say they're
+ * representing (FR10a). The answer is free text, so it's split on "/",
+ * ",", ";" and "+" and each piece matched against the memberships. Only an
+ * answer naming exactly one membership narrows the list.
+ * @param {string} org
+ * @param {string} [representing]
+ * @returns {{segments: {name: string, clubId: string|null}[], status: "single"|"none"|"picked"|"unmatched"|"ambiguous"}}
+ */
+export function selectRepresentedClubs(org, representing) {
+  const segments = parseOrganisationSegments(org);
+  if (segments.length <= 1) return { segments, status: "single" };
+  const pieces = (representing ?? "").split(/[\/,;+]/).filter((p) => p.trim());
+  if (pieces.length === 0) return { segments, status: "none" };
+  const matched = segments.filter((segment) => pieces.some((piece) => answerPieceNamesClub(piece, segment)));
+  if (matched.length === 1) return { segments: matched, status: "picked" };
+  return { segments, status: matched.length === 0 ? "unmatched" : "ambiguous" };
+}
+
 /**
  * Pulls just the club IDs (e.g. "CL000229") out of a JustGo `Organisation`
  * value — used up front to work out which clubs a whole participant list
- * actually references, before any abbreviation is resolved.
+ * actually references, before any abbreviation is resolved. With a
+ * `representing` answer, only the club it picks out counts (FR10a).
  * @param {string} org
+ * @param {string} [representing]
  * @returns {string[]}
  */
-export function extractClubIds(org) {
-  return parseOrganisationSegments(org)
-    .map((s) => s.clubId)
+export function extractClubIds(org, representing) {
+  return selectRepresentedClubs(org, representing)
+    .segments.map((s) => s.clubId)
     .filter(Boolean);
 }
 
@@ -211,15 +334,19 @@ export function extractClubIds(org) {
  * abbreviations (FR10), using the given Club ID -> abbreviation map. A
  * segment whose club ID isn't in that map falls back to its plain name with
  * the code stripped, and is reported in `unknownClubIds` so the caller can
- * raise a warning.
+ * raise a warning. A multi-club member's list is narrowed to the club named
+ * by `representing`, when that names exactly one of them (FR10a);
+ * `representingStatus` says what happened.
  * @param {string} org
  * @param {Map<string, string>} abbreviations
- * @returns {{club: string, unknownClubIds: string[]}}
+ * @param {string} [representing]
+ * @returns {{club: string, unknownClubIds: string[], representingStatus: string}}
  */
-export function resolveClubField(org, abbreviations) {
+export function resolveClubField(org, abbreviations, representing) {
   const unknownClubIds = [];
+  const { segments, status } = selectRepresentedClubs(org, representing);
 
-  const club = parseOrganisationSegments(org)
+  const club = segments
     .map(({ name, clubId }) => {
       if (!clubId) return name;
 
@@ -231,5 +358,5 @@ export function resolveClubField(org, abbreviations) {
     })
     .join(",");
 
-  return { club, unknownClubIds };
+  return { club, unknownClubIds, representingStatus: status };
 }

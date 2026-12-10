@@ -26,18 +26,32 @@ conventions documented in [`siwi-import-format.md`](siwi-import-format.md)).
   via a radio control, each labelled with the computed calendar year. This
   year is the default. The choice becomes the single `competitionYear` used
   for every participant's age calculation.
-- **FR3 — Class extraction.** Only the JustGo column literally named `Simple
-  Slalom Classes K1 C1  - Club:Classes` (fixed index 44) is read, split on
-  `|` into one or more class tokens per row (e.g. `K1|C1` → two entries). The
-  parallel `2026 slalom Registration Compatible with Siwi - Club:*` columns
-  (45–48) are ignored entirely. The C2 partner column is located by header
-  text (any header containing `C2 Partner` — column 49 on the 2025 slalom
-  form, 45 on the 2026 Tas State Champs form), falling back to column 49,
-  and is used only for C2 pairing. Columns whose header contains `Team
-  Members` are read only to enrich the team-event warning (FR8a).
-  Event-name tokens are aliased before the gender prefix is applied:
-  `Kayak Cross`/`KX` → `X1` (`MX1`/`WX1`), `Wildwater`/`Wildwater Event` →
-  `WC` (`MWC`/`WWC`).
+- **FR3 — Class extraction.** The class column is found by header text: any
+  header containing `Events Entered` (e.g. `2027 Canoe Slalom Age Nationals
+  - Entry v2 - NGB:1. Events Entered`, column 38). With none, the fixed
+  index 44 is used (`Simple Slalom Classes K1 C1  - Club:Classes` on the
+  2025/2026 club forms). The value is split on `|` into one or more class
+  tokens per row (e.g. `K1|C1` → two entries). The parallel `2026 slalom
+  Registration Compatible with Siwi - Club:*` columns (45–48) are ignored
+  entirely. The C2 partner column is located by header text (any header
+  containing `C2 Partner` — column 49 on the 2025 slalom form, 45 on the
+  2026 Tas State Champs form, 43 on the 2027 Nationals v2 form), falling
+  back to column 49, and is used only for C2 pairing. Columns whose header
+  contains `Team Members` are read only to enrich the team-event warning
+  (FR8a).
+  - **Revised forms.** When an event's entry form was revised during
+    registration, the export carries every version's columns (`... - Entry
+    - NGB:...` and `... - Entry v2 - NGB:...`, plus GUID-suffixed
+    duplicates). For classes and C2 partner, each row reads the first
+    non-blank answer, newest form version first (version taken from `vN`
+    before the `:`; none means v1). Team member notes are de-duplicated.
+  - **Event-name tokens** are aliased before the gender prefix is applied:
+    `Kayak Cross`/`KX` → `X1` (`MX1`/`WX1`), `Wildwater`/`Wildwater Event` →
+    `WC` (`MWC`/`WWC`). A leading `Women's`/`Men's`/`Mixed` (2027 v1 form,
+    e.g. `Women's K1`, `Mixed C2`) is dropped — the gender letter still
+    comes from the paddler's `Gender`. `Teams Event` counts as a team event
+    (FR8a). Freestyle events (`Canoe Freestyle - Jam Session`) aren't
+    Canoe123 classes: skipped with a non-blocking warning.
 - **FR4 — Row filtering.** A row with a blank class column is not competing
   and is silently skipped — not an error or warning.
 - **FR5 — Class/category validation.** Each class token is mapped to a
@@ -68,7 +82,9 @@ conventions documented in [`siwi-import-format.md`](siwi-import-format.md)).
   partner's other solo class tokens on their own row still process
   normally. Category uses the **older** paddler's birth year. Any pairing
   failure (partner missing, ambiguous, unrecognized gender, no crew
-  `ClassId`) is a blocking error, not a warning.
+  `ClassId`) is a blocking error, not a warning. A placeholder partner
+  answer (`TBC`, `To be confirmed`, `Unknown at this stage`, `N/A`, ...)
+  counts as no partner, so it's never written into the 2nd-name columns.
 - **FR8a — Team events.** Tokens like `K1 Teams Event`, `C1 Teams Event`
   (or `K1 Team`, `C2 Teams`) aren't imported — JustGo's team member columns
   are free text ("TBC", "see …"), so teams are built by hand in Canoe123.
@@ -95,6 +111,20 @@ conventions documented in [`siwi-import-format.md`](siwi-import-format.md)).
   warning**; that membership falls back to its plain name with the code
   stripped, rather than blocking generation. A membership with no `(CLxxxxx)`
   code at all is passed through unchanged.
+- **FR10a — Club they are representing.** Some forms (2027 Nationals) ask
+  `Paddlers Club they are representing - if applicable` (free text; found by
+  header, newest form version first). For a member of **more than one**
+  club, it narrows the Club cell to the one membership it names. The answer
+  is split on `/`, `,`, `;`, `+`, and a piece names a membership when it
+  equals the club's directory abbreviation (`WSWC`), the initials of its
+  name (`BRCC`), or its name or a run of whole words from it (`Western
+  Sydney Whitewater club`, `Illawarra`); case, punctuation and `Inc`/`of`/
+  `the` are ignored, and a piece made only of generic words (`Canoe Club`)
+  names nothing. Only an answer naming exactly one membership narrows the
+  list. If it names none or several, every membership is listed as before,
+  with a non-blocking warning (once per paddler). A blank answer, or a
+  single-club member, is left alone without a warning. Clubs dropped this
+  way don't count towards FR10's disambiguation scope.
 - **FR11 — Birthdate output.** ISO `YYYY-MM-DD` format, to avoid
   locale-ambiguous `DateTime.TryParse` behavior on the Canoe123 side.
 - **FR12 — Output shape (preview, CSV download, clipboard).** One layout for
@@ -222,10 +252,10 @@ immediately, like the race-year radios.
   get a bib of their own on that row.
 
 - **FR20 — People-only import.** Some events' registration forms have no
-  class question, so the JustGo export stops before column 44 (no Classes
-  or C2 Partner Name column). In people-only mode every record becomes
+  class question, so the JustGo export has no Classes column (no `Events
+  Entered` header and nothing at column 44). In people-only mode every record becomes
   exactly one entrant row, ignoring any Classes column.
-  - **Switching on.** Automatic when the header has no column 44
+  - **Switching on.** Automatic when no class column is found (FR3)
     (`parseJustGoFile` reports `hasClassColumn: false`); the "People-only
     import" checkbox is then forced on and disabled, with a note saying why.
     For a file that does have a Classes column, the user can tick the
@@ -382,10 +412,11 @@ which is what makes them unit-testable under Node.
   produces some empty rows that callers filter). `serializeCsv(rows)`:
   quotes fields containing comma/quote/newline, joins with `\r\n`.
 - **`justgo.js`** — fixed 0-based column-index map (`firstName:0, lastName:1,
-  dob:3, gender:6, country:10, ticketName:15, organisation:35, classes:44,
-  c2PartnerName:49`) — index-based rather than header-name-based, since
-  column 44's header text embeds the event's offered classes and changes
-  per event. `assertStableHeader(header)` sanity-checks a few known-stable
+  dob:3, gender:6, country:10, ticketName:15, organisation:35`) for the fixed JustGo fields. The registration-form
+  columns move between events, so they're found by header text
+  (`findClassColumns`, `findC2PartnerColumns`, `findTeamMemberColumns`,
+  newest form version first), with `classes:44` / `c2PartnerName:49` kept
+  only as fallbacks. `assertStableHeader(header)` sanity-checks a few known-stable
   early columns (FirstName/LastName/DOB/Gender/Country) by name and throws a
   clear error if JustGo's layout ever shifts. `parseJustGoFile(text)` →
   `{records, hasClassColumn}` (FR20); `parseJustGoCsv(text)` returns just the
