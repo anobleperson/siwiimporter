@@ -36,6 +36,7 @@ const CLASSES_HEADER = /\bClasses\b/i;
 const C2_PARTNER_HEADER = /C2\s*Partner/i;
 const TEAM_MEMBERS_HEADER = /Team\s*Members?/i;
 const REPRESENTING_CLUB_HEADER = /Club\s+they\s+are\s+representing/i;
+const REPRESENTING_SCHOOL_HEADER = /School\s+they\s+are\s+representing/i;
 
 /**
  * Form version from a header like "2027 ... - Entry v2 - NGB:..."; 1 when
@@ -95,6 +96,15 @@ export function findRepresentingClubColumns(header) {
 }
 
 /**
+ * Candidate "Paddlers School they are representing" columns, newest form
+ * version first. Empty when the form doesn't ask.
+ * @param {string[]} header
+ */
+export function findRepresentingSchoolColumns(header) {
+  return columnsByVersion(header, REPRESENTING_SCHOOL_HEADER);
+}
+
+/**
  * Indices of free-text team member columns (e.g. "...:K1 Team Members Name
  * (1) - If applicable:"). Team events aren't imported, but these are
  * surfaced in the skip warning to help build teams by hand.
@@ -138,6 +148,8 @@ export function assertStableHeader(header) {
  * @property {string} organisation
  * @property {string} representingClub free-text "club they are representing"
  *   answer, used to pick one club for multi-club members (FR10a)
+ * @property {string} representingSchool free-text "school they are
+ *   representing" answer; a listed school's code replaces the club (FR10b)
  * @property {string[]} classTokens
  * @property {string} c2PartnerName
  * @property {string[]} teamMemberNotes non-blank free-text team member cells
@@ -171,6 +183,7 @@ export function parseJustGoFile(text) {
     c2PartnerName: findC2PartnerColumns(header),
     teamMembers: findTeamMemberColumns(header),
     representingClub: findRepresentingClubColumns(header),
+    representingSchool: findRepresentingSchoolColumns(header),
   };
   const hasClassColumn = columns.classes.length > 0;
   return { records: dataRows.map((row, i) => toRecord(row, i + 1, columns)), hasClassColumn };
@@ -192,7 +205,7 @@ function isBlankRow(row) {
 /**
  * @param {string[]} row
  * @param {number} sourceRowIndex
- * @param {{classes: number[], c2PartnerName: number[], teamMembers: number[], representingClub: number[]}} columns
+ * @param {{classes: number[], c2PartnerName: number[], teamMembers: number[], representingClub: number[], representingSchool: number[]}} columns
  * @returns {JustGoRecord}
  */
 function toRecord(row, sourceRowIndex, columns) {
@@ -216,6 +229,7 @@ function toRecord(row, sourceRowIndex, columns) {
     ticketName: cell(JUSTGO_COLUMNS.ticketName),
     organisation: cell(JUSTGO_COLUMNS.organisation),
     representingClub: firstAnswer(columns.representingClub),
+    representingSchool: firstAnswer(columns.representingSchool),
     classTokens,
     c2PartnerName: firstAnswer(columns.c2PartnerName),
     // De-duplicated: a paddler who answered two form versions repeats them.
@@ -263,13 +277,20 @@ const CLUB_NAME_FILLER = new Set(["inc", "incorporated", "the", "of", "and"]);
 // Club") doesn't single out a club.
 const CLUB_NAME_GENERIC = new Set(["canoe", "canoeing", "kayak", "kayaking", "club", "paddle", "paddlers", "paddling", "association"]);
 
+// Misspellings seen on entry forms, applied word by word to both sides.
+const CLUB_WORD_ALIASES = new Map([
+  ["wscc", "wswc"],
+  ["tasmania", "tasmanian"],
+]);
+
 function clubWords(text) {
   return (text ?? "")
     .toLowerCase()
     .replace(/&/g, " and ")
     .replace(/[^a-z0-9]+/g, " ")
     .split(" ")
-    .filter((w) => w && !CLUB_NAME_FILLER.has(w));
+    .filter((w) => w && !CLUB_NAME_FILLER.has(w))
+    .map((w) => CLUB_WORD_ALIASES.get(w) ?? w);
 }
 
 /**

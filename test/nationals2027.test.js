@@ -92,6 +92,7 @@ test("the representing-club answer picks one club for multi-club members", () =>
   assert.equal(pick(twoClubs, "wswc"), "picked: CL000350");
   assert.equal(pick(twoClubs, "Western Sydney Whitewater club "), "picked: CL000350"); // name
   assert.equal(pick(twoClubs, "RCCN"), "picked: CL000292");
+  assert.equal(pick(twoClubs, "WSCC"), "picked: CL000350"); // known misspelling
   assert.equal(pick(twoClubs, "WSXC"), "unmatched: CL000292,CL000350"); // typo: keep both
   assert.equal(pick(twoClubs, ""), "none: CL000292,CL000350");
   assert.equal(pick(twoClubs, "Canoe Club"), "unmatched: CL000292,CL000350"); // too generic

@@ -9,6 +9,7 @@
 
 import { parseAustralianDate, resolveClubField, extractClubIds } from "./justgo.js";
 import { buildScopedAbbreviations } from "./clubs.js";
+import { resolveSchoolCode } from "./schools.js";
 import { findCategory } from "./categories.js";
 import { KAYAK_CROSS_SPLIT, KAYAK_CROSS_U15_MAX_AGE } from "./canonicalClasses.js";
 import { countryNameToNoc } from "./noc.js";
@@ -76,7 +77,7 @@ export function generateImportRows(records, classesConfig) {
   // gets a "-<club number>" suffix.
   const competingClubIds = records
     .filter((record) => record.classTokens.length > 0)
-    .flatMap((record) => extractClubIds(record.organisation, record.representingClub));
+    .flatMap(shownClubIds);
   const clubAbbreviations = buildScopedAbbreviations(competingClubIds);
 
   const ctx = { classesConfig, rows, errors, warnings, clubAbbreviations };
@@ -119,9 +120,7 @@ export function generatePeopleOnlyRows(records, config) {
   const rows = [];
   const errors = [];
   const warnings = [];
-  const clubAbbreviations = buildScopedAbbreviations(
-    records.flatMap((record) => extractClubIds(record.organisation, record.representingClub))
-  );
+  const clubAbbreviations = buildScopedAbbreviations(records.flatMap(shownClubIds));
   const ctx = { classesConfig: config, rows, errors, warnings, clubAbbreviations };
   const boatType = normalizeClassToken(config.boatType ?? "");
 
@@ -666,7 +665,31 @@ function resolveNoc(record, ctx) {
   return noc ?? "";
 }
 
+// The club IDs that can appear in this record's Club cell: none when a school
+// code replaces them (FR10b).
+function shownClubIds(record) {
+  if (resolveSchoolCode(record.representingSchool).status === "matched") return [];
+  return extractClubIds(record.organisation, record.representingClub);
+}
+
 function resolveClub(record, ctx) {
+  const school = resolveSchoolCode(record.representingSchool);
+  if (school.status === "matched") return school.code;
+  // Once per paddler, not once per class row.
+  ctx.schoolWarned ??= new Set();
+  if (school.status === "unknown" && !ctx.schoolWarned.has(record)) {
+    ctx.schoolWarned.add(record);
+    ctx.warnings.push(
+      issue(
+        record,
+        "Club",
+        record.representingSchool,
+        `School they are representing ("${record.representingSchool}") has no school code; their club is used instead.`,
+        "warning"
+      )
+    );
+  }
+
   const { club, unknownClubIds, representingStatus } = resolveClubField(
     record.organisation,
     ctx.clubAbbreviations,

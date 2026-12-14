@@ -45,7 +45,7 @@ numeric part of the Club ID with leading zeros stripped (e.g. `CL000229` →
 | CL000208 | BPC | Bayswater Paddlesports Club | Western Australia |
 | CL000209 | BP | Bellarine Paddlers | Victoria |
 | CL000210 | BCC | Bendigo Canoe Club | Victoria |
-| CL000211 | BRGC | Big River Canoe Club | New South Wales |
+| CL000211 | BRCC | Big River Canoe Club | New South Wales |
 | CL000212 | BCKC | Bonville Creek Kayak Club Inc | New South Wales |
 | CL000213 | BC | Brisbane Canoeing Inc. | Queensland |
 | CL000214 | BPC | Brisbane Paddling Club | Queensland |
@@ -119,7 +119,7 @@ numeric part of the Club ID with leading zeros stripped (e.g. `CL000229` →
 | CL000288 | PP | Perth Paddlers | Western Australia |
 | CL000391 | QOCC | Queensland Outrigger and Canoe Club | Queensland |
 | CL000291 | QSKC | Queensland Sea Kayak Club Inc | Queensland |
-| CL000292 | RCCN | River Canoe Club of NSW Inc | New South Wales |
+| CL000292 | RCC | River Canoe Club of NSW Inc | New South Wales |
 | CL000370 | RRPC | River Rats Paddling Club Incorporated | Victoria |
 | CL000296 | SPC | Sandgate Paddling Club Inc | Queensland |
 | CL000393 | SSOCC | Sandy Straits Outrigger Canoe Club Inc | Queensland |

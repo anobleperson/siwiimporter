@@ -122,12 +122,23 @@ conventions documented in [`siwi-import-format.md`](siwi-import-format.md)).
   equals the club's directory abbreviation (`WSWC`), the initials of its
   name (`BRCC`), or its name or a run of whole words from it (`Western
   Sydney Whitewater club`, `Illawarra`); case, punctuation and `Inc`/`of`/
-  `the` are ignored, and a piece made only of generic words (`Canoe Club`)
+  `the` are ignored, the misspellings `WSCC` (for WSWC) and `Tasmania` (for
+  Tasmanian) are accepted, and a piece made only of generic words (`Canoe Club`)
   names nothing. Only an answer naming exactly one membership narrows the
   list. If it names none or several, every membership is listed as before,
   with a non-blocking warning (once per paddler). A blank answer, or a
   single-club member, is left alone without a warning. Clubs dropped this
   way don't count towards FR10's disambiguation scope.
+- **FR10b — School they are representing.** Forms may also ask
+  `Paddlers School they are representing - if applicable` (free text; found by
+  header, newest form version first). When the whole answer is a school code
+  or a listed school name (see [`school-codes.md`](school-codes.md)), the Club
+  cell is **that school code, replacing the club**, for every row of that
+  paddler; such paddlers don't count towards FR10's disambiguation scope. Case,
+  punctuation, apostrophes and `the` are ignored. A blank answer, `N/A`,
+  `none` or `not applicable` means no school. Any other unlisted answer keeps
+  the club (FR10/FR10a) with a non-blocking warning, once per paddler. A C2
+  crew takes the Club value of the paddler the row is built from.
 - **FR11 — Birthdate output.** ISO `YYYY-MM-DD` format, to avoid
   locale-ambiguous `DateTime.TryParse` behavior on the Canoe123 side.
 - **FR12 — Output shape (preview, CSV download, clipboard).** One layout for
