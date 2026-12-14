@@ -435,6 +435,16 @@ export function typedPartnerName(record) {
 }
 
 /**
+ * One paddler can have several rows — the athlete entry plus camping or
+ * social event tickets — so a name match only counts rows that entered an
+ * event, when any did.
+ */
+function preferCompetingRecords(candidates) {
+  const competing = candidates.filter((r) => r.classTokens.length > 0);
+  return competing.length > 0 ? competing : candidates;
+}
+
+/**
  * Looks up the partner a C2 entrant typed. A full-name match wins; a single
  * word that matches no full name falls back to a first-name match, accepted
  * only when exactly one other entrant has that first name.
@@ -455,6 +465,7 @@ function lookupC2Partner(record, nameIndex, firstNameIndex) {
     candidates = (firstNameIndex.get(key) ?? []).filter((r) => r !== record);
     viaFirstName = true;
   }
+  candidates = preferCompetingRecords(candidates);
   if (candidates.length === 0) {
     return { partner: null, problem: [raw, `C2 partner "${raw}" was not found among the entries`] };
   }

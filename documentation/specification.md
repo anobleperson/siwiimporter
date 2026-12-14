@@ -27,18 +27,19 @@ conventions documented in [`siwi-import-format.md`](siwi-import-format.md)).
   year is the default. The choice becomes the single `competitionYear` used
   for every participant's age calculation.
 - **FR3 — Class extraction.** The class column is found by header text: any
-  header containing `Events Entered` (e.g. `2027 Canoe Slalom Age Nationals
-  - Entry v2 - NGB:1. Events Entered`, column 38). With none, the fixed
-  index 44 is used (`Simple Slalom Classes K1 C1  - Club:Classes` on the
-  2025/2026 club forms). The value is split on `|` into one or more class
+  header containing `Events Entered` (2027 Age Nationals, column 38: `... -
+  Entry v2 - NGB:1. Events Entered`) or `Canoe Slalom events` (2027 Open
+  Nationals, column 45: `... - Bradys - NGB:Please select the Canoe Slalom
+  events you with to `). With neither, column 44 is used only if its header
+  contains `Classes` (`Simple Slalom Classes K1 C1  - Club:Classes` on the
+  2025/2026 club forms) — never on position alone, since on other forms it
+  holds unrelated answers. The value is split on `|` into one or more class
   tokens per row (e.g. `K1|C1` → two entries). The parallel `2026 slalom
   Registration Compatible with Siwi - Club:*` columns (45–48) are ignored
   entirely. The C2 partner column is located by header text (any header
-  containing `C2 Partner` — column 49 on the 2025 slalom form, 45 on the
-  2026 Tas State Champs form, 43 on the 2027 Nationals v2 form), falling
-  back to column 49, and is used only for C2 pairing. Columns whose header
-  contains `Team Members` are read only to enrich the team-event warning
-  (FR8a).
+  containing `C2 Partner`), with no positional fallback, and is used only
+  for C2 pairing. Columns whose header contains `Team Members` are read only
+  to enrich the team-event warning (FR8a).
   - **Revised forms.** When an event's entry form was revised during
     registration, the export carries every version's columns (`... - Entry
     - NGB:...` and `... - Entry v2 - NGB:...`, plus GUID-suffixed
@@ -82,7 +83,9 @@ conventions documented in [`siwi-import-format.md`](siwi-import-format.md)).
   partner's other solo class tokens on their own row still process
   normally. Category uses the **older** paddler's birth year. Any pairing
   failure (partner missing, ambiguous, unrecognized gender, no crew
-  `ClassId`) is a blocking error, not a warning. A placeholder partner
+  `ClassId`) is a blocking error, not a warning. A paddler can have several
+  rows (athlete entry plus camping or social event tickets), so a partner
+  name match only counts rows that entered an event, when any did. A placeholder partner
   answer (`TBC`, `To be confirmed`, `Unknown at this stage`, `N/A`, ...)
   counts as no partner, so it's never written into the 2nd-name columns.
 - **FR8a — Team events.** Tokens like `K1 Teams Event`, `C1 Teams Event`
@@ -252,8 +255,7 @@ immediately, like the race-year radios.
   get a bib of their own on that row.
 
 - **FR20 — People-only import.** Some events' registration forms have no
-  class question, so the JustGo export has no Classes column (no `Events
-  Entered` header and nothing at column 44). In people-only mode every record becomes
+  class question, so the JustGo export has no Classes column (no header matching FR3). In people-only mode every record becomes
   exactly one entrant row, ignoring any Classes column.
   - **Switching on.** Automatic when no class column is found (FR3)
     (`parseJustGoFile` reports `hasClassColumn: false`); the "People-only
@@ -415,8 +417,8 @@ which is what makes them unit-testable under Node.
   dob:3, gender:6, country:10, ticketName:15, organisation:35`) for the fixed JustGo fields. The registration-form
   columns move between events, so they're found by header text
   (`findClassColumns`, `findC2PartnerColumns`, `findTeamMemberColumns`,
-  newest form version first), with `classes:44` / `c2PartnerName:49` kept
-  only as fallbacks. `assertStableHeader(header)` sanity-checks a few known-stable
+  newest form version first), with `classes:44` kept only as a fallback
+  (FR3). `assertStableHeader(header)` sanity-checks a few known-stable
   early columns (FirstName/LastName/DOB/Gender/Country) by name and throws a
   clear error if JustGo's layout ever shifts. `parseJustGoFile(text)` →
   `{records, hasClassColumn}` (FR20); `parseJustGoCsv(text)` returns just the

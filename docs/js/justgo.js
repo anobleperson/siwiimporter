@@ -7,11 +7,13 @@
 // The registration-form columns (classes, C2 partner, team members) are
 // found by header text instead, because they move from event to event: the
 // 2025/2026 club forms put classes at column 44 ("Simple Slalom Classes K1
-// C1 - Club:Classes"), the 2027 Nationals form at 38 ("2027 Canoe Slalom Age
-// Nationals - Entry v2 - NGB:1. Events Entered"). When an event's form was
-// revised mid-registration the export carries BOTH versions' columns (plus
-// duplicates with a GUID suffix), and a paddler who re-entered can have
-// answers in both — so each row reads the newest form version it answered.
+// C1 - Club:Classes"), the 2027 Age Nationals form at 38 ("... Entry v2 -
+// NGB:1. Events Entered") and the 2027 Open Nationals form at 45 ("...
+// Bradys - NGB:Please select the Canoe Slalom events you with to "). When an
+// event's form was revised mid-registration the export carries BOTH
+// versions' columns (plus duplicates with a GUID suffix), and a paddler who
+// re-entered can have answers in both — so each row reads the newest form
+// version it answered.
 
 import { parseCsv } from "./csv.js";
 import { CLUB_BASE_ABBREVIATIONS } from "./clubs.js";
@@ -24,13 +26,13 @@ export const JUSTGO_COLUMNS = {
   country: 10,
   ticketName: 15,
   organisation: 35,
-  // Fallbacks only, for exports whose headers match none of the patterns
-  // below — see findClassColumns / findC2PartnerColumns.
+  // Fallback only, for a class column whose header matches no known
+  // wording — see findClassColumns.
   classes: 44,
-  c2PartnerName: 49,
 };
 
-const EVENTS_ENTERED_HEADER = /Events\s*Entered/i;
+const CLASS_QUESTION_HEADER = /Events\s*Entered|Canoe\s+Slalom\s+events/i;
+const CLASSES_HEADER = /\bClasses\b/i;
 const C2_PARTNER_HEADER = /C2\s*Partner/i;
 const TEAM_MEMBERS_HEADER = /Team\s*Members?/i;
 const REPRESENTING_CLUB_HEADER = /Club\s+they\s+are\s+representing/i;
@@ -59,33 +61,28 @@ function columnsByVersion(header, pattern) {
 }
 
 /**
- * Candidate class columns, preferred first: every "Events Entered" column
- * (newest form version first), else the fixed column 44 when it has a
- * header, else none (people-only export, FR20).
+ * Candidate class columns, preferred first: every column asking which events
+ * were entered (newest form version first), else column 44 when its header
+ * says "Classes", else none (people-only export, FR20). Column 44 is never
+ * taken on position alone: on other forms it holds unrelated answers.
  * @param {string[]} header
  * @returns {number[]}
  */
 export function findClassColumns(header) {
-  const matched = columnsByVersion(header, EVENTS_ENTERED_HEADER);
+  const matched = columnsByVersion(header, CLASS_QUESTION_HEADER);
   if (matched.length > 0) return matched;
-  return (header[JUSTGO_COLUMNS.classes] ?? "").trim() !== "" ? [JUSTGO_COLUMNS.classes] : [];
+  return CLASSES_HEADER.test(header[JUSTGO_COLUMNS.classes] ?? "") ? [JUSTGO_COLUMNS.classes] : [];
 }
 
 /**
  * Candidate C2 partner columns, preferred first, found by header text (e.g.
- * "...:C2 Partner Name" or "...:C2 Partners name - if applicable:"),
- * falling back to the fixed JUSTGO_COLUMNS.c2PartnerName position.
+ * "...:C2 Partner Name" or "...:C2 Partners name - if applicable:"). Empty
+ * when the form doesn't ask.
  * @param {string[]} header
  * @returns {number[]}
  */
 export function findC2PartnerColumns(header) {
-  const matched = columnsByVersion(header, C2_PARTNER_HEADER);
-  return matched.length > 0 ? matched : [JUSTGO_COLUMNS.c2PartnerName];
-}
-
-/** The preferred C2 partner column. Kept for callers that want just one. */
-export function findC2PartnerColumn(header) {
-  return findC2PartnerColumns(header)[0];
+  return columnsByVersion(header, C2_PARTNER_HEADER);
 }
 
 /**
