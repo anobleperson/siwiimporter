@@ -98,8 +98,8 @@ conventions documented in [`siwi-import-format.md`](siwi-import-format.md)).
   **non-blocking warning** (Ctry cell left blank) — NOC isn't a required
   Canoe123 import field.
 - **FR10 — Club.** JustGo's `Organisation` column — one or more
-  comma-separated `"Name (CLxxxxx)"` club memberships — is converted to a
-  comma-separated list of club **abbreviations**, one per membership, via
+  comma-separated `"Name (CLxxxxx)"` club memberships — is converted to **one**
+  club **abbreviation** (the first listed, unless FR10a picks another), via
   the built-in club directory in `clubs.js` (`resolveClubField` in
   `justgo.js`). When an abbreviation is shared by more than one club, every
   club sharing it is disambiguated with a `-<club number>` suffix (the
@@ -124,11 +124,14 @@ conventions documented in [`siwi-import-format.md`](siwi-import-format.md)).
   Sydney Whitewater club`, `Illawarra`); case, punctuation and `Inc`/`of`/
   `the` are ignored, the misspellings `WSCC` (for WSWC) and `Tasmania` (for
   Tasmanian) are accepted, and a piece made only of generic words (`Canoe Club`)
-  names nothing. Only an answer naming exactly one membership narrows the
-  list. If it names none or several, every membership is listed as before,
-  with a non-blocking warning (once per paddler). A blank answer, or a
-  single-club member, is left alone without a warning. Clubs dropped this
-  way don't count towards FR10's disambiguation scope.
+  names nothing. A member of
+  more than one club is always shown under **one** of them: the one the answer
+  names, else the **first listed** in `Organisation`. A blank answer (or a form
+  without the question) takes the first without a warning. An answer naming
+  none of them takes the first, and one naming several takes the first of
+  those, each with a non-blocking warning (once per paddler). A single-club
+  member is left alone. Clubs not shown don't count towards FR10's
+  disambiguation scope.
 - **FR10b — School they are representing.** Forms may also ask
   `Paddlers School they are representing - if applicable` (free text; found by
   header, newest form version first). When the whole answer is a school code
@@ -623,7 +626,7 @@ code.
 3. Confirm the 4 rows with a blank class column don't appear in the output.
 4. Download the CSV; confirm the header matches the 9 labels in FR12
    exactly, line count is 7, and a multi-club `Organisation` value
-   round-trips through quoting without corruption.
+   gives only its first club.
 4a. Click "Copy to clipboard"; confirm the clipboard content (FR15) has no
     commas, is tab-delimited with `\r\n` row endings, row 1 reads `Family
     Name  G.Name  Ctry.  Birthdate  Club  Class  Category  Bib\No.  Ranking

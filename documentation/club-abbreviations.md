@@ -26,7 +26,7 @@ is Derwent Canoe Club (Darwin Canoe Club, the other "DCC", isn't in this
 event at all):
 
 `Derwent Canoe Club (CL000229),Tasmanian Sea Canoeing Club Inc. (CL000312)`
-→ `DCC,TSCC` — **no suffix**, since Darwin Canoe Club never appears in this
+→ `DCC` (the first listed club, see FR10a) — **no suffix**, since Darwin Canoe Club never appears in this
 event's roster.
 
 If a *different* event's JustGo file has entrants from **both** Derwent

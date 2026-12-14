@@ -50,7 +50,7 @@ test("end-to-end against the real example JustGo CSV: 6 rows, no errors, no warn
 
   // Darwin Canoe Club (also "DCC") never appears in this fixture, so no
   // disambiguating suffix is needed for Derwent Canoe Club here.
-  assert.equal(byName("Person6FirstName", "Person6FamilyName")[0].club, "DCC,TSCC");
+  assert.equal(byName("Person6FirstName", "Person6FamilyName")[0].club, "DCC");
 
   // Non-paddlers / blank-classes rows never appear.
   const names = rows.map((r) => `${r.givenName}|${r.familyName}`);

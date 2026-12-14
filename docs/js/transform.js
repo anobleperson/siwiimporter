@@ -705,7 +705,7 @@ function resolveClub(record, ctx) {
         record,
         "Club",
         record.representingClub,
-        `Club they are representing ("${record.representingClub}") ${why} of their club memberships; all clubs listed (${club}).`,
+        `Club they are representing ("${record.representingClub}") ${why} of their club memberships; used ${club}.`,
         "warning"
       )
     );

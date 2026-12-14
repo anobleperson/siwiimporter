@@ -35,14 +35,14 @@ test("resolveClubField resolves a single club using the given abbreviation map",
   });
 });
 
-test("resolveClubField resolves a multi-club value to a comma-separated list of abbreviations", () => {
+test("resolveClubField gives a multi-club member their first club", () => {
   const abbreviations = new Map([
     ["CL000229", "DCC-229"],
     ["CL000312", "TSCC"],
   ]);
   assert.deepEqual(
     resolveClubField("Derwent Canoe Club (CL000229),Tasmanian Sea Canoeing Club Inc. (CL000312)", abbreviations),
-    { club: "DCC-229,TSCC", unknownClubIds: [], representingStatus: "none" }
+    { club: "DCC-229", unknownClubIds: [], representingStatus: "none" }
   );
 });
 
@@ -58,10 +58,10 @@ test("resolveClubField leaves a value with no club code untouched", () => {
   assert.deepEqual(resolveClubField("Some Club", new Map()), { club: "Some Club", unknownClubIds: [], representingStatus: "single" });
 });
 
-test("extractClubIds pulls club IDs out of a multi-club organisation value", () => {
+test("extractClubIds takes only the first club of a multi-club value", () => {
   assert.deepEqual(
     extractClubIds("Derwent Canoe Club (CL000229),Tasmanian Sea Canoeing Club Inc. (CL000312)"),
-    ["CL000229", "CL000312"]
+    ["CL000229"]
   );
 });
 

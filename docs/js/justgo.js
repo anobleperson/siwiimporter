@@ -313,10 +313,11 @@ function answerPieceNamesClub(piece, { name, clubId }) {
 }
 
 /**
- * Narrows a multi-club member's memberships to the club they say they're
- * representing (FR10a). The answer is free text, so it's split on "/",
- * ",", ";" and "+" and each piece matched against the memberships. Only an
- * answer naming exactly one membership narrows the list.
+ * Picks the one club a multi-club member is shown under: the membership
+ * they say they're representing (FR10a), else the first listed. The answer
+ * is free text, so it's split on "/", ",", ";" and "+" and each piece
+ * matched against the memberships. An answer naming several of them picks
+ * the first of those.
  * @param {string} org
  * @param {string} [representing]
  * @returns {{segments: {name: string, clubId: string|null}[], status: "single"|"none"|"picked"|"unmatched"|"ambiguous"}}
@@ -325,17 +326,18 @@ export function selectRepresentedClubs(org, representing) {
   const segments = parseOrganisationSegments(org);
   if (segments.length <= 1) return { segments, status: "single" };
   const pieces = (representing ?? "").split(/[\/,;+]/).filter((p) => p.trim());
-  if (pieces.length === 0) return { segments, status: "none" };
+  if (pieces.length === 0) return { segments: [segments[0]], status: "none" };
   const matched = segments.filter((segment) => pieces.some((piece) => answerPieceNamesClub(piece, segment)));
   if (matched.length === 1) return { segments: matched, status: "picked" };
-  return { segments, status: matched.length === 0 ? "unmatched" : "ambiguous" };
+  if (matched.length === 0) return { segments: [segments[0]], status: "unmatched" };
+  return { segments: [matched[0]], status: "ambiguous" };
 }
 
 /**
  * Pulls just the club IDs (e.g. "CL000229") out of a JustGo `Organisation`
  * value — used up front to work out which clubs a whole participant list
- * actually references, before any abbreviation is resolved. With a
- * `representing` answer, only the club it picks out counts (FR10a).
+ * actually references, before any abbreviation is resolved. Only the club a
+ * multi-club member is shown under counts (FR10a).
  * @param {string} org
  * @param {string} [representing]
  * @returns {string[]}
@@ -348,13 +350,13 @@ export function extractClubIds(org, representing) {
 
 /**
  * Resolves a JustGo `Organisation` value — one or more comma-separated
- * "Name (CLxxxxx)" club memberships — into a comma-separated list of club
- * abbreviations (FR10), using the given Club ID -> abbreviation map. A
+ * "Name (CLxxxxx)" club memberships — into one club abbreviation (FR10),
+ * using the given Club ID -> abbreviation map. A
  * segment whose club ID isn't in that map falls back to its plain name with
  * the code stripped, and is reported in `unknownClubIds` so the caller can
- * raise a warning. A multi-club member's list is narrowed to the club named
- * by `representing`, when that names exactly one of them (FR10a);
- * `representingStatus` says what happened.
+ * raise a warning. A multi-club member gets only the club named by
+ * `representing`, else their first (FR10a); `representingStatus` says what
+ * happened.
  * @param {string} org
  * @param {Map<string, string>} abbreviations
  * @param {string} [representing]
@@ -374,7 +376,7 @@ export function resolveClubField(org, abbreviations, representing) {
       unknownClubIds.push(clubId);
       return name;
     })
-    .join(",");
+    .join("");
 
   return { club, unknownClubIds, representingStatus: status };
 }

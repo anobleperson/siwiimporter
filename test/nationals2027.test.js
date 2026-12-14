@@ -93,10 +93,10 @@ test("the representing-club answer picks one club for multi-club members", () =>
   assert.equal(pick(twoClubs, "Western Sydney Whitewater club "), "picked: CL000350"); // name
   assert.equal(pick(twoClubs, "RCCN"), "picked: CL000292");
   assert.equal(pick(twoClubs, "WSCC"), "picked: CL000350"); // known misspelling
-  assert.equal(pick(twoClubs, "WSXC"), "unmatched: CL000292,CL000350"); // typo: keep both
-  assert.equal(pick(twoClubs, ""), "none: CL000292,CL000350");
-  assert.equal(pick(twoClubs, "Canoe Club"), "unmatched: CL000292,CL000350"); // too generic
-  assert.equal(pick(twoClubs, "RCCN / WSWC"), "ambiguous: CL000292,CL000350");
+  assert.equal(pick(twoClubs, "WSXC"), "unmatched: CL000292"); // typo: first listed
+  assert.equal(pick(twoClubs, ""), "none: CL000292");
+  assert.equal(pick(twoClubs, "Canoe Club"), "unmatched: CL000292"); // too generic
+  assert.equal(pick(twoClubs, "RCCN / WSWC"), "ambiguous: CL000292");
 
   const vic = "Melbourne Canoe Club (CL000270),X Yarra Valley Kayaking Incorporated (CL000329)";
   assert.equal(pick(vic, "State team / MCC"), "picked: CL000270"); // one piece matches
@@ -108,9 +108,9 @@ test("the representing-club answer picks one club for multi-club members", () =>
 test("2027 file: club comes from the representing answer, with a warning when it can't", () => {
   const { rows, warnings } = generateImportRows(records, { classes: CANONICAL_CLASSES, competitionYear: 2027 });
   const clubOf = (first) => rows.find((r) => r.givenName === first).club;
-  assert.equal(clubOf("Jo"), "TCC-309");
-  assert.equal(clubOf("Kim"), "DCC,TCC-311");
+  assert.equal(clubOf("Jo"), "TCC"); // Kim's unshown TCC club adds no suffix
+  assert.equal(clubOf("Kim"), "DCC");
   const clubWarnings = warnings.filter((w) => w.field === "Club");
   assert.equal(clubWarnings.length, 1); // once per paddler, not per class row
-  assert.match(clubWarnings[0].message, /\("Somewhere Else"\) doesn't match any of their club memberships; all clubs listed \(DCC,TCC-311\)/);
+  assert.match(clubWarnings[0].message, /\("Somewhere Else"\) doesn't match any of their club memberships; used DCC\./);
 });
