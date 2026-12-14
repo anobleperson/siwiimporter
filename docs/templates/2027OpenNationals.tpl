@@ -798,12 +798,12 @@
   </CourseData>
   <Events>
     <EventId />
-    <Description>v1.0 · 2026-12-04 13:58</Description>
+    <Description>2027 Canoe Slalom Open National Championships and Kayak Cross v1.1 · 2026-12-15 07:41</Description>
     <MainTitle>2027 Canoe Slalom Open National Championships and Kayak Cross</MainTitle>
-    <SubTitle>Bradys, Tasmania</SubTitle>
-    <Location>Tasmania</Location>
+    <SubTitle>Mersey River, Mersey Tasmania</SubTitle>
+    <Location>Mersey River, Mersey Tasmania</Location>
     <Country>AUS</Country>
-    <Facility>Bradys</Facility>
+    <Facility>Mersey River</Facility>
     <StartDate>2027-01-14T00:00:00+11:00</StartDate>
     <EndDate>2027-01-17T00:00:00+11:00</EndDate>
     <CanoeDiscipline>Slalom</CanoeDiscipline>
