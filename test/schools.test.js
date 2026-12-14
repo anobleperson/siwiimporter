@@ -11,6 +11,8 @@ test("resolveSchoolCode matches codes and names, ignoring case and punctuation",
   }
   assert.equal(resolveSchoolCode("South Hobart ").code, "SHPS");
   assert.equal(resolveSchoolCode("St. Mary's College").code, "SMC");
+  assert.equal(resolveSchoolCode("Homeschool").code, "HSS");
+  assert.equal(resolveSchoolCode("St Columbas Catholic College Springwood").code, "CCC");
 });
 
 test("resolveSchoolCode tells blank answers from unlisted schools", () => {
