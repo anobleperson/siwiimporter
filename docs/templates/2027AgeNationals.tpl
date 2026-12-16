@@ -339,26 +339,301 @@
     <ClassId>MK1x3</ClassId>
     <Class>Men's K1 Team</Class>
     <LongTitle>Men's Kayak Team</LongTitle>
+    <Categories>
+      <CatId>MK1x3U10</CatId>
+      <ClassId>MK1x3</ClassId>
+      <Category>Men's K1 Team U10</Category>
+      <FirstYear>1</FirstYear>
+      <LastYear>10</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1x3U12</CatId>
+      <ClassId>MK1x3</ClassId>
+      <Category>Men's K1 Team U12</Category>
+      <FirstYear>11</FirstYear>
+      <LastYear>12</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1x3U14</CatId>
+      <ClassId>MK1x3</ClassId>
+      <Category>Men's K1 Team U14</Category>
+      <FirstYear>13</FirstYear>
+      <LastYear>14</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1x3U16</CatId>
+      <ClassId>MK1x3</ClassId>
+      <Category>Men's K1 Team U16</Category>
+      <FirstYear>15</FirstYear>
+      <LastYear>16</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1x3U18</CatId>
+      <ClassId>MK1x3</ClassId>
+      <Category>Men's K1 Team U18</Category>
+      <FirstYear>17</FirstYear>
+      <LastYear>18</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1x3U23</CatId>
+      <ClassId>MK1x3</ClassId>
+      <Category>Men's K1 Team U23</Category>
+      <FirstYear>19</FirstYear>
+      <LastYear>23</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1x3OPN</CatId>
+      <ClassId>MK1x3</ClassId>
+      <Category>Men's K1 Team OPEN</Category>
+      <FirstYear>24</FirstYear>
+      <LastYear>34</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1x3MAS</CatId>
+      <ClassId>MK1x3</ClassId>
+      <Category>Men's K1 Team MASTERS</Category>
+      <FirstYear>35</FirstYear>
+      <LastYear>44</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1x3VET</CatId>
+      <ClassId>MK1x3</ClassId>
+      <Category>Men's K1 Team VETERAN</Category>
+      <FirstYear>45</FirstYear>
+      <LastYear>54</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1x3VINT</CatId>
+      <ClassId>MK1x3</ClassId>
+      <Category>Men's K1 Team VINTAGE</Category>
+      <FirstYear>55</FirstYear>
+      <LastYear>100</LastYear>
+    </Categories>
   </Classes>
   <Classes>
     <ClassId>WK1x3</ClassId>
     <Class>Women's K1 Team</Class>
     <LongTitle>Women's Kayak Team</LongTitle>
+    <Categories>
+      <CatId>WK1x3U10</CatId>
+      <ClassId>WK1x3</ClassId>
+      <Category>Women's K1 Team U10</Category>
+      <FirstYear>1</FirstYear>
+      <LastYear>10</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1x3U12</CatId>
+      <ClassId>WK1x3</ClassId>
+      <Category>Women's K1 Team U12</Category>
+      <FirstYear>11</FirstYear>
+      <LastYear>12</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1x3U14</CatId>
+      <ClassId>WK1x3</ClassId>
+      <Category>Women's K1 Team U14</Category>
+      <FirstYear>13</FirstYear>
+      <LastYear>14</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1x3U16</CatId>
+      <ClassId>WK1x3</ClassId>
+      <Category>Women's K1 Team U16</Category>
+      <FirstYear>15</FirstYear>
+      <LastYear>16</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1x3U18</CatId>
+      <ClassId>WK1x3</ClassId>
+      <Category>Women's K1 Team U18</Category>
+      <FirstYear>17</FirstYear>
+      <LastYear>18</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1x3U23</CatId>
+      <ClassId>WK1x3</ClassId>
+      <Category>Women's K1 Team U23</Category>
+      <FirstYear>19</FirstYear>
+      <LastYear>23</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1x3OPN</CatId>
+      <ClassId>WK1x3</ClassId>
+      <Category>Women's K1 Team OPEN</Category>
+      <FirstYear>24</FirstYear>
+      <LastYear>34</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1x3MAS</CatId>
+      <ClassId>WK1x3</ClassId>
+      <Category>Women's K1 Team MASTERS</Category>
+      <FirstYear>35</FirstYear>
+      <LastYear>44</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1x3VET</CatId>
+      <ClassId>WK1x3</ClassId>
+      <Category>Women's K1 Team VETERAN</Category>
+      <FirstYear>45</FirstYear>
+      <LastYear>54</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1x3VINT</CatId>
+      <ClassId>WK1x3</ClassId>
+      <Category>Women's K1 Team VINTAGE</Category>
+      <FirstYear>55</FirstYear>
+      <LastYear>100</LastYear>
+    </Categories>
   </Classes>
   <Classes>
     <ClassId>MC1x3</ClassId>
     <Class>Men's C1 Team</Class>
     <LongTitle>Men's Canoe Team</LongTitle>
+    <Categories>
+      <CatId>MC1x3U10</CatId>
+      <ClassId>MC1x3</ClassId>
+      <Category>Men's C1 Team U10</Category>
+      <FirstYear>1</FirstYear>
+      <LastYear>10</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1x3U12</CatId>
+      <ClassId>MC1x3</ClassId>
+      <Category>Men's C1 Team U12</Category>
+      <FirstYear>11</FirstYear>
+      <LastYear>12</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1x3U14</CatId>
+      <ClassId>MC1x3</ClassId>
+      <Category>Men's C1 Team U14</Category>
+      <FirstYear>13</FirstYear>
+      <LastYear>14</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1x3U16</CatId>
+      <ClassId>MC1x3</ClassId>
+      <Category>Men's C1 Team U16</Category>
+      <FirstYear>15</FirstYear>
+      <LastYear>16</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1x3U18</CatId>
+      <ClassId>MC1x3</ClassId>
+      <Category>Men's C1 Team U18</Category>
+      <FirstYear>17</FirstYear>
+      <LastYear>18</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1x3U23</CatId>
+      <ClassId>MC1x3</ClassId>
+      <Category>Men's C1 Team U23</Category>
+      <FirstYear>19</FirstYear>
+      <LastYear>23</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1x3OPN</CatId>
+      <ClassId>MC1x3</ClassId>
+      <Category>Men's C1 Team OPEN</Category>
+      <FirstYear>24</FirstYear>
+      <LastYear>34</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1x3MAS</CatId>
+      <ClassId>MC1x3</ClassId>
+      <Category>Men's C1 Team MASTERS</Category>
+      <FirstYear>35</FirstYear>
+      <LastYear>44</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1x3VET</CatId>
+      <ClassId>MC1x3</ClassId>
+      <Category>Men's C1 Team VETERAN</Category>
+      <FirstYear>45</FirstYear>
+      <LastYear>54</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1x3VINT</CatId>
+      <ClassId>MC1x3</ClassId>
+      <Category>Men's C1 Team VINTAGE</Category>
+      <FirstYear>55</FirstYear>
+      <LastYear>100</LastYear>
+    </Categories>
   </Classes>
   <Classes>
     <ClassId>WC1x3</ClassId>
     <Class>Women's C1 Team</Class>
     <LongTitle>Women's Canoe Team</LongTitle>
-  </Classes>
-  <Classes>
-    <ClassId>XC2x3</ClassId>
-    <Class>Mixed C2 Team</Class>
-    <LongTitle>Mixed Canoe Double Team</LongTitle>
+    <Categories>
+      <CatId>WC1x3U10</CatId>
+      <ClassId>WC1x3</ClassId>
+      <Category>Women's C1 Team U10</Category>
+      <FirstYear>1</FirstYear>
+      <LastYear>10</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1x3U12</CatId>
+      <ClassId>WC1x3</ClassId>
+      <Category>Women's C1 Team U12</Category>
+      <FirstYear>11</FirstYear>
+      <LastYear>12</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1x3U14</CatId>
+      <ClassId>WC1x3</ClassId>
+      <Category>Women's C1 Team U14</Category>
+      <FirstYear>13</FirstYear>
+      <LastYear>14</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1x3U16</CatId>
+      <ClassId>WC1x3</ClassId>
+      <Category>Women's C1 Team U16</Category>
+      <FirstYear>15</FirstYear>
+      <LastYear>16</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1x3U18</CatId>
+      <ClassId>WC1x3</ClassId>
+      <Category>Women's C1 Team U18</Category>
+      <FirstYear>17</FirstYear>
+      <LastYear>18</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1x3U23</CatId>
+      <ClassId>WC1x3</ClassId>
+      <Category>Women's C1 Team U23</Category>
+      <FirstYear>19</FirstYear>
+      <LastYear>23</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1x3OPN</CatId>
+      <ClassId>WC1x3</ClassId>
+      <Category>Women's C1 Team OPEN</Category>
+      <FirstYear>24</FirstYear>
+      <LastYear>34</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1x3MAS</CatId>
+      <ClassId>WC1x3</ClassId>
+      <Category>Women's C1 Team MASTERS</Category>
+      <FirstYear>35</FirstYear>
+      <LastYear>44</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1x3VET</CatId>
+      <ClassId>WC1x3</ClassId>
+      <Category>Women's C1 Team VETERAN</Category>
+      <FirstYear>45</FirstYear>
+      <LastYear>54</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1x3VINT</CatId>
+      <ClassId>WC1x3</ClassId>
+      <Category>Women's C1 Team VINTAGE</Category>
+      <FirstYear>55</FirstYear>
+      <LastYear>100</LastYear>
+    </Categories>
   </Classes>
   <Classes>
     <ClassId>FR</ClassId>
@@ -994,7 +1269,7 @@
   </CourseData>
   <Events>
     <EventId />
-    <Description>v1.0 · 2026-12-04 13:58</Description>
+    <Description>v1.1 · 2026-12-16 22:10</Description>
     <MainTitle>2027 Canoe Slalom Age National Championships and Kayak Cross</MainTitle>
     <SubTitle>Gretna, Tasmania</SubTitle>
     <Location>Tasmania</Location>
