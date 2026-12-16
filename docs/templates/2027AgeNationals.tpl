@@ -1269,7 +1269,7 @@
   </CourseData>
   <Events>
     <EventId />
-    <Description>v1.1 · 2026-12-16 22:10</Description>
+    <Description>2027 Canoe Slalom Age National Championships and Kayak Cross v1.2 · 2026-12-16 22:52</Description>
     <MainTitle>2027 Canoe Slalom Age National Championships and Kayak Cross</MainTitle>
     <SubTitle>Gretna, Tasmania</SubTitle>
     <Location>Tasmania</Location>
