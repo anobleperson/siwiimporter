@@ -304,16 +304,226 @@
     <ClassId>MC2</ClassId>
     <Class>Men's C2</Class>
     <LongTitle>Men's Canoe Double</LongTitle>
+    <Categories>
+      <CatId>MC2U10</CatId>
+      <ClassId>MC2</ClassId>
+      <Category>Men's C2 U10</Category>
+      <FirstYear>1</FirstYear>
+      <LastYear>10</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC2U12</CatId>
+      <ClassId>MC2</ClassId>
+      <Category>Men's C2 U12</Category>
+      <FirstYear>11</FirstYear>
+      <LastYear>12</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC2U14</CatId>
+      <ClassId>MC2</ClassId>
+      <Category>Men's C2 U14</Category>
+      <FirstYear>13</FirstYear>
+      <LastYear>14</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC2U16</CatId>
+      <ClassId>MC2</ClassId>
+      <Category>Men's C2 U16</Category>
+      <FirstYear>15</FirstYear>
+      <LastYear>16</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC2U18</CatId>
+      <ClassId>MC2</ClassId>
+      <Category>Men's C2 U18</Category>
+      <FirstYear>17</FirstYear>
+      <LastYear>18</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC2U23</CatId>
+      <ClassId>MC2</ClassId>
+      <Category>Men's C2 U23</Category>
+      <FirstYear>19</FirstYear>
+      <LastYear>23</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC2OPN</CatId>
+      <ClassId>MC2</ClassId>
+      <Category>Men's C2 OPEN</Category>
+      <FirstYear>24</FirstYear>
+      <LastYear>34</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC2MAS</CatId>
+      <ClassId>MC2</ClassId>
+      <Category>Men's C2 MASTERS</Category>
+      <FirstYear>35</FirstYear>
+      <LastYear>44</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC2VET</CatId>
+      <ClassId>MC2</ClassId>
+      <Category>Men's C2 VETERAN</Category>
+      <FirstYear>45</FirstYear>
+      <LastYear>54</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC2VINT</CatId>
+      <ClassId>MC2</ClassId>
+      <Category>Men's C2 VINTAGE</Category>
+      <FirstYear>55</FirstYear>
+      <LastYear>100</LastYear>
+    </Categories>
   </Classes>
   <Classes>
     <ClassId>WC2</ClassId>
     <Class>Women's C2</Class>
     <LongTitle>Women's Canoe Double</LongTitle>
+    <Categories>
+      <CatId>WC2U10</CatId>
+      <ClassId>WC2</ClassId>
+      <Category>Women's C2 U10</Category>
+      <FirstYear>1</FirstYear>
+      <LastYear>10</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC2U12</CatId>
+      <ClassId>WC2</ClassId>
+      <Category>Women's C2 U12</Category>
+      <FirstYear>11</FirstYear>
+      <LastYear>12</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC2U14</CatId>
+      <ClassId>WC2</ClassId>
+      <Category>Women's C2 U14</Category>
+      <FirstYear>13</FirstYear>
+      <LastYear>14</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC2U16</CatId>
+      <ClassId>WC2</ClassId>
+      <Category>Women's C2 U16</Category>
+      <FirstYear>15</FirstYear>
+      <LastYear>16</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC2U18</CatId>
+      <ClassId>WC2</ClassId>
+      <Category>Women's C2 U18</Category>
+      <FirstYear>17</FirstYear>
+      <LastYear>18</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC2U23</CatId>
+      <ClassId>WC2</ClassId>
+      <Category>Women's C2 U23</Category>
+      <FirstYear>19</FirstYear>
+      <LastYear>23</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC2OPN</CatId>
+      <ClassId>WC2</ClassId>
+      <Category>Women's C2 OPEN</Category>
+      <FirstYear>24</FirstYear>
+      <LastYear>34</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC2MAS</CatId>
+      <ClassId>WC2</ClassId>
+      <Category>Women's C2 MASTERS</Category>
+      <FirstYear>35</FirstYear>
+      <LastYear>44</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC2VET</CatId>
+      <ClassId>WC2</ClassId>
+      <Category>Women's C2 VETERAN</Category>
+      <FirstYear>45</FirstYear>
+      <LastYear>54</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC2VINT</CatId>
+      <ClassId>WC2</ClassId>
+      <Category>Women's C2 VINTAGE</Category>
+      <FirstYear>55</FirstYear>
+      <LastYear>100</LastYear>
+    </Categories>
   </Classes>
   <Classes>
     <ClassId>XC2</ClassId>
     <Class>Mixed C2</Class>
     <LongTitle>Mixed Canoe Double</LongTitle>
+    <Categories>
+      <CatId>XC2U10</CatId>
+      <ClassId>XC2</ClassId>
+      <Category>Mixed C2 U10</Category>
+      <FirstYear>1</FirstYear>
+      <LastYear>10</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>XC2U12</CatId>
+      <ClassId>XC2</ClassId>
+      <Category>Mixed C2 U12</Category>
+      <FirstYear>11</FirstYear>
+      <LastYear>12</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>XC2U14</CatId>
+      <ClassId>XC2</ClassId>
+      <Category>Mixed C2 U14</Category>
+      <FirstYear>13</FirstYear>
+      <LastYear>14</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>XC2U16</CatId>
+      <ClassId>XC2</ClassId>
+      <Category>Mixed C2 U16</Category>
+      <FirstYear>15</FirstYear>
+      <LastYear>16</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>XC2U18</CatId>
+      <ClassId>XC2</ClassId>
+      <Category>Mixed C2 U18</Category>
+      <FirstYear>17</FirstYear>
+      <LastYear>18</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>XC2U23</CatId>
+      <ClassId>XC2</ClassId>
+      <Category>Mixed C2 U23</Category>
+      <FirstYear>19</FirstYear>
+      <LastYear>23</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>XC2OPN</CatId>
+      <ClassId>XC2</ClassId>
+      <Category>Mixed C2 OPEN</Category>
+      <FirstYear>24</FirstYear>
+      <LastYear>34</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>XC2MAS</CatId>
+      <ClassId>XC2</ClassId>
+      <Category>Mixed C2 MASTERS</Category>
+      <FirstYear>35</FirstYear>
+      <LastYear>44</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>XC2VET</CatId>
+      <ClassId>XC2</ClassId>
+      <Category>Mixed C2 VETERAN</Category>
+      <FirstYear>45</FirstYear>
+      <LastYear>54</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>XC2VINT</CatId>
+      <ClassId>XC2</ClassId>
+      <Category>Mixed C2 VINTAGE</Category>
+      <FirstYear>55</FirstYear>
+      <LastYear>100</LastYear>
+    </Categories>
   </Classes>
   <Classes>
     <ClassId>MX1</ClassId>
@@ -886,12 +1096,12 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>XC2_BR1_1</RaceId>
+    <RaceId>XC2_SR_1</RaceId>
     <RaceOrder>18</RaceOrder>
     <StartTime>2027-01-11T08:40:00+11:00</StartTime>
     <Time>08:40:00</Time>
     <ClassId>XC2</ClassId>
-    <DisId>BR1</DisId>
+    <DisId>SR</DisId>
     <FirstBib>1</FirstBib>
     <StartInterval>1:30</StartInterval>
     <JuryNr>1</JuryNr>
@@ -928,20 +1138,6 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>XC2_BR1_2</RaceId>
-    <RaceOrder>21</RaceOrder>
-    <StartTime>2027-01-11T10:24:00+11:00</StartTime>
-    <Time>10:24:00</Time>
-    <ClassId>XC2</ClassId>
-    <DisId>BR1</DisId>
-    <FirstBib>9</FirstBib>
-    <StartInterval>1:30</StartInterval>
-    <JuryNr>1</JuryNr>
-    <CourseNr>1</CourseNr>
-    <RaceStatus>0</RaceStatus>
-    <WorldRankingEvent>false</WorldRankingEvent>
-  </Schedule>
-  <Schedule>
     <RaceId>WC1_BR2_1</RaceId>
     <RaceOrder>22</RaceOrder>
     <StartTime>2027-01-11T10:40:00+11:00</StartTime>
@@ -970,26 +1166,12 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>XC2_BR1_3</RaceId>
-    <RaceOrder>24</RaceOrder>
-    <StartTime>2027-01-11T12:08:00+11:00</StartTime>
-    <Time>12:08:00</Time>
-    <ClassId>XC2</ClassId>
-    <DisId>BR1</DisId>
-    <FirstBib>17</FirstBib>
-    <StartInterval>1:30</StartInterval>
-    <JuryNr>1</JuryNr>
-    <CourseNr>1</CourseNr>
-    <RaceStatus>0</RaceStatus>
-    <WorldRankingEvent>false</WorldRankingEvent>
-  </Schedule>
-  <Schedule>
-    <RaceId>MC2_BR1_1</RaceId>
+    <RaceId>MC2_SR_1</RaceId>
     <RaceOrder>25</RaceOrder>
     <StartTime>2027-01-11T13:34:00+11:00</StartTime>
     <Time>13:34:00</Time>
     <ClassId>MC2</ClassId>
-    <DisId>BR1</DisId>
+    <DisId>SR</DisId>
     <FirstBib>1</FirstBib>
     <StartInterval>1:30</StartInterval>
     <JuryNr>1</JuryNr>
@@ -1012,12 +1194,12 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>MC2_BR1_2</RaceId>
+    <RaceId>MC2_SR_2</RaceId>
     <RaceOrder>27</RaceOrder>
     <StartTime>2027-01-11T14:29:00+11:00</StartTime>
     <Time>14:29:00</Time>
     <ClassId>MC2</ClassId>
-    <DisId>BR1</DisId>
+    <DisId>SR</DisId>
     <FirstBib>9</FirstBib>
     <StartInterval>1:30</StartInterval>
     <JuryNr>1</JuryNr>
@@ -1040,20 +1222,6 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>MC2_BR1_3</RaceId>
-    <RaceOrder>29</RaceOrder>
-    <StartTime>2027-01-11T15:47:00+11:00</StartTime>
-    <Time>15:47:00</Time>
-    <ClassId>MC2</ClassId>
-    <DisId>BR1</DisId>
-    <FirstBib>17</FirstBib>
-    <StartInterval>1:30</StartInterval>
-    <JuryNr>1</JuryNr>
-    <CourseNr>1</CourseNr>
-    <RaceStatus>0</RaceStatus>
-    <WorldRankingEvent>false</WorldRankingEvent>
-  </Schedule>
-  <Schedule>
     <RaceId>MC1_BR1_1</RaceId>
     <RaceOrder>30</RaceOrder>
     <StartTime>2027-01-11T16:03:00+11:00</StartTime>
@@ -1068,12 +1236,12 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>WC2_BR1_1</RaceId>
+    <RaceId>WC2_SR_1</RaceId>
     <RaceOrder>31</RaceOrder>
     <StartTime>2027-01-11T16:47:00+11:00</StartTime>
     <Time>16:47:00</Time>
     <ClassId>WC2</ClassId>
-    <DisId>BR1</DisId>
+    <DisId>SR</DisId>
     <FirstBib>1</FirstBib>
     <StartInterval>1:30</StartInterval>
     <JuryNr>1</JuryNr>
@@ -1096,12 +1264,12 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>WC2_BR1_2</RaceId>
+    <RaceId>WC2_SR_2</RaceId>
     <RaceOrder>33</RaceOrder>
     <StartTime>2027-01-11T17:48:00+11:00</StartTime>
     <Time>17:48:00</Time>
     <ClassId>WC2</ClassId>
-    <DisId>BR1</DisId>
+    <DisId>SR</DisId>
     <FirstBib>9</FirstBib>
     <StartInterval>1:30</StartInterval>
     <JuryNr>1</JuryNr>
@@ -1124,7 +1292,7 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>MC2_SR_1</RaceId>
+    <RaceId>MC2_SR_4</RaceId>
     <RaceOrder>35</RaceOrder>
     <StartTime>2027-01-12T08:30:00+11:00</StartTime>
     <Time>08:30:00</Time>
@@ -1152,7 +1320,7 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>MC2_SR_2</RaceId>
+    <RaceId>MC2_SR_5</RaceId>
     <RaceOrder>37</RaceOrder>
     <StartTime>2027-01-12T09:12:00+11:00</StartTime>
     <Time>09:12:00</Time>
@@ -1180,27 +1348,13 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>XC2_SR_1</RaceId>
+    <RaceId>XC2_SR_4</RaceId>
     <RaceOrder>39</RaceOrder>
     <StartTime>2027-01-12T10:34:00+11:00</StartTime>
     <Time>10:34:00</Time>
     <ClassId>XC2</ClassId>
     <DisId>SR</DisId>
     <FirstBib>1</FirstBib>
-    <StartInterval>1:30</StartInterval>
-    <JuryNr>1</JuryNr>
-    <CourseNr>1</CourseNr>
-    <RaceStatus>0</RaceStatus>
-    <WorldRankingEvent>false</WorldRankingEvent>
-  </Schedule>
-  <Schedule>
-    <RaceId>XC2_SR_2</RaceId>
-    <RaceOrder>40</RaceOrder>
-    <StartTime>2027-01-12T11:37:00+11:00</StartTime>
-    <Time>11:37:00</Time>
-    <ClassId>XC2</ClassId>
-    <DisId>SR</DisId>
-    <FirstBib>13</FirstBib>
     <StartInterval>1:30</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>1</CourseNr>
@@ -1222,7 +1376,7 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>WC2_SR_1</RaceId>
+    <RaceId>WC2_SR_3</RaceId>
     <RaceOrder>42</RaceOrder>
     <StartTime>2027-01-12T12:34:00+11:00</StartTime>
     <Time>12:34:00</Time>
@@ -1250,7 +1404,7 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>WC2_SR_2</RaceId>
+    <RaceId>WC2_SR_4</RaceId>
     <RaceOrder>44</RaceOrder>
     <StartTime>2027-01-12T13:36:00+11:00</StartTime>
     <Time>13:36:00</Time>
@@ -1263,13 +1417,373 @@
     <RaceStatus>0</RaceStatus>
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
+  <RaceClasses>
+    <RaceId>MC2_SR_1</RaceId>
+    <RaceOrder>1</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2U16</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_1</RaceId>
+    <RaceOrder>2</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2U23</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_2</RaceId>
+    <RaceOrder>1</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2U10</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_2</RaceId>
+    <RaceOrder>2</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2U12</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_2</RaceId>
+    <RaceOrder>3</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2U14</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_2</RaceId>
+    <RaceOrder>4</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2U18</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_2</RaceId>
+    <RaceOrder>5</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2OPN</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_2</RaceId>
+    <RaceOrder>6</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2MAS</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_2</RaceId>
+    <RaceOrder>7</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2VET</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_2</RaceId>
+    <RaceOrder>8</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2VINT</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_4</RaceId>
+    <RaceOrder>1</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2U16</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_4</RaceId>
+    <RaceOrder>2</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2U23</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_5</RaceId>
+    <RaceOrder>1</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2U10</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_5</RaceId>
+    <RaceOrder>2</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2U12</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_5</RaceId>
+    <RaceOrder>3</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2U14</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_5</RaceId>
+    <RaceOrder>4</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2U18</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_5</RaceId>
+    <RaceOrder>5</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2OPN</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_5</RaceId>
+    <RaceOrder>6</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2MAS</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_5</RaceId>
+    <RaceOrder>7</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2VET</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_5</RaceId>
+    <RaceOrder>8</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2VINT</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_1</RaceId>
+    <RaceOrder>1</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2U14</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_1</RaceId>
+    <RaceOrder>2</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2U16</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_2</RaceId>
+    <RaceOrder>1</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2U10</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_2</RaceId>
+    <RaceOrder>2</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2U12</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_2</RaceId>
+    <RaceOrder>3</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2U18</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_2</RaceId>
+    <RaceOrder>4</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2U23</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_2</RaceId>
+    <RaceOrder>5</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2OPN</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_2</RaceId>
+    <RaceOrder>6</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2MAS</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_2</RaceId>
+    <RaceOrder>7</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2VET</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_2</RaceId>
+    <RaceOrder>8</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2VINT</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_3</RaceId>
+    <RaceOrder>1</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2U14</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_3</RaceId>
+    <RaceOrder>2</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2U16</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_4</RaceId>
+    <RaceOrder>1</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2U10</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_4</RaceId>
+    <RaceOrder>2</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2U12</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_4</RaceId>
+    <RaceOrder>3</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2U18</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_4</RaceId>
+    <RaceOrder>4</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2U23</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_4</RaceId>
+    <RaceOrder>5</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2OPN</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_4</RaceId>
+    <RaceOrder>6</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2MAS</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_4</RaceId>
+    <RaceOrder>7</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2VET</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_4</RaceId>
+    <RaceOrder>8</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2VINT</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_1</RaceId>
+    <RaceOrder>1</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2U10</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_1</RaceId>
+    <RaceOrder>2</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2U12</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_1</RaceId>
+    <RaceOrder>3</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2U14</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_1</RaceId>
+    <RaceOrder>4</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2U16</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_1</RaceId>
+    <RaceOrder>5</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2U18</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_1</RaceId>
+    <RaceOrder>6</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2U23</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_1</RaceId>
+    <RaceOrder>7</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2OPN</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_1</RaceId>
+    <RaceOrder>8</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2MAS</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_1</RaceId>
+    <RaceOrder>9</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2VET</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_1</RaceId>
+    <RaceOrder>10</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2VINT</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_4</RaceId>
+    <RaceOrder>1</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2U10</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_4</RaceId>
+    <RaceOrder>2</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2U12</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_4</RaceId>
+    <RaceOrder>3</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2U14</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_4</RaceId>
+    <RaceOrder>4</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2U16</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_4</RaceId>
+    <RaceOrder>5</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2U18</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_4</RaceId>
+    <RaceOrder>6</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2U23</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_4</RaceId>
+    <RaceOrder>7</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2OPN</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_4</RaceId>
+    <RaceOrder>8</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2MAS</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_4</RaceId>
+    <RaceOrder>9</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2VET</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>XC2_SR_4</RaceId>
+    <RaceOrder>10</RaceOrder>
+    <ClassId>XC2</ClassId>
+    <CatId>XC2VINT</CatId>
+  </RaceClasses>
   <CourseData>
     <CourseNr>1</CourseNr>
     <CourseConfig />
   </CourseData>
   <Events>
     <EventId />
-    <Description>2027 Canoe Slalom Age National Championships and Kayak Cross v1.2 · 2026-12-16 22:52</Description>
+    <Description>2027 Canoe Slalom Age National Championships and Kayak Cross v1.7 · 2026-12-17 00:10</Description>
     <MainTitle>2027 Canoe Slalom Age National Championships and Kayak Cross</MainTitle>
     <SubTitle>Gretna, Tasmania</SubTitle>
     <Location>Tasmania</Location>

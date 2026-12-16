@@ -18,8 +18,13 @@ test("the four single-boat classes each have the standard 10 age categories", ()
   }
 });
 
-test("C2, kayak cross, wildwater, team, forerunner, and not-assigned classes have no categories", () => {
-  for (const classId of ["MC2", "WC2", "XC2", "MX1", "MWC", "WWC", "WX1", "MK1x3", "WK1x3", "MC1x3", "WC1x3", "XC2x3", "FR", "NA"]) {
+test("kayak cross, wildwater, team, forerunner, and not-assigned classes have no categories", () => {
+  for (const classId of ["MX1", "MWC", "WWC", "WX1", "MK1x3", "WK1x3", "MC1x3", "WC1x3", "XC2x3", "FR", "NA"]) {
     assert.deepEqual(CANONICAL_CLASSES.get(classId).categories, []);
   }
+});
+
+test("C2 classes have the same age bands as K1 (crew age is the older paddler's)", () => {
+  const bands = (classId) => CANONICAL_CLASSES.get(classId).categories.map((c) => [c.catId.slice(3), c.firstYear, c.lastYear]);
+  for (const classId of ["MC2", "WC2", "XC2"]) assert.deepEqual(bands(classId), bands("MK1"), classId);
 });

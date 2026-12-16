@@ -568,8 +568,10 @@ confused with it). This was removed:
 
 The original canonical class scheme had only a mixed `XC2` class. `MC2`/
 `WC2` (and the Wildwater classes `MWC`/`WWC`) have since been added to
-`CANONICAL_CLASSES` and to every template in `docs/templates/`, all with no
-age categories. Same-gender crews go to `MC2`/`WC2`, mixed crews to `XC2`.
+`CANONICAL_CLASSES` and to every template in `docs/templates/`. `MC2`/`WC2`/
+`XC2` carry the same age bands as K1 (crew age is the older paddler's), but
+not every template defines those categories yet; Canoe123 then stores the
+category without a definition. Same-gender crews go to `MC2`/`WC2`, mixed crews to `XC2`.
 
 ### 4.4 Open question — C2 crew bib allocation
 
