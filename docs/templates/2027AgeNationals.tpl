@@ -1658,124 +1658,24 @@
     <CatId>WC2VINT</CatId>
   </RaceClasses>
   <RaceClasses>
-    <RaceId>XC2_SR_1</RaceId>
-    <RaceOrder>1</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2U10</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>XC2_SR_1</RaceId>
-    <RaceOrder>2</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2U12</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>XC2_SR_1</RaceId>
-    <RaceOrder>3</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2U14</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>XC2_SR_1</RaceId>
-    <RaceOrder>4</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2U16</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>XC2_SR_1</RaceId>
-    <RaceOrder>5</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2U18</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>XC2_SR_1</RaceId>
-    <RaceOrder>6</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2U23</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>XC2_SR_1</RaceId>
-    <RaceOrder>7</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2OPN</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>XC2_SR_1</RaceId>
-    <RaceOrder>8</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2MAS</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>XC2_SR_1</RaceId>
+    <RaceId>MC2_SR_2</RaceId>
     <RaceOrder>9</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2VET</CatId>
+    <ClassId>MC2</ClassId>
   </RaceClasses>
   <RaceClasses>
-    <RaceId>XC2_SR_1</RaceId>
-    <RaceOrder>10</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2VINT</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>XC2_SR_4</RaceId>
-    <RaceOrder>1</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2U10</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>XC2_SR_4</RaceId>
-    <RaceOrder>2</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2U12</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>XC2_SR_4</RaceId>
-    <RaceOrder>3</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2U14</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>XC2_SR_4</RaceId>
-    <RaceOrder>4</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2U16</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>XC2_SR_4</RaceId>
-    <RaceOrder>5</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2U18</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>XC2_SR_4</RaceId>
-    <RaceOrder>6</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2U23</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>XC2_SR_4</RaceId>
-    <RaceOrder>7</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2OPN</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>XC2_SR_4</RaceId>
-    <RaceOrder>8</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2MAS</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>XC2_SR_4</RaceId>
+    <RaceId>MC2_SR_5</RaceId>
     <RaceOrder>9</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2VET</CatId>
+    <ClassId>MC2</ClassId>
   </RaceClasses>
   <RaceClasses>
-    <RaceId>XC2_SR_4</RaceId>
-    <RaceOrder>10</RaceOrder>
-    <ClassId>XC2</ClassId>
-    <CatId>XC2VINT</CatId>
+    <RaceId>WC2_SR_2</RaceId>
+    <RaceOrder>9</RaceOrder>
+    <ClassId>WC2</ClassId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_4</RaceId>
+    <RaceOrder>9</RaceOrder>
+    <ClassId>WC2</ClassId>
   </RaceClasses>
   <CourseData>
     <CourseNr>1</CourseNr>
@@ -1783,7 +1683,7 @@
   </CourseData>
   <Events>
     <EventId />
-    <Description>2027 Canoe Slalom Age National Championships and Kayak Cross v1.7 · 2026-12-17 00:10</Description>
+    <Description>2027 Canoe Slalom Age National Championships and Kayak Cross v1.8 · 2026-12-17 07:45</Description>
     <MainTitle>2027 Canoe Slalom Age National Championships and Kayak Cross</MainTitle>
     <SubTitle>Gretna, Tasmania</SubTitle>
     <Location>Tasmania</Location>
