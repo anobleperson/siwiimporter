@@ -1099,7 +1099,7 @@
     <RaceId>XC2_SR_1</RaceId>
     <RaceOrder>18</RaceOrder>
     <StartTime>2027-01-11T08:40:00+11:00</StartTime>
-    <Time>08:40:00</Time>
+    <Time>+8:00</Time>
     <ClassId>XC2</ClassId>
     <DisId>SR</DisId>
     <FirstBib>1</FirstBib>
@@ -1113,7 +1113,7 @@
     <RaceId>WC1_BR1_1</RaceId>
     <RaceOrder>19</RaceOrder>
     <StartTime>2027-01-11T08:56:00+11:00</StartTime>
-    <Time>08:56:00</Time>
+    <Time>+8:00</Time>
     <ClassId>WC1</ClassId>
     <DisId>BR1</DisId>
     <FirstBib>+1</FirstBib>
@@ -1127,7 +1127,7 @@
     <RaceId>MK1_BR1_1</RaceId>
     <RaceOrder>20</RaceOrder>
     <StartTime>2027-01-11T09:20:00+11:00</StartTime>
-    <Time>09:20:00</Time>
+    <Time>+8:00</Time>
     <ClassId>MK1</ClassId>
     <DisId>BR1</DisId>
     <FirstBib>+1</FirstBib>
@@ -1139,9 +1139,9 @@
   </Schedule>
   <Schedule>
     <RaceId>WC1_BR2_1</RaceId>
-    <RaceOrder>22</RaceOrder>
+    <RaceOrder>21</RaceOrder>
     <StartTime>2027-01-11T10:40:00+11:00</StartTime>
-    <Time>10:40:00</Time>
+    <Time>+8:00</Time>
     <ClassId>WC1</ClassId>
     <DisId>BR2</DisId>
     <FirstBib>+1</FirstBib>
@@ -1153,9 +1153,9 @@
   </Schedule>
   <Schedule>
     <RaceId>MK1_BR2_1</RaceId>
-    <RaceOrder>23</RaceOrder>
+    <RaceOrder>22</RaceOrder>
     <StartTime>2027-01-11T11:04:00+11:00</StartTime>
-    <Time>11:04:00</Time>
+    <Time>+8:00</Time>
     <ClassId>MK1</ClassId>
     <DisId>BR2</DisId>
     <FirstBib>+1</FirstBib>
@@ -1167,7 +1167,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MC2_SR_1</RaceId>
-    <RaceOrder>25</RaceOrder>
+    <RaceOrder>23</RaceOrder>
     <StartTime>2027-01-11T13:34:00+11:00</StartTime>
     <Time>13:34:00</Time>
     <ClassId>MC2</ClassId>
@@ -1181,9 +1181,9 @@
   </Schedule>
   <Schedule>
     <RaceId>WK1_BR1_1</RaceId>
-    <RaceOrder>26</RaceOrder>
+    <RaceOrder>24</RaceOrder>
     <StartTime>2027-01-11T13:50:00+11:00</StartTime>
-    <Time>13:50:00</Time>
+    <Time>+8:00</Time>
     <ClassId>WK1</ClassId>
     <DisId>BR1</DisId>
     <FirstBib>+1</FirstBib>
@@ -1195,12 +1195,12 @@
   </Schedule>
   <Schedule>
     <RaceId>MC2_SR_2</RaceId>
-    <RaceOrder>27</RaceOrder>
-    <StartTime>2027-01-11T14:29:00+11:00</StartTime>
-    <Time>14:29:00</Time>
+    <RaceOrder>25</RaceOrder>
+    <StartTime>2027-01-11T14:32:00+11:00</StartTime>
+    <Time>+8:00</Time>
     <ClassId>MC2</ClassId>
     <DisId>SR</DisId>
-    <FirstBib>9</FirstBib>
+    <FirstBib>11</FirstBib>
     <StartInterval>1:30</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>1</CourseNr>
@@ -1209,9 +1209,9 @@
   </Schedule>
   <Schedule>
     <RaceId>WK1_BR2_1</RaceId>
-    <RaceOrder>28</RaceOrder>
+    <RaceOrder>26</RaceOrder>
     <StartTime>2027-01-11T15:08:00+11:00</StartTime>
-    <Time>15:08:00</Time>
+    <Time>+8:00</Time>
     <ClassId>WK1</ClassId>
     <DisId>BR2</DisId>
     <FirstBib>+1</FirstBib>
@@ -1222,10 +1222,24 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
+    <RaceId>MC2_SR_3</RaceId>
+    <RaceOrder>27</RaceOrder>
+    <StartTime>2027-01-11T15:50:00+11:00</StartTime>
+    <Time>+8:00</Time>
+    <ClassId>MC2</ClassId>
+    <DisId>SR</DisId>
+    <FirstBib>21</FirstBib>
+    <StartInterval>1:30</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
     <RaceId>MC1_BR1_1</RaceId>
-    <RaceOrder>30</RaceOrder>
+    <RaceOrder>28</RaceOrder>
     <StartTime>2027-01-11T16:03:00+11:00</StartTime>
-    <Time>16:03:00</Time>
+    <Time>+8:00</Time>
     <ClassId>MC1</ClassId>
     <DisId>BR1</DisId>
     <FirstBib>+1</FirstBib>
@@ -1237,9 +1251,9 @@
   </Schedule>
   <Schedule>
     <RaceId>WC2_SR_1</RaceId>
-    <RaceOrder>31</RaceOrder>
-    <StartTime>2027-01-11T16:47:00+11:00</StartTime>
-    <Time>16:47:00</Time>
+    <RaceOrder>29</RaceOrder>
+    <StartTime>2027-01-11T16:31:00+11:00</StartTime>
+    <Time>+8:00</Time>
     <ClassId>WC2</ClassId>
     <DisId>SR</DisId>
     <FirstBib>1</FirstBib>
@@ -1250,10 +1264,24 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
+    <RaceId>WC2_SR_2</RaceId>
+    <RaceOrder>30</RaceOrder>
+    <StartTime>2027-01-11T16:47:00+11:00</StartTime>
+    <Time>+8:00</Time>
+    <ClassId>WC2</ClassId>
+    <DisId>SR</DisId>
+    <FirstBib>11</FirstBib>
+    <StartInterval>1:30</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
     <RaceId>MC1_BR2_1</RaceId>
-    <RaceOrder>32</RaceOrder>
+    <RaceOrder>31</RaceOrder>
     <StartTime>2027-01-11T17:03:00+11:00</StartTime>
-    <Time>17:03:00</Time>
+    <Time>+8:00</Time>
     <ClassId>MC1</ClassId>
     <DisId>BR2</DisId>
     <FirstBib>+1</FirstBib>
@@ -1264,13 +1292,13 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>WC2_SR_2</RaceId>
-    <RaceOrder>33</RaceOrder>
+    <RaceId>WC2_SR_3</RaceId>
+    <RaceOrder>32</RaceOrder>
     <StartTime>2027-01-11T17:48:00+11:00</StartTime>
-    <Time>17:48:00</Time>
+    <Time>+8:00</Time>
     <ClassId>WC2</ClassId>
     <DisId>SR</DisId>
-    <FirstBib>9</FirstBib>
+    <FirstBib>21</FirstBib>
     <StartInterval>1:30</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>1</CourseNr>
@@ -1279,7 +1307,7 @@
   </Schedule>
   <Schedule>
     <RaceId>FR_SR_1</RaceId>
-    <RaceOrder>34</RaceOrder>
+    <RaceOrder>33</RaceOrder>
     <StartTime>2027-01-12T08:15:00+11:00</StartTime>
     <Time>08:15:00</Time>
     <ClassId>FR</ClassId>
@@ -1293,9 +1321,9 @@
   </Schedule>
   <Schedule>
     <RaceId>MC2_SR_4</RaceId>
-    <RaceOrder>35</RaceOrder>
+    <RaceOrder>34</RaceOrder>
     <StartTime>2027-01-12T08:30:00+11:00</StartTime>
-    <Time>08:30:00</Time>
+    <Time>+8:00</Time>
     <ClassId>MC2</ClassId>
     <DisId>SR</DisId>
     <FirstBib>1</FirstBib>
@@ -1307,9 +1335,9 @@
   </Schedule>
   <Schedule>
     <RaceId>WC1_SR_1</RaceId>
-    <RaceOrder>36</RaceOrder>
+    <RaceOrder>35</RaceOrder>
     <StartTime>2027-01-12T08:47:00+11:00</StartTime>
-    <Time>08:47:00</Time>
+    <Time>+8:00</Time>
     <ClassId>WC1</ClassId>
     <DisId>SR</DisId>
     <FirstBib>+1</FirstBib>
@@ -1321,12 +1349,12 @@
   </Schedule>
   <Schedule>
     <RaceId>MC2_SR_5</RaceId>
-    <RaceOrder>37</RaceOrder>
+    <RaceOrder>36</RaceOrder>
     <StartTime>2027-01-12T09:12:00+11:00</StartTime>
-    <Time>09:12:00</Time>
+    <Time>+8:00</Time>
     <ClassId>MC2</ClassId>
     <DisId>SR</DisId>
-    <FirstBib>13</FirstBib>
+    <FirstBib>11</FirstBib>
     <StartInterval>1:30</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>1</CourseNr>
@@ -1335,9 +1363,9 @@
   </Schedule>
   <Schedule>
     <RaceId>MK1_SR_1</RaceId>
-    <RaceOrder>38</RaceOrder>
+    <RaceOrder>37</RaceOrder>
     <StartTime>2027-01-12T09:29:00+11:00</StartTime>
-    <Time>09:29:00</Time>
+    <Time>+8:00</Time>
     <ClassId>MK1</ClassId>
     <DisId>SR</DisId>
     <FirstBib>+1</FirstBib>
@@ -1349,10 +1377,38 @@
   </Schedule>
   <Schedule>
     <RaceId>XC2_SR_4</RaceId>
-    <RaceOrder>39</RaceOrder>
+    <RaceOrder>38</RaceOrder>
     <StartTime>2027-01-12T10:34:00+11:00</StartTime>
-    <Time>10:34:00</Time>
+    <Time>+5:00</Time>
     <ClassId>XC2</ClassId>
+    <DisId>SR</DisId>
+    <FirstBib>1</FirstBib>
+    <StartInterval>1:30</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MC2_SR_6</RaceId>
+    <RaceOrder>39</RaceOrder>
+    <StartTime>2027-01-12T11:37:00+11:00</StartTime>
+    <Time>11:37:00</Time>
+    <ClassId>MC2</ClassId>
+    <DisId>SR</DisId>
+    <FirstBib>21</FirstBib>
+    <StartInterval>1:30</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>WC2_SR_4</RaceId>
+    <RaceOrder>40</RaceOrder>
+    <StartTime>2027-01-12T11:48:00+11:00</StartTime>
+    <Time>+8:00</Time>
+    <ClassId>WC2</ClassId>
     <DisId>SR</DisId>
     <FirstBib>1</FirstBib>
     <StartInterval>1:30</StartInterval>
@@ -1364,8 +1420,8 @@
   <Schedule>
     <RaceId>WK1_SR_1</RaceId>
     <RaceOrder>41</RaceOrder>
-    <StartTime>2027-01-12T11:54:00+11:00</StartTime>
-    <Time>11:54:00</Time>
+    <StartTime>2027-01-12T11:58:00+11:00</StartTime>
+    <Time>+8:00</Time>
     <ClassId>WK1</ClassId>
     <DisId>SR</DisId>
     <FirstBib>+1</FirstBib>
@@ -1376,13 +1432,13 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>WC2_SR_3</RaceId>
+    <RaceId>WC2_SR_5</RaceId>
     <RaceOrder>42</RaceOrder>
-    <StartTime>2027-01-12T12:34:00+11:00</StartTime>
-    <Time>12:34:00</Time>
+    <StartTime>2027-01-12T12:41:00+11:00</StartTime>
+    <Time>+8:00</Time>
     <ClassId>WC2</ClassId>
     <DisId>SR</DisId>
-    <FirstBib>1</FirstBib>
+    <FirstBib>11</FirstBib>
     <StartInterval>1:30</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>1</CourseNr>
@@ -1392,8 +1448,8 @@
   <Schedule>
     <RaceId>MC1_SR_1</RaceId>
     <RaceOrder>43</RaceOrder>
-    <StartTime>2027-01-12T12:51:00+11:00</StartTime>
-    <Time>12:51:00</Time>
+    <StartTime>2027-01-12T12:54:00+11:00</StartTime>
+    <Time>+8:00</Time>
     <ClassId>MC1</ClassId>
     <DisId>SR</DisId>
     <FirstBib>+1</FirstBib>
@@ -1404,13 +1460,13 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>WC2_SR_4</RaceId>
+    <RaceId>WC2_SR_6</RaceId>
     <RaceOrder>44</RaceOrder>
-    <StartTime>2027-01-12T13:36:00+11:00</StartTime>
-    <Time>13:36:00</Time>
+    <StartTime>2027-01-12T13:23:00+11:00</StartTime>
+    <Time>+8:00</Time>
     <ClassId>WC2</ClassId>
     <DisId>SR</DisId>
-    <FirstBib>9</FirstBib>
+    <FirstBib>21</FirstBib>
     <StartInterval>1:30</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>1</CourseNr>
@@ -1421,7 +1477,7 @@
     <RaceId>MC2_SR_1</RaceId>
     <RaceOrder>1</RaceOrder>
     <ClassId>MC2</ClassId>
-    <CatId>MC2U16</CatId>
+    <CatId>MC2U14</CatId>
   </RaceClasses>
   <RaceClasses>
     <RaceId>MC2_SR_1</RaceId>
@@ -1433,55 +1489,65 @@
     <RaceId>MC2_SR_2</RaceId>
     <RaceOrder>1</RaceOrder>
     <ClassId>MC2</ClassId>
-    <CatId>MC2U10</CatId>
+    <CatId>MC2U16</CatId>
   </RaceClasses>
   <RaceClasses>
     <RaceId>MC2_SR_2</RaceId>
     <RaceOrder>2</RaceOrder>
     <ClassId>MC2</ClassId>
-    <CatId>MC2U12</CatId>
+    <CatId>MC2VINT</CatId>
   </RaceClasses>
   <RaceClasses>
-    <RaceId>MC2_SR_2</RaceId>
-    <RaceOrder>3</RaceOrder>
-    <ClassId>MC2</ClassId>
-    <CatId>MC2U14</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>MC2_SR_2</RaceId>
-    <RaceOrder>4</RaceOrder>
+    <RaceId>MC2_SR_3</RaceId>
+    <RaceOrder>1</RaceOrder>
     <ClassId>MC2</ClassId>
     <CatId>MC2U18</CatId>
   </RaceClasses>
   <RaceClasses>
-    <RaceId>MC2_SR_2</RaceId>
-    <RaceOrder>5</RaceOrder>
+    <RaceId>MC2_SR_3</RaceId>
+    <RaceOrder>2</RaceOrder>
     <ClassId>MC2</ClassId>
-    <CatId>MC2OPN</CatId>
   </RaceClasses>
   <RaceClasses>
-    <RaceId>MC2_SR_2</RaceId>
-    <RaceOrder>6</RaceOrder>
-    <ClassId>MC2</ClassId>
-    <CatId>MC2MAS</CatId>
+    <RaceId>WC2_SR_1</RaceId>
+    <RaceOrder>1</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2U12</CatId>
   </RaceClasses>
   <RaceClasses>
-    <RaceId>MC2_SR_2</RaceId>
-    <RaceOrder>7</RaceOrder>
-    <ClassId>MC2</ClassId>
-    <CatId>MC2VET</CatId>
+    <RaceId>WC2_SR_1</RaceId>
+    <RaceOrder>2</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2U23</CatId>
   </RaceClasses>
   <RaceClasses>
-    <RaceId>MC2_SR_2</RaceId>
-    <RaceOrder>8</RaceOrder>
-    <ClassId>MC2</ClassId>
-    <CatId>MC2VINT</CatId>
+    <RaceId>WC2_SR_2</RaceId>
+    <RaceOrder>1</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2U14</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_2</RaceId>
+    <RaceOrder>2</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2U16</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_3</RaceId>
+    <RaceOrder>1</RaceOrder>
+    <ClassId>WC2</ClassId>
+    <CatId>WC2U18</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>WC2_SR_3</RaceId>
+    <RaceOrder>2</RaceOrder>
+    <ClassId>WC2</ClassId>
   </RaceClasses>
   <RaceClasses>
     <RaceId>MC2_SR_4</RaceId>
     <RaceOrder>1</RaceOrder>
     <ClassId>MC2</ClassId>
-    <CatId>MC2U16</CatId>
+    <CatId>MC2U14</CatId>
   </RaceClasses>
   <RaceClasses>
     <RaceId>MC2_SR_4</RaceId>
@@ -1493,188 +1559,58 @@
     <RaceId>MC2_SR_5</RaceId>
     <RaceOrder>1</RaceOrder>
     <ClassId>MC2</ClassId>
-    <CatId>MC2U10</CatId>
+    <CatId>MC2U16</CatId>
   </RaceClasses>
   <RaceClasses>
     <RaceId>MC2_SR_5</RaceId>
     <RaceOrder>2</RaceOrder>
-    <ClassId>MC2</ClassId>
-    <CatId>MC2U12</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>MC2_SR_5</RaceId>
-    <RaceOrder>3</RaceOrder>
-    <ClassId>MC2</ClassId>
-    <CatId>MC2U14</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>MC2_SR_5</RaceId>
-    <RaceOrder>4</RaceOrder>
-    <ClassId>MC2</ClassId>
-    <CatId>MC2U18</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>MC2_SR_5</RaceId>
-    <RaceOrder>5</RaceOrder>
-    <ClassId>MC2</ClassId>
-    <CatId>MC2OPN</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>MC2_SR_5</RaceId>
-    <RaceOrder>6</RaceOrder>
-    <ClassId>MC2</ClassId>
-    <CatId>MC2MAS</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>MC2_SR_5</RaceId>
-    <RaceOrder>7</RaceOrder>
-    <ClassId>MC2</ClassId>
-    <CatId>MC2VET</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>MC2_SR_5</RaceId>
-    <RaceOrder>8</RaceOrder>
     <ClassId>MC2</ClassId>
     <CatId>MC2VINT</CatId>
   </RaceClasses>
   <RaceClasses>
-    <RaceId>WC2_SR_1</RaceId>
+    <RaceId>MC2_SR_6</RaceId>
     <RaceOrder>1</RaceOrder>
-    <ClassId>WC2</ClassId>
-    <CatId>WC2U14</CatId>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2U18</CatId>
   </RaceClasses>
   <RaceClasses>
-    <RaceId>WC2_SR_1</RaceId>
+    <RaceId>MC2_SR_6</RaceId>
     <RaceOrder>2</RaceOrder>
-    <ClassId>WC2</ClassId>
-    <CatId>WC2U16</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>WC2_SR_2</RaceId>
-    <RaceOrder>1</RaceOrder>
-    <ClassId>WC2</ClassId>
-    <CatId>WC2U10</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>WC2_SR_2</RaceId>
-    <RaceOrder>2</RaceOrder>
-    <ClassId>WC2</ClassId>
-    <CatId>WC2U12</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>WC2_SR_2</RaceId>
-    <RaceOrder>3</RaceOrder>
-    <ClassId>WC2</ClassId>
-    <CatId>WC2U18</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>WC2_SR_2</RaceId>
-    <RaceOrder>4</RaceOrder>
-    <ClassId>WC2</ClassId>
-    <CatId>WC2U23</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>WC2_SR_2</RaceId>
-    <RaceOrder>5</RaceOrder>
-    <ClassId>WC2</ClassId>
-    <CatId>WC2OPN</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>WC2_SR_2</RaceId>
-    <RaceOrder>6</RaceOrder>
-    <ClassId>WC2</ClassId>
-    <CatId>WC2MAS</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>WC2_SR_2</RaceId>
-    <RaceOrder>7</RaceOrder>
-    <ClassId>WC2</ClassId>
-    <CatId>WC2VET</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>WC2_SR_2</RaceId>
-    <RaceOrder>8</RaceOrder>
-    <ClassId>WC2</ClassId>
-    <CatId>WC2VINT</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>WC2_SR_3</RaceId>
-    <RaceOrder>1</RaceOrder>
-    <ClassId>WC2</ClassId>
-    <CatId>WC2U14</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>WC2_SR_3</RaceId>
-    <RaceOrder>2</RaceOrder>
-    <ClassId>WC2</ClassId>
-    <CatId>WC2U16</CatId>
+    <ClassId>MC2</ClassId>
   </RaceClasses>
   <RaceClasses>
     <RaceId>WC2_SR_4</RaceId>
     <RaceOrder>1</RaceOrder>
-    <ClassId>WC2</ClassId>
-    <CatId>WC2U10</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>WC2_SR_4</RaceId>
-    <RaceOrder>2</RaceOrder>
     <ClassId>WC2</ClassId>
     <CatId>WC2U12</CatId>
   </RaceClasses>
   <RaceClasses>
     <RaceId>WC2_SR_4</RaceId>
-    <RaceOrder>3</RaceOrder>
-    <ClassId>WC2</ClassId>
-    <CatId>WC2U18</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>WC2_SR_4</RaceId>
-    <RaceOrder>4</RaceOrder>
+    <RaceOrder>2</RaceOrder>
     <ClassId>WC2</ClassId>
     <CatId>WC2U23</CatId>
   </RaceClasses>
   <RaceClasses>
-    <RaceId>WC2_SR_4</RaceId>
-    <RaceOrder>5</RaceOrder>
+    <RaceId>WC2_SR_5</RaceId>
+    <RaceOrder>1</RaceOrder>
     <ClassId>WC2</ClassId>
-    <CatId>WC2OPN</CatId>
+    <CatId>WC2U14</CatId>
   </RaceClasses>
   <RaceClasses>
-    <RaceId>WC2_SR_4</RaceId>
-    <RaceOrder>6</RaceOrder>
+    <RaceId>WC2_SR_5</RaceId>
+    <RaceOrder>2</RaceOrder>
     <ClassId>WC2</ClassId>
-    <CatId>WC2MAS</CatId>
+    <CatId>WC2U16</CatId>
   </RaceClasses>
   <RaceClasses>
-    <RaceId>WC2_SR_4</RaceId>
-    <RaceOrder>7</RaceOrder>
+    <RaceId>WC2_SR_6</RaceId>
+    <RaceOrder>1</RaceOrder>
     <ClassId>WC2</ClassId>
-    <CatId>WC2VET</CatId>
+    <CatId>WC2U18</CatId>
   </RaceClasses>
   <RaceClasses>
-    <RaceId>WC2_SR_4</RaceId>
-    <RaceOrder>8</RaceOrder>
-    <ClassId>WC2</ClassId>
-    <CatId>WC2VINT</CatId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>MC2_SR_2</RaceId>
-    <RaceOrder>9</RaceOrder>
-    <ClassId>MC2</ClassId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>MC2_SR_5</RaceId>
-    <RaceOrder>9</RaceOrder>
-    <ClassId>MC2</ClassId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>WC2_SR_2</RaceId>
-    <RaceOrder>9</RaceOrder>
-    <ClassId>WC2</ClassId>
-  </RaceClasses>
-  <RaceClasses>
-    <RaceId>WC2_SR_4</RaceId>
-    <RaceOrder>9</RaceOrder>
+    <RaceId>WC2_SR_6</RaceId>
+    <RaceOrder>2</RaceOrder>
     <ClassId>WC2</ClassId>
   </RaceClasses>
   <CourseData>
@@ -1683,7 +1619,7 @@
   </CourseData>
   <Events>
     <EventId />
-    <Description>2027 Canoe Slalom Age National Championships and Kayak Cross v1.8 · 2026-12-17 07:45</Description>
+    <Description>2027 Canoe Slalom Age National Championships and Kayak Cross v2.2 · 2026-12-23 10:39</Description>
     <MainTitle>2027 Canoe Slalom Age National Championships and Kayak Cross</MainTitle>
     <SubTitle>Gretna, Tasmania</SubTitle>
     <Location>Tasmania</Location>
