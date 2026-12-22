@@ -142,6 +142,14 @@ conventions documented in [`siwi-import-format.md`](siwi-import-format.md)).
   `none` or `not applicable` means no school. Any other unlisted answer keeps
   the club (FR10/FR10a) with a non-blocking warning, once per paddler. A C2
   crew takes the Club value of the paddler the row is built from.
+- **FR10c — School in Ctry. (option).** The checkbox "Put the school in Ctry.
+  and keep the club in Club" (off by default; meant for the Age Nationals)
+  moves FR10b's school code from the Club cell to the **Ctry.** cell. Club then
+  follows FR10/FR10a as if no school had been given. A paddler with no school
+  gets a **blank** Ctry. (their country's NOC code, FR9, is not used); so does
+  one whose school isn't listed, with a non-blocking warning (once per
+  paddler). Canoe123 must be set to
+  "Nations and Clubs" for both columns to show.
 - **FR11 — Birthdate output.** ISO `YYYY-MM-DD` format, to avoid
   locale-ambiguous `DateTime.TryParse` behavior on the Canoe123 side.
 - **FR12 — Output shape (preview, CSV download, clipboard).** One layout for

@@ -56,3 +56,39 @@ test("a listed school replaces the club; an unlisted one keeps it and warns", ()
   assert.equal(clubWarnings.length, 1);
   assert.match(clubWarnings[0].message, /"Imaginary High School"\) has no school code/);
 });
+
+test("with schoolInCountry, the school goes in Ctry. and the club stays in Club", () => {
+  const header = Array.from({ length: 40 }, (_, i) => `Column ${i}`);
+  Object.assign(header, {
+    0: "FirstName",
+    1: "LastName",
+    3: "DOB",
+    6: "Gender",
+    10: "Country",
+    15: "TicketName",
+    35: "Organisation",
+    38: "Entry - NGB:Paddlers School they are representing - if applicable:",
+  });
+  const row = (first, school) => {
+    const cells = Array(40).fill("");
+    Object.assign(cells, { 0: first, 1: "SMITH", 3: "1/1/2012", 6: "Female", 10: "Australia", 35: "Derwent Canoe Club (CL000229)", 38: school });
+    return cells;
+  };
+  const csv = [header, row("Jo", "Taroona High School"), row("Sam", "Imaginary High School"), row("Kim", "")]
+    .map((cells) => cells.map((c) => `"${c}"`).join(","))
+    .join("\n");
+
+  const { rows, warnings } = generatePeopleOnlyRows(parseJustGoCsv(csv), {
+    classes: CANONICAL_CLASSES,
+    competitionYear: 2027,
+    boatType: "K1",
+    schoolInCountry: true,
+  });
+
+  assert.deepEqual(rows.map((r) => r.noc), ["THS", "", ""]);
+  assert.deepEqual(rows.map((r) => r.club), ["DCC", "DCC", "DCC"]);
+  const schoolWarnings = warnings.filter((w) => w.derivedValue === "Imaginary High School");
+  assert.equal(schoolWarnings.length, 1);
+  assert.equal(schoolWarnings[0].field, "Ctry.");
+  assert.match(schoolWarnings[0].message, /Ctry\. is left blank/);
+});

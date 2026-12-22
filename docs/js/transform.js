@@ -62,7 +62,7 @@ export const BIB_HEADER = "Bib\\No.";
 
 /**
  * @param {import("./justgo.js").JustGoRecord[]} records
- * @param {{classes: Map<string, import("./categories.js").ClassDef>, competitionYear: number, splitKayakCrossU15?: boolean}} classesConfig
+ * @param {{classes: Map<string, import("./categories.js").ClassDef>, competitionYear: number, splitKayakCrossU15?: boolean, schoolInCountry?: boolean}} classesConfig
  * @returns {{rows: OutputRow[], errors: Issue[], warnings: Issue[]}}
  */
 export function generateImportRows(records, classesConfig) {
@@ -70,6 +70,7 @@ export function generateImportRows(records, classesConfig) {
   const errors = [];
   const warnings = [];
   const c2Plan = planC2Crews(records);
+  const schoolInCountry = Boolean(classesConfig.schoolInCountry);
 
   // Disambiguation (FR10) is scoped to this event's actual participants —
   // records with no class tokens never produce a Club output cell, so their
@@ -77,10 +78,10 @@ export function generateImportRows(records, classesConfig) {
   // gets a "-<club number>" suffix.
   const competingClubIds = records
     .filter((record) => record.classTokens.length > 0)
-    .flatMap(shownClubIds);
+    .flatMap((r) => shownClubIds(r, schoolInCountry));
   const clubAbbreviations = buildScopedAbbreviations(competingClubIds);
 
-  const ctx = { classesConfig, rows, errors, warnings, clubAbbreviations };
+  const ctx = { classesConfig, rows, errors, warnings, clubAbbreviations, schoolInCountry };
 
   for (const record of records) {
     if (record.classTokens.length === 0) continue; // not competing, silent skip
@@ -113,15 +114,16 @@ export const PEOPLE_ONLY_BOAT_TYPES = ["K1", "C1", "X1"];
  * pairing doesn't apply. Callers filter records by ticket beforehand (FR21).
  *
  * @param {import("./justgo.js").JustGoRecord[]} records
- * @param {{classes: Map<string, import("./categories.js").ClassDef>, competitionYear: number, boatType: string, splitKayakCrossU15?: boolean}} config
+ * @param {{classes: Map<string, import("./categories.js").ClassDef>, competitionYear: number, boatType: string, splitKayakCrossU15?: boolean, schoolInCountry?: boolean}} config
  * @returns {{rows: OutputRow[], errors: Issue[], warnings: Issue[]}}
  */
 export function generatePeopleOnlyRows(records, config) {
   const rows = [];
   const errors = [];
   const warnings = [];
-  const clubAbbreviations = buildScopedAbbreviations(records.flatMap(shownClubIds));
-  const ctx = { classesConfig: config, rows, errors, warnings, clubAbbreviations };
+  const schoolInCountry = Boolean(config.schoolInCountry);
+  const clubAbbreviations = buildScopedAbbreviations(records.flatMap((r) => shownClubIds(r, schoolInCountry)));
+  const ctx = { classesConfig: config, rows, errors, warnings, clubAbbreviations, schoolInCountry };
   const boatType = normalizeClassToken(config.boatType ?? "");
 
   for (const record of records) {
@@ -173,19 +175,12 @@ export function generatePeopleOnlyRows(records, config) {
       }
     }
 
-    const noc = countryNameToNoc(record.country);
-    if (record.country && !noc) {
-      warnings.push(
-        issue(record, "Country", record.country, `Country "${record.country}" has no known NOC code; Ctry left blank.`, "warning")
-      );
-    }
-
     rows.push({
       familyName: record.lastName,
       givenName: record.firstName,
       familyName2: "",
       givenName2: "",
-      noc: noc ?? "",
+      noc: resolveNoc(record, ctx),
       birthdate: dob ? formatIsoDate(dob) : "",
       club: resolveClub(record, ctx),
       classId,
@@ -656,6 +651,11 @@ function splitKayakCross(record, classId, age, haveDob, errors) {
 }
 
 function resolveNoc(record, ctx) {
+  if (ctx.schoolInCountry) {
+    const school = resolveSchoolCode(record.representingSchool);
+    if (school.status !== "matched") warnUnknownSchool(record, ctx, "Ctry.", "Ctry. is left blank");
+    return school.code;
+  }
   const noc = countryNameToNoc(record.country);
   if (record.country && !noc) {
     ctx.warnings.push(
@@ -665,29 +665,36 @@ function resolveNoc(record, ctx) {
   return noc ?? "";
 }
 
+// A school answer that isn't blank but isn't in the school list. Once per
+// paddler, not once per class row.
+function warnUnknownSchool(record, ctx, field, fallback) {
+  if (resolveSchoolCode(record.representingSchool).status !== "unknown") return;
+  ctx.schoolWarned ??= new Set();
+  if (ctx.schoolWarned.has(record)) return;
+  ctx.schoolWarned.add(record);
+  ctx.warnings.push(
+    issue(
+      record,
+      field,
+      record.representingSchool,
+      `School they are representing ("${record.representingSchool}") has no school code; ${fallback}.`,
+      "warning"
+    )
+  );
+}
+
 // The club IDs that can appear in this record's Club cell: none when a school
-// code replaces them (FR10b).
-function shownClubIds(record) {
-  if (resolveSchoolCode(record.representingSchool).status === "matched") return [];
+// code replaces them (FR10b), unless the school goes in Ctry. instead (FR10c).
+function shownClubIds(record, schoolInCountry) {
+  if (!schoolInCountry && resolveSchoolCode(record.representingSchool).status === "matched") return [];
   return extractClubIds(record.organisation, record.representingClub);
 }
 
 function resolveClub(record, ctx) {
-  const school = resolveSchoolCode(record.representingSchool);
-  if (school.status === "matched") return school.code;
-  // Once per paddler, not once per class row.
-  ctx.schoolWarned ??= new Set();
-  if (school.status === "unknown" && !ctx.schoolWarned.has(record)) {
-    ctx.schoolWarned.add(record);
-    ctx.warnings.push(
-      issue(
-        record,
-        "Club",
-        record.representingSchool,
-        `School they are representing ("${record.representingSchool}") has no school code; their club is used instead.`,
-        "warning"
-      )
-    );
+  if (!ctx.schoolInCountry) {
+    const school = resolveSchoolCode(record.representingSchool);
+    if (school.status === "matched") return school.code;
+    warnUnknownSchool(record, ctx, "Club", "their club is used instead");
   }
 
   const { club, unknownClubIds, representingStatus } = resolveClubField(
