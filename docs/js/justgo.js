@@ -2,7 +2,10 @@
 //
 // The fixed columns (name, DOB, gender, ...) are read by position, and
 // assertStableHeader() sanity-checks a handful of them as cheap insurance
-// against a JustGo export layout change going undetected.
+// against a JustGo export layout change going undetected. TicketName and
+// Organisation sit further along and have moved between exports (15/35 in the
+// standard layout, 13/20 in the trimmed 2027 Age Nationals export), so they
+// are found by header name, falling back to the standard position.
 //
 // The registration-form columns (classes, C2 partner, team members) are
 // found by header text instead, because they move from event to event: the
@@ -24,6 +27,7 @@ export const JUSTGO_COLUMNS = {
   dob: 3,
   gender: 6,
   country: 10,
+  // Standard-layout positions; see findNamedColumn.
   ticketName: 15,
   organisation: 35,
   // Fallback only, for a class column whose header matches no known
@@ -35,8 +39,10 @@ const CLASS_QUESTION_HEADER = /Events\s*Entered|Canoe\s+Slalom\s+events/i;
 const CLASSES_HEADER = /\bClasses\b/i;
 const C2_PARTNER_HEADER = /C2\s*Partner/i;
 const TEAM_MEMBERS_HEADER = /Team\s*Members?/i;
-const REPRESENTING_CLUB_HEADER = /Club\s+they\s+are\s+representing/i;
-const REPRESENTING_SCHOOL_HEADER = /School\s+they\s+are\s+representing/i;
+// "Paddlers Club they are representing" (JustGo form questions) or the
+// shorter "Club Representing" of the trimmed 2027 Age Nationals export.
+const REPRESENTING_CLUB_HEADER = /Club\s+(?:they\s+are\s+)?representing/i;
+const REPRESENTING_SCHOOL_HEADER = /School\s+(?:they\s+are\s+)?representing/i;
 
 /**
  * Form version from a header like "2027 ... - Entry v2 - NGB:..."; 1 when
@@ -73,6 +79,19 @@ export function findClassColumns(header) {
   const matched = columnsByVersion(header, CLASS_QUESTION_HEADER);
   if (matched.length > 0) return matched;
   return CLASSES_HEADER.test(header[JUSTGO_COLUMNS.classes] ?? "") ? [JUSTGO_COLUMNS.classes] : [];
+}
+
+/**
+ * Index of the column whose header is exactly `name` (ignoring case and
+ * surrounding space), else `fallback` — the standard-layout position.
+ * @param {string[]} header
+ * @param {string} name
+ * @param {number} fallback
+ * @returns {number}
+ */
+export function findNamedColumn(header, name, fallback) {
+  const index = header.findIndex((h) => h.trim().toLowerCase() === name.toLowerCase());
+  return index >= 0 ? index : fallback;
 }
 
 /**
@@ -179,6 +198,8 @@ export function parseJustGoFile(text) {
   const [header, ...dataRows] = rows;
   assertStableHeader(header);
   const columns = {
+    ticketName: findNamedColumn(header, "TicketName", JUSTGO_COLUMNS.ticketName),
+    organisation: findNamedColumn(header, "Organisation", JUSTGO_COLUMNS.organisation),
     classes: findClassColumns(header),
     c2PartnerName: findC2PartnerColumns(header),
     teamMembers: findTeamMemberColumns(header),
@@ -205,7 +226,7 @@ function isBlankRow(row) {
 /**
  * @param {string[]} row
  * @param {number} sourceRowIndex
- * @param {{classes: number[], c2PartnerName: number[], teamMembers: number[], representingClub: number[], representingSchool: number[]}} columns
+ * @param {{ticketName: number, organisation: number, classes: number[], c2PartnerName: number[], teamMembers: number[], representingClub: number[], representingSchool: number[]}} columns
  * @returns {JustGoRecord}
  */
 function toRecord(row, sourceRowIndex, columns) {
@@ -226,8 +247,8 @@ function toRecord(row, sourceRowIndex, columns) {
     dob: cell(JUSTGO_COLUMNS.dob),
     gender: cell(JUSTGO_COLUMNS.gender),
     country: cell(JUSTGO_COLUMNS.country),
-    ticketName: cell(JUSTGO_COLUMNS.ticketName),
-    organisation: cell(JUSTGO_COLUMNS.organisation),
+    ticketName: cell(columns.ticketName),
+    organisation: cell(columns.organisation),
     representingClub: firstAnswer(columns.representingClub),
     representingSchool: firstAnswer(columns.representingSchool),
     classTokens,
