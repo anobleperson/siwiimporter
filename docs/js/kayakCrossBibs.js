@@ -2,7 +2,7 @@
 // Pure, DOM-free.
 //
 // When Canoe123 generates the first bracket round of a Kayak Cross class
-// (Heats/X8, Quarterfinals/X4 or Semifinals/XS) from the Time Trial, it
+// (Heats/X8, Quarterfinals/X4, Semifinals/XS or a straight-to-Final XF) from the Time Trial, it
 // gives every qualifier a NEW bib: (that round's FirstBib - 1) + seed. It
 // ignores the event's bib handling and the Missing Bibs list. So the only
 // way to control those numbers is FirstBib on each class's first bracket
@@ -10,11 +10,12 @@
 // contains no missing bib.
 
 /** Full bracket size for each first-round discipline. */
-export const BRACKET_SIZE = { X8: 32, X4: 16, XS: 8 };
+export const BRACKET_SIZE = { X8: 32, X4: 16, XS: 8, XF: 4 };
 
 // Progression order: a class's first bracket round is the earliest of these
-// it has in the schedule.
-const ROUND_ORDER = ["X8", "X4", "XS"];
+// it has in the schedule. A small class can go straight from the Time Trial to
+// the Final (XF, 4 boats).
+const ROUND_ORDER = ["X8", "X4", "XS", "XF"];
 
 /** DCC's missing bib numbers, used to pre-fill the option. */
 export const DEFAULT_MISSING_BIBS = "126, 131, 150-160";

@@ -526,14 +526,244 @@
     </Categories>
   </Classes>
   <Classes>
-    <ClassId>MX1</ClassId>
-    <Class>Men's Kayak Cross</Class>
-    <LongTitle>Men's Kayak Cross</LongTitle>
+    <ClassId>MX1U10</ClassId>
+    <Class>Men's KC U10</Class>
+    <LongTitle>Men's Kayak Cross U10</LongTitle>
+    <Categories>
+      <CatId>MX1U10</CatId>
+      <ClassId>MX1U10</ClassId>
+      <Category>Men's KC U10</Category>
+      <FirstYear>1</FirstYear>
+      <LastYear>10</LastYear>
+    </Categories>
   </Classes>
   <Classes>
-    <ClassId>WX1</ClassId>
-    <Class>Women's Kayak Cross</Class>
-    <LongTitle>Women's Kayak Cross</LongTitle>
+    <ClassId>MX1U12</ClassId>
+    <Class>Men's KC U12</Class>
+    <LongTitle>Men's Kayak Cross U12</LongTitle>
+    <Categories>
+      <CatId>MX1U12</CatId>
+      <ClassId>MX1U12</ClassId>
+      <Category>Men's KC U12</Category>
+      <FirstYear>11</FirstYear>
+      <LastYear>12</LastYear>
+    </Categories>
+  </Classes>
+  <Classes>
+    <ClassId>MX1U14</ClassId>
+    <Class>Men's KC U14</Class>
+    <LongTitle>Men's Kayak Cross U14</LongTitle>
+    <Categories>
+      <CatId>MX1U14</CatId>
+      <ClassId>MX1U14</ClassId>
+      <Category>Men's KC U14</Category>
+      <FirstYear>13</FirstYear>
+      <LastYear>14</LastYear>
+    </Categories>
+  </Classes>
+  <Classes>
+    <ClassId>MX1U16</ClassId>
+    <Class>Men's KC U16</Class>
+    <LongTitle>Men's Kayak Cross U16</LongTitle>
+    <Categories>
+      <CatId>MX1U16</CatId>
+      <ClassId>MX1U16</ClassId>
+      <Category>Men's KC U16</Category>
+      <FirstYear>15</FirstYear>
+      <LastYear>16</LastYear>
+    </Categories>
+  </Classes>
+  <Classes>
+    <ClassId>MX1U18</ClassId>
+    <Class>Men's KC U18</Class>
+    <LongTitle>Men's Kayak Cross U18</LongTitle>
+    <Categories>
+      <CatId>MX1U18</CatId>
+      <ClassId>MX1U18</ClassId>
+      <Category>Men's KC U18</Category>
+      <FirstYear>17</FirstYear>
+      <LastYear>18</LastYear>
+    </Categories>
+  </Classes>
+  <Classes>
+    <ClassId>MX1SEN</ClassId>
+    <Class>Men's KC 19-44 (U23/Open/35+)</Class>
+    <LongTitle>Men's Kayak Cross 19-44 (U23/Open/35+)</LongTitle>
+    <Categories>
+      <CatId>MX1SEN</CatId>
+      <ClassId>MX1SEN</ClassId>
+      <Category>Men's KC 19-44 (U23/Open/35+)</Category>
+      <FirstYear>19</FirstYear>
+      <LastYear>44</LastYear>
+    </Categories>
+  </Classes>
+  <Classes>
+    <ClassId>MX1M45</ClassId>
+    <Class>Men's KC 45-54</Class>
+    <LongTitle>Men's Kayak Cross 45-54</LongTitle>
+    <Categories>
+      <CatId>MX1M45</CatId>
+      <ClassId>MX1M45</ClassId>
+      <Category>Men's KC 45-54</Category>
+      <FirstYear>45</FirstYear>
+      <LastYear>54</LastYear>
+    </Categories>
+  </Classes>
+  <Classes>
+    <ClassId>MX1M55</ClassId>
+    <Class>Men's KC 55-64</Class>
+    <LongTitle>Men's Kayak Cross 55-64</LongTitle>
+    <Categories>
+      <CatId>MX1M55</CatId>
+      <ClassId>MX1M55</ClassId>
+      <Category>Men's KC 55-64</Category>
+      <FirstYear>55</FirstYear>
+      <LastYear>64</LastYear>
+    </Categories>
+  </Classes>
+  <Classes>
+    <ClassId>MX1M65</ClassId>
+    <Class>Men's KC 65-69</Class>
+    <LongTitle>Men's Kayak Cross 65-69</LongTitle>
+    <Categories>
+      <CatId>MX1M65</CatId>
+      <ClassId>MX1M65</ClassId>
+      <Category>Men's KC 65-69</Category>
+      <FirstYear>65</FirstYear>
+      <LastYear>69</LastYear>
+    </Categories>
+  </Classes>
+  <Classes>
+    <ClassId>MX1M70</ClassId>
+    <Class>Men's KC 70+</Class>
+    <LongTitle>Men's Kayak Cross 70+</LongTitle>
+    <Categories>
+      <CatId>MX1M70</CatId>
+      <ClassId>MX1M70</ClassId>
+      <Category>Men's KC 70+</Category>
+      <FirstYear>70</FirstYear>
+      <LastYear>100</LastYear>
+    </Categories>
+  </Classes>
+  <Classes>
+    <ClassId>WX1U10</ClassId>
+    <Class>Women's KC U10</Class>
+    <LongTitle>Women's Kayak Cross U10</LongTitle>
+    <Categories>
+      <CatId>WX1U10</CatId>
+      <ClassId>WX1U10</ClassId>
+      <Category>Women's KC U10</Category>
+      <FirstYear>1</FirstYear>
+      <LastYear>10</LastYear>
+    </Categories>
+  </Classes>
+  <Classes>
+    <ClassId>WX1U12</ClassId>
+    <Class>Women's KC U12</Class>
+    <LongTitle>Women's Kayak Cross U12</LongTitle>
+    <Categories>
+      <CatId>WX1U12</CatId>
+      <ClassId>WX1U12</ClassId>
+      <Category>Women's KC U12</Category>
+      <FirstYear>11</FirstYear>
+      <LastYear>12</LastYear>
+    </Categories>
+  </Classes>
+  <Classes>
+    <ClassId>WX1U14</ClassId>
+    <Class>Women's KC U14</Class>
+    <LongTitle>Women's Kayak Cross U14</LongTitle>
+    <Categories>
+      <CatId>WX1U14</CatId>
+      <ClassId>WX1U14</ClassId>
+      <Category>Women's KC U14</Category>
+      <FirstYear>13</FirstYear>
+      <LastYear>14</LastYear>
+    </Categories>
+  </Classes>
+  <Classes>
+    <ClassId>WX1U16</ClassId>
+    <Class>Women's KC U16</Class>
+    <LongTitle>Women's Kayak Cross U16</LongTitle>
+    <Categories>
+      <CatId>WX1U16</CatId>
+      <ClassId>WX1U16</ClassId>
+      <Category>Women's KC U16</Category>
+      <FirstYear>15</FirstYear>
+      <LastYear>16</LastYear>
+    </Categories>
+  </Classes>
+  <Classes>
+    <ClassId>WX1U18</ClassId>
+    <Class>Women's KC U18</Class>
+    <LongTitle>Women's Kayak Cross U18</LongTitle>
+    <Categories>
+      <CatId>WX1U18</CatId>
+      <ClassId>WX1U18</ClassId>
+      <Category>Women's KC U18</Category>
+      <FirstYear>17</FirstYear>
+      <LastYear>18</LastYear>
+    </Categories>
+  </Classes>
+  <Classes>
+    <ClassId>WX1SEN</ClassId>
+    <Class>Women's KC 19-39 (U23/Open/35+)</Class>
+    <LongTitle>Women's Kayak Cross 19-39 (U23/Open/35+)</LongTitle>
+    <Categories>
+      <CatId>WX1SEN</CatId>
+      <ClassId>WX1SEN</ClassId>
+      <Category>Women's KC 19-39 (U23/Open/35+)</Category>
+      <FirstYear>19</FirstYear>
+      <LastYear>39</LastYear>
+    </Categories>
+  </Classes>
+  <Classes>
+    <ClassId>WX1M40</ClassId>
+    <Class>Women's KC 40-49</Class>
+    <LongTitle>Women's Kayak Cross 40-49</LongTitle>
+    <Categories>
+      <CatId>WX1M40</CatId>
+      <ClassId>WX1M40</ClassId>
+      <Category>Women's KC 40-49</Category>
+      <FirstYear>40</FirstYear>
+      <LastYear>49</LastYear>
+    </Categories>
+  </Classes>
+  <Classes>
+    <ClassId>WX1M50</ClassId>
+    <Class>Women's KC 50-59</Class>
+    <LongTitle>Women's Kayak Cross 50-59</LongTitle>
+    <Categories>
+      <CatId>WX1M50</CatId>
+      <ClassId>WX1M50</ClassId>
+      <Category>Women's KC 50-59</Category>
+      <FirstYear>50</FirstYear>
+      <LastYear>59</LastYear>
+    </Categories>
+  </Classes>
+  <Classes>
+    <ClassId>WX1M60</ClassId>
+    <Class>Women's KC 60-69</Class>
+    <LongTitle>Women's Kayak Cross 60-69</LongTitle>
+    <Categories>
+      <CatId>WX1M60</CatId>
+      <ClassId>WX1M60</ClassId>
+      <Category>Women's KC 60-69</Category>
+      <FirstYear>60</FirstYear>
+      <LastYear>69</LastYear>
+    </Categories>
+  </Classes>
+  <Classes>
+    <ClassId>WX1M70</ClassId>
+    <Class>Women's KC 70+</Class>
+    <LongTitle>Women's Kayak Cross 70+</LongTitle>
+    <Categories>
+      <CatId>WX1M70</CatId>
+      <ClassId>WX1M70</ClassId>
+      <Category>Women's KC 70+</Category>
+      <FirstYear>70</FirstYear>
+      <LastYear>100</LastYear>
+    </Categories>
   </Classes>
   <Classes>
     <ClassId>MWC</ClassId>
@@ -864,14 +1094,14 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>WX1_XT_9</RaceId>
+    <RaceId>WX1U14_XT_9</RaceId>
     <RaceOrder>1</RaceOrder>
     <StartTime>2027-01-09T13:45:00+11:00</StartTime>
     <Time>13:45:00</Time>
-    <ClassId>WX1</ClassId>
+    <ClassId>WX1U14</ClassId>
     <DisId>XT</DisId>
     <FirstBib>1</FirstBib>
-    <MaxStarters>32</MaxStarters>
+    <MaxStarters>4</MaxStarters>
     <StartInterval>0:45</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>1</CourseNr>
@@ -879,14 +1109,14 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>MX1_XT_9</RaceId>
+    <RaceId>WX1U16_XT_9</RaceId>
     <RaceOrder>2</RaceOrder>
-    <StartTime>2027-01-09T14:13:00+11:00</StartTime>
-    <Time>14:13:00</Time>
-    <ClassId>MX1</ClassId>
+    <StartTime>2027-01-09T13:49:00+11:00</StartTime>
+    <Time>+2:00</Time>
+    <ClassId>WX1U16</ClassId>
     <DisId>XT</DisId>
     <FirstBib>+1</FirstBib>
-    <MaxStarters>32</MaxStarters>
+    <MaxStarters>8</MaxStarters>
     <StartInterval>0:45</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>1</CourseNr>
@@ -894,13 +1124,179 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>WX1_X8_9</RaceId>
+    <RaceId>WX1U18_XT_9</RaceId>
     <RaceOrder>3</RaceOrder>
-    <StartTime>2027-01-09T15:25:00+11:00</StartTime>
-    <Time>15:25:00</Time>
-    <ClassId>WX1</ClassId>
-    <DisId>X8</DisId>
-    <FirstBib>170</FirstBib>
+    <StartTime>2027-01-09T13:55:00+11:00</StartTime>
+    <Time>+2:00</Time>
+    <ClassId>WX1U18</ClassId>
+    <DisId>XT</DisId>
+    <FirstBib>+1</FirstBib>
+    <MaxStarters>8</MaxStarters>
+    <StartInterval>0:45</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>WX1SEN_XT_9</RaceId>
+    <RaceOrder>4</RaceOrder>
+    <StartTime>2027-01-09T14:02:00+11:00</StartTime>
+    <Time>+2:00</Time>
+    <ClassId>WX1SEN</ClassId>
+    <DisId>XT</DisId>
+    <FirstBib>+1</FirstBib>
+    <MaxStarters>4</MaxStarters>
+    <StartInterval>0:45</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>WX1M40_XT_9</RaceId>
+    <RaceOrder>5</RaceOrder>
+    <StartTime>2027-01-09T14:06:00+11:00</StartTime>
+    <Time>+2:00</Time>
+    <ClassId>WX1M40</ClassId>
+    <DisId>XT</DisId>
+    <FirstBib>+1</FirstBib>
+    <MaxStarters>4</MaxStarters>
+    <StartInterval>0:45</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1U12_XT_9</RaceId>
+    <RaceOrder>6</RaceOrder>
+    <StartTime>2027-01-09T14:10:00+11:00</StartTime>
+    <Time>+2:00</Time>
+    <ClassId>MX1U12</ClassId>
+    <DisId>XT</DisId>
+    <FirstBib>+1</FirstBib>
+    <MaxStarters>4</MaxStarters>
+    <StartInterval>0:45</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1U14_XT_9</RaceId>
+    <RaceOrder>7</RaceOrder>
+    <StartTime>2027-01-09T14:13:00+11:00</StartTime>
+    <Time>+2:00</Time>
+    <ClassId>MX1U14</ClassId>
+    <DisId>XT</DisId>
+    <FirstBib>+1</FirstBib>
+    <MaxStarters>8</MaxStarters>
+    <StartInterval>0:45</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1U16_XT_9</RaceId>
+    <RaceOrder>8</RaceOrder>
+    <StartTime>2027-01-09T14:20:00+11:00</StartTime>
+    <Time>+2:00</Time>
+    <ClassId>MX1U16</ClassId>
+    <DisId>XT</DisId>
+    <FirstBib>+1</FirstBib>
+    <MaxStarters>8</MaxStarters>
+    <StartInterval>0:45</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1U18_XT_9</RaceId>
+    <RaceOrder>9</RaceOrder>
+    <StartTime>2027-01-09T14:27:00+11:00</StartTime>
+    <Time>+2:00</Time>
+    <ClassId>MX1U18</ClassId>
+    <DisId>XT</DisId>
+    <FirstBib>+1</FirstBib>
+    <MaxStarters>8</MaxStarters>
+    <StartInterval>0:45</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1SEN_XT_9</RaceId>
+    <RaceOrder>10</RaceOrder>
+    <StartTime>2027-01-09T14:32:00+11:00</StartTime>
+    <Time>+2:00</Time>
+    <ClassId>MX1SEN</ClassId>
+    <DisId>XT</DisId>
+    <FirstBib>+1</FirstBib>
+    <MaxStarters>8</MaxStarters>
+    <StartInterval>0:45</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1M45_XT_9</RaceId>
+    <RaceOrder>11</RaceOrder>
+    <StartTime>2027-01-09T14:39:00+11:00</StartTime>
+    <Time>+2:00</Time>
+    <ClassId>MX1M45</ClassId>
+    <DisId>XT</DisId>
+    <FirstBib>+1</FirstBib>
+    <MaxStarters>8</MaxStarters>
+    <StartInterval>0:45</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1M55_XT_9</RaceId>
+    <RaceOrder>12</RaceOrder>
+    <StartTime>2027-01-09T14:44:00+11:00</StartTime>
+    <Time>+2:00</Time>
+    <ClassId>MX1M55</ClassId>
+    <DisId>XT</DisId>
+    <FirstBib>+1</FirstBib>
+    <MaxStarters>4</MaxStarters>
+    <StartInterval>0:45</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1M65_XT_9</RaceId>
+    <RaceOrder>13</RaceOrder>
+    <StartTime>2027-01-09T14:46:00+11:00</StartTime>
+    <Time>+2:00</Time>
+    <ClassId>MX1M65</ClassId>
+    <DisId>XT</DisId>
+    <FirstBib>+1</FirstBib>
+    <MaxStarters>4</MaxStarters>
+    <StartInterval>0:45</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>WX1U14_XF_9</RaceId>
+    <RaceOrder>14</RaceOrder>
+    <StartTime>2027-01-09T15:05:00+11:00</StartTime>
+    <Time>15:05:00</Time>
+    <ClassId>WX1U14</ClassId>
+    <DisId>XF</DisId>
+    <FirstBib>100</FirstBib>
+    <MaxStarters>4</MaxStarters>
     <StartInterval>4:00</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>1</CourseNr>
@@ -908,12 +1304,114 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>MX1_X8_9</RaceId>
-    <RaceOrder>4</RaceOrder>
-    <StartTime>2027-01-09T16:00:00+11:00</StartTime>
-    <Time>16:00:00</Time>
-    <ClassId>MX1</ClassId>
-    <DisId>X8</DisId>
+    <RaceId>WX1SEN_XF_9</RaceId>
+    <RaceOrder>15</RaceOrder>
+    <StartTime>2027-01-09T15:09:00+11:00</StartTime>
+    <Time>15:09:00</Time>
+    <ClassId>WX1SEN</ClassId>
+    <DisId>XF</DisId>
+    <FirstBib>110</FirstBib>
+    <MaxStarters>4</MaxStarters>
+    <StartInterval>4:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>WX1M40_XF_9</RaceId>
+    <RaceOrder>16</RaceOrder>
+    <StartTime>2027-01-09T15:13:00+11:00</StartTime>
+    <Time>15:13:00</Time>
+    <ClassId>WX1M40</ClassId>
+    <DisId>XF</DisId>
+    <FirstBib>120</FirstBib>
+    <MaxStarters>4</MaxStarters>
+    <StartInterval>4:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1U12_XF_9</RaceId>
+    <RaceOrder>17</RaceOrder>
+    <StartTime>2027-01-09T15:17:00+11:00</StartTime>
+    <Time>15:17:00</Time>
+    <ClassId>MX1U12</ClassId>
+    <DisId>XF</DisId>
+    <FirstBib>140</FirstBib>
+    <MaxStarters>4</MaxStarters>
+    <StartInterval>4:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1M65_XF_9</RaceId>
+    <RaceOrder>18</RaceOrder>
+    <StartTime>2027-01-09T15:21:00+11:00</StartTime>
+    <Time>15:21:00</Time>
+    <ClassId>MX1M65</ClassId>
+    <DisId>XF</DisId>
+    <FirstBib>170</FirstBib>
+    <MaxStarters>4</MaxStarters>
+    <StartInterval>4:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>WX1U16_XS_9</RaceId>
+    <RaceOrder>19</RaceOrder>
+    <StartTime>2027-01-09T15:30:00+11:00</StartTime>
+    <Time>15:30:00</Time>
+    <ClassId>WX1U16</ClassId>
+    <DisId>XS</DisId>
+    <FirstBib>180</FirstBib>
+    <StartInterval>4:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>WX1U18_XS_9</RaceId>
+    <RaceOrder>20</RaceOrder>
+    <StartTime>2027-01-09T15:39:00+11:00</StartTime>
+    <Time>15:39:00</Time>
+    <ClassId>WX1U18</ClassId>
+    <DisId>XS</DisId>
+    <FirstBib>190</FirstBib>
+    <StartInterval>4:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1U14_XS_9</RaceId>
+    <RaceOrder>21</RaceOrder>
+    <StartTime>2027-01-09T15:48:00+11:00</StartTime>
+    <Time>15:48:00</Time>
+    <ClassId>MX1U14</ClassId>
+    <DisId>XS</DisId>
+    <FirstBib>200</FirstBib>
+    <StartInterval>4:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1U16_XS_9</RaceId>
+    <RaceOrder>22</RaceOrder>
+    <StartTime>2027-01-09T15:57:00+11:00</StartTime>
+    <Time>15:57:00</Time>
+    <ClassId>MX1U16</ClassId>
+    <DisId>XS</DisId>
     <FirstBib>210</FirstBib>
     <StartInterval>4:00</StartInterval>
     <JuryNr>1</JuryNr>
@@ -922,38 +1420,13 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>WX1_X4_9</RaceId>
-    <RaceOrder>5</RaceOrder>
-    <StartTime>2027-01-09T16:35:00+11:00</StartTime>
-    <Time>16:35:00</Time>
-    <ClassId>WX1</ClassId>
-    <DisId>X4</DisId>
-    <StartInterval>1:00</StartInterval>
-    <JuryNr>1</JuryNr>
-    <CourseNr>1</CourseNr>
-    <RaceStatus>0</RaceStatus>
-    <WorldRankingEvent>false</WorldRankingEvent>
-  </Schedule>
-  <Schedule>
-    <RaceId>MX1_X4_9</RaceId>
-    <RaceOrder>6</RaceOrder>
-    <StartTime>2027-01-09T16:44:00+11:00</StartTime>
-    <Time>16:44:00</Time>
-    <ClassId>MX1</ClassId>
-    <DisId>X4</DisId>
-    <StartInterval>1:00</StartInterval>
-    <JuryNr>1</JuryNr>
-    <CourseNr>1</CourseNr>
-    <RaceStatus>0</RaceStatus>
-    <WorldRankingEvent>false</WorldRankingEvent>
-  </Schedule>
-  <Schedule>
-    <RaceId>WX1_XS_9</RaceId>
-    <RaceOrder>7</RaceOrder>
-    <StartTime>2027-01-09T16:55:00+11:00</StartTime>
-    <Time>16:55:00</Time>
-    <ClassId>WX1</ClassId>
+    <RaceId>MX1U18_XS_9</RaceId>
+    <RaceOrder>23</RaceOrder>
+    <StartTime>2027-01-09T16:06:00+11:00</StartTime>
+    <Time>16:06:00</Time>
+    <ClassId>MX1U18</ClassId>
     <DisId>XS</DisId>
+    <FirstBib>220</FirstBib>
     <StartInterval>4:00</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>1</CourseNr>
@@ -961,12 +1434,13 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>MX1_XS_9</RaceId>
-    <RaceOrder>8</RaceOrder>
-    <StartTime>2027-01-09T17:06:00+11:00</StartTime>
-    <Time>17:06:00</Time>
-    <ClassId>MX1</ClassId>
+    <RaceId>MX1SEN_XS_9</RaceId>
+    <RaceOrder>24</RaceOrder>
+    <StartTime>2027-01-09T16:15:00+11:00</StartTime>
+    <Time>16:15:00</Time>
+    <ClassId>MX1SEN</ClassId>
     <DisId>XS</DisId>
+    <FirstBib>230</FirstBib>
     <StartInterval>4:00</StartInterval>
     <JuryNr>1</JuryNr>
     <CourseNr>1</CourseNr>
@@ -974,11 +1448,25 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>WX1_XF_9</RaceId>
-    <RaceOrder>9</RaceOrder>
-    <StartTime>2027-01-09T17:20:00+11:00</StartTime>
-    <Time>17:20:00</Time>
-    <ClassId>WX1</ClassId>
+    <RaceId>MX1M45_XS_9</RaceId>
+    <RaceOrder>25</RaceOrder>
+    <StartTime>2027-01-09T16:24:00+11:00</StartTime>
+    <Time>16:24:00</Time>
+    <ClassId>MX1M45</ClassId>
+    <DisId>XS</DisId>
+    <FirstBib>240</FirstBib>
+    <StartInterval>4:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>WX1U16_XF_9</RaceId>
+    <RaceOrder>26</RaceOrder>
+    <StartTime>2027-01-09T16:38:00+11:00</StartTime>
+    <Time>16:38:00</Time>
+    <ClassId>WX1U16</ClassId>
     <DisId>XF</DisId>
     <StartInterval>4:00</StartInterval>
     <JuryNr>1</JuryNr>
@@ -987,11 +1475,11 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>MX1_XF_9</RaceId>
-    <RaceOrder>10</RaceOrder>
-    <StartTime>2027-01-09T17:27:00+11:00</StartTime>
-    <Time>17:27:00</Time>
-    <ClassId>MX1</ClassId>
+    <RaceId>WX1U18_XF_9</RaceId>
+    <RaceOrder>27</RaceOrder>
+    <StartTime>2027-01-09T16:42:00+11:00</StartTime>
+    <Time>16:42:00</Time>
+    <ClassId>WX1U18</ClassId>
     <DisId>XF</DisId>
     <StartInterval>4:00</StartInterval>
     <JuryNr>1</JuryNr>
@@ -1000,11 +1488,76 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>WX1_XER_9</RaceId>
-    <RaceOrder>11</RaceOrder>
+    <RaceId>MX1U14_XF_9</RaceId>
+    <RaceOrder>28</RaceOrder>
+    <StartTime>2027-01-09T16:46:00+11:00</StartTime>
+    <Time>16:46:00</Time>
+    <ClassId>MX1U14</ClassId>
+    <DisId>XF</DisId>
+    <StartInterval>4:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1U16_XF_9</RaceId>
+    <RaceOrder>29</RaceOrder>
+    <StartTime>2027-01-09T16:50:00+11:00</StartTime>
+    <Time>16:50:00</Time>
+    <ClassId>MX1U16</ClassId>
+    <DisId>XF</DisId>
+    <StartInterval>4:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1U18_XF_9</RaceId>
+    <RaceOrder>30</RaceOrder>
+    <StartTime>2027-01-09T16:54:00+11:00</StartTime>
+    <Time>16:54:00</Time>
+    <ClassId>MX1U18</ClassId>
+    <DisId>XF</DisId>
+    <StartInterval>4:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1SEN_XF_9</RaceId>
+    <RaceOrder>31</RaceOrder>
+    <StartTime>2027-01-09T16:58:00+11:00</StartTime>
+    <Time>16:58:00</Time>
+    <ClassId>MX1SEN</ClassId>
+    <DisId>XF</DisId>
+    <StartInterval>4:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1M45_XF_9</RaceId>
+    <RaceOrder>32</RaceOrder>
+    <StartTime>2027-01-09T17:02:00+11:00</StartTime>
+    <Time>17:02:00</Time>
+    <ClassId>MX1M45</ClassId>
+    <DisId>XF</DisId>
+    <StartInterval>4:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>WX1U14_XER_9</RaceId>
+    <RaceOrder>33</RaceOrder>
     <StartTime>2027-01-09T18:00:00+11:00</StartTime>
     <Time>18:00:00</Time>
-    <ClassId>WX1</ClassId>
+    <ClassId>WX1U14</ClassId>
     <DisId>XER</DisId>
     <StartInterval>1:00</StartInterval>
     <JuryNr>1</JuryNr>
@@ -1013,11 +1566,154 @@
     <WorldRankingEvent>false</WorldRankingEvent>
   </Schedule>
   <Schedule>
-    <RaceId>MX1_XER_9</RaceId>
-    <RaceOrder>12</RaceOrder>
+    <RaceId>WX1U16_XER_9</RaceId>
+    <RaceOrder>34</RaceOrder>
     <StartTime>2027-01-09T18:00:00+11:00</StartTime>
     <Time>18:00:00</Time>
-    <ClassId>MX1</ClassId>
+    <ClassId>WX1U16</ClassId>
+    <DisId>XER</DisId>
+    <StartInterval>1:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>WX1U18_XER_9</RaceId>
+    <RaceOrder>35</RaceOrder>
+    <StartTime>2027-01-09T18:00:00+11:00</StartTime>
+    <Time>18:00:00</Time>
+    <ClassId>WX1U18</ClassId>
+    <DisId>XER</DisId>
+    <StartInterval>1:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>WX1SEN_XER_9</RaceId>
+    <RaceOrder>36</RaceOrder>
+    <StartTime>2027-01-09T18:00:00+11:00</StartTime>
+    <Time>18:00:00</Time>
+    <ClassId>WX1SEN</ClassId>
+    <DisId>XER</DisId>
+    <StartInterval>1:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>WX1M40_XER_9</RaceId>
+    <RaceOrder>37</RaceOrder>
+    <StartTime>2027-01-09T18:00:00+11:00</StartTime>
+    <Time>18:00:00</Time>
+    <ClassId>WX1M40</ClassId>
+    <DisId>XER</DisId>
+    <StartInterval>1:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1U12_XER_9</RaceId>
+    <RaceOrder>38</RaceOrder>
+    <StartTime>2027-01-09T18:00:00+11:00</StartTime>
+    <Time>18:00:00</Time>
+    <ClassId>MX1U12</ClassId>
+    <DisId>XER</DisId>
+    <StartInterval>1:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1U14_XER_9</RaceId>
+    <RaceOrder>39</RaceOrder>
+    <StartTime>2027-01-09T18:00:00+11:00</StartTime>
+    <Time>18:00:00</Time>
+    <ClassId>MX1U14</ClassId>
+    <DisId>XER</DisId>
+    <StartInterval>1:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1U16_XER_9</RaceId>
+    <RaceOrder>40</RaceOrder>
+    <StartTime>2027-01-09T18:00:00+11:00</StartTime>
+    <Time>18:00:00</Time>
+    <ClassId>MX1U16</ClassId>
+    <DisId>XER</DisId>
+    <StartInterval>1:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1U18_XER_9</RaceId>
+    <RaceOrder>41</RaceOrder>
+    <StartTime>2027-01-09T18:00:00+11:00</StartTime>
+    <Time>18:00:00</Time>
+    <ClassId>MX1U18</ClassId>
+    <DisId>XER</DisId>
+    <StartInterval>1:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1SEN_XER_9</RaceId>
+    <RaceOrder>42</RaceOrder>
+    <StartTime>2027-01-09T18:00:00+11:00</StartTime>
+    <Time>18:00:00</Time>
+    <ClassId>MX1SEN</ClassId>
+    <DisId>XER</DisId>
+    <StartInterval>1:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1M45_XER_9</RaceId>
+    <RaceOrder>43</RaceOrder>
+    <StartTime>2027-01-09T18:00:00+11:00</StartTime>
+    <Time>18:00:00</Time>
+    <ClassId>MX1M45</ClassId>
+    <DisId>XER</DisId>
+    <StartInterval>1:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1M55_XER_9</RaceId>
+    <RaceOrder>44</RaceOrder>
+    <StartTime>2027-01-09T18:00:00+11:00</StartTime>
+    <Time>18:00:00</Time>
+    <ClassId>MX1M55</ClassId>
+    <DisId>XER</DisId>
+    <StartInterval>1:00</StartInterval>
+    <JuryNr>1</JuryNr>
+    <CourseNr>1</CourseNr>
+    <RaceStatus>0</RaceStatus>
+    <WorldRankingEvent>false</WorldRankingEvent>
+  </Schedule>
+  <Schedule>
+    <RaceId>MX1M65_XER_9</RaceId>
+    <RaceOrder>45</RaceOrder>
+    <StartTime>2027-01-09T18:00:00+11:00</StartTime>
+    <Time>18:00:00</Time>
+    <ClassId>MX1M65</ClassId>
     <DisId>XER</DisId>
     <StartInterval>1:00</StartInterval>
     <JuryNr>1</JuryNr>
@@ -1027,7 +1723,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WK1x3_SR_1</RaceId>
-    <RaceOrder>13</RaceOrder>
+    <RaceOrder>46</RaceOrder>
     <StartTime>2027-01-10T13:30:00+11:00</StartTime>
     <Time>13:30:00</Time>
     <ClassId>WK1x3</ClassId>
@@ -1041,7 +1737,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MK1x3_SR_1</RaceId>
-    <RaceOrder>14</RaceOrder>
+    <RaceOrder>47</RaceOrder>
     <StartTime>2027-01-10T14:05:00+11:00</StartTime>
     <Time>14:05:00</Time>
     <ClassId>MK1x3</ClassId>
@@ -1055,7 +1751,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WC1x3_SR_1</RaceId>
-    <RaceOrder>15</RaceOrder>
+    <RaceOrder>48</RaceOrder>
     <StartTime>2027-01-10T14:55:00+11:00</StartTime>
     <Time>14:55:00</Time>
     <ClassId>WC1x3</ClassId>
@@ -1069,7 +1765,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MC1x3_SR_1</RaceId>
-    <RaceOrder>16</RaceOrder>
+    <RaceOrder>49</RaceOrder>
     <StartTime>2027-01-10T15:20:00+11:00</StartTime>
     <Time>15:20:00</Time>
     <ClassId>MC1x3</ClassId>
@@ -1083,7 +1779,7 @@
   </Schedule>
   <Schedule>
     <RaceId>FR_BR1_1</RaceId>
-    <RaceOrder>17</RaceOrder>
+    <RaceOrder>50</RaceOrder>
     <StartTime>2027-01-11T08:25:00+11:00</StartTime>
     <Time>08:25:00</Time>
     <ClassId>FR</ClassId>
@@ -1097,7 +1793,7 @@
   </Schedule>
   <Schedule>
     <RaceId>XC2_SR_1</RaceId>
-    <RaceOrder>18</RaceOrder>
+    <RaceOrder>51</RaceOrder>
     <StartTime>2027-01-11T08:40:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>XC2</ClassId>
@@ -1111,7 +1807,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WC1_BR1_1</RaceId>
-    <RaceOrder>19</RaceOrder>
+    <RaceOrder>52</RaceOrder>
     <StartTime>2027-01-11T08:56:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>WC1</ClassId>
@@ -1125,7 +1821,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MK1_BR1_1</RaceId>
-    <RaceOrder>20</RaceOrder>
+    <RaceOrder>53</RaceOrder>
     <StartTime>2027-01-11T09:20:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>MK1</ClassId>
@@ -1139,7 +1835,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WC1_BR2_1</RaceId>
-    <RaceOrder>21</RaceOrder>
+    <RaceOrder>54</RaceOrder>
     <StartTime>2027-01-11T10:40:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>WC1</ClassId>
@@ -1153,7 +1849,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MK1_BR2_1</RaceId>
-    <RaceOrder>22</RaceOrder>
+    <RaceOrder>55</RaceOrder>
     <StartTime>2027-01-11T11:04:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>MK1</ClassId>
@@ -1167,7 +1863,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MC2_SR_1</RaceId>
-    <RaceOrder>23</RaceOrder>
+    <RaceOrder>56</RaceOrder>
     <StartTime>2027-01-11T13:34:00+11:00</StartTime>
     <Time>13:34:00</Time>
     <ClassId>MC2</ClassId>
@@ -1181,7 +1877,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WK1_BR1_1</RaceId>
-    <RaceOrder>24</RaceOrder>
+    <RaceOrder>57</RaceOrder>
     <StartTime>2027-01-11T13:50:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>WK1</ClassId>
@@ -1195,7 +1891,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MC2_SR_2</RaceId>
-    <RaceOrder>25</RaceOrder>
+    <RaceOrder>58</RaceOrder>
     <StartTime>2027-01-11T14:32:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>MC2</ClassId>
@@ -1209,7 +1905,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WK1_BR2_1</RaceId>
-    <RaceOrder>26</RaceOrder>
+    <RaceOrder>59</RaceOrder>
     <StartTime>2027-01-11T15:08:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>WK1</ClassId>
@@ -1223,7 +1919,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MC2_SR_3</RaceId>
-    <RaceOrder>27</RaceOrder>
+    <RaceOrder>60</RaceOrder>
     <StartTime>2027-01-11T15:50:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>MC2</ClassId>
@@ -1237,7 +1933,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MC1_BR1_1</RaceId>
-    <RaceOrder>28</RaceOrder>
+    <RaceOrder>61</RaceOrder>
     <StartTime>2027-01-11T16:03:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>MC1</ClassId>
@@ -1251,7 +1947,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WC2_SR_1</RaceId>
-    <RaceOrder>29</RaceOrder>
+    <RaceOrder>62</RaceOrder>
     <StartTime>2027-01-11T16:31:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>WC2</ClassId>
@@ -1265,7 +1961,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WC2_SR_2</RaceId>
-    <RaceOrder>30</RaceOrder>
+    <RaceOrder>63</RaceOrder>
     <StartTime>2027-01-11T16:47:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>WC2</ClassId>
@@ -1279,7 +1975,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MC1_BR2_1</RaceId>
-    <RaceOrder>31</RaceOrder>
+    <RaceOrder>64</RaceOrder>
     <StartTime>2027-01-11T17:03:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>MC1</ClassId>
@@ -1293,7 +1989,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WC2_SR_3</RaceId>
-    <RaceOrder>32</RaceOrder>
+    <RaceOrder>65</RaceOrder>
     <StartTime>2027-01-11T17:48:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>WC2</ClassId>
@@ -1307,7 +2003,7 @@
   </Schedule>
   <Schedule>
     <RaceId>FR_SR_1</RaceId>
-    <RaceOrder>33</RaceOrder>
+    <RaceOrder>66</RaceOrder>
     <StartTime>2027-01-12T08:15:00+11:00</StartTime>
     <Time>08:15:00</Time>
     <ClassId>FR</ClassId>
@@ -1321,7 +2017,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MC2_SR_4</RaceId>
-    <RaceOrder>34</RaceOrder>
+    <RaceOrder>67</RaceOrder>
     <StartTime>2027-01-12T08:30:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>MC2</ClassId>
@@ -1335,7 +2031,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WC1_SR_1</RaceId>
-    <RaceOrder>35</RaceOrder>
+    <RaceOrder>68</RaceOrder>
     <StartTime>2027-01-12T08:47:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>WC1</ClassId>
@@ -1349,7 +2045,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MC2_SR_5</RaceId>
-    <RaceOrder>36</RaceOrder>
+    <RaceOrder>69</RaceOrder>
     <StartTime>2027-01-12T09:12:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>MC2</ClassId>
@@ -1363,7 +2059,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MK1_SR_1</RaceId>
-    <RaceOrder>37</RaceOrder>
+    <RaceOrder>70</RaceOrder>
     <StartTime>2027-01-12T09:29:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>MK1</ClassId>
@@ -1377,7 +2073,7 @@
   </Schedule>
   <Schedule>
     <RaceId>XC2_SR_4</RaceId>
-    <RaceOrder>38</RaceOrder>
+    <RaceOrder>71</RaceOrder>
     <StartTime>2027-01-12T10:34:00+11:00</StartTime>
     <Time>+5:00</Time>
     <ClassId>XC2</ClassId>
@@ -1391,7 +2087,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MC2_SR_6</RaceId>
-    <RaceOrder>39</RaceOrder>
+    <RaceOrder>72</RaceOrder>
     <StartTime>2027-01-12T11:37:00+11:00</StartTime>
     <Time>11:37:00</Time>
     <ClassId>MC2</ClassId>
@@ -1405,7 +2101,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WC2_SR_4</RaceId>
-    <RaceOrder>40</RaceOrder>
+    <RaceOrder>73</RaceOrder>
     <StartTime>2027-01-12T11:48:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>WC2</ClassId>
@@ -1419,7 +2115,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WK1_SR_1</RaceId>
-    <RaceOrder>41</RaceOrder>
+    <RaceOrder>74</RaceOrder>
     <StartTime>2027-01-12T11:58:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>WK1</ClassId>
@@ -1433,7 +2129,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WC2_SR_5</RaceId>
-    <RaceOrder>42</RaceOrder>
+    <RaceOrder>75</RaceOrder>
     <StartTime>2027-01-12T12:41:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>WC2</ClassId>
@@ -1447,7 +2143,7 @@
   </Schedule>
   <Schedule>
     <RaceId>MC1_SR_1</RaceId>
-    <RaceOrder>43</RaceOrder>
+    <RaceOrder>76</RaceOrder>
     <StartTime>2027-01-12T12:54:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>MC1</ClassId>
@@ -1461,7 +2157,7 @@
   </Schedule>
   <Schedule>
     <RaceId>WC2_SR_6</RaceId>
-    <RaceOrder>44</RaceOrder>
+    <RaceOrder>77</RaceOrder>
     <StartTime>2027-01-12T13:23:00+11:00</StartTime>
     <Time>+8:00</Time>
     <ClassId>WC2</ClassId>
@@ -1619,7 +2315,7 @@
   </CourseData>
   <Events>
     <EventId />
-    <Description>2027 Canoe Slalom Age National Championships and Kayak Cross v2.2 · 2026-12-23 10:39</Description>
+    <Description>2027 Canoe Slalom Age National Championships and Kayak Cross v2.3 · 2026-12-23 11:14</Description>
     <MainTitle>2027 Canoe Slalom Age National Championships and Kayak Cross</MainTitle>
     <SubTitle>Gretna, Tasmania</SubTitle>
     <Location>Tasmania</Location>

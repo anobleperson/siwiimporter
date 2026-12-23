@@ -11,7 +11,7 @@ import { parseAustralianDate, resolveClubField, extractClubIds } from "./justgo.
 import { buildScopedAbbreviations } from "./clubs.js";
 import { resolveSchoolCode } from "./schools.js";
 import { findCategory } from "./categories.js";
-import { KAYAK_CROSS_SPLIT, KAYAK_CROSS_U15_MAX_AGE } from "./canonicalClasses.js";
+import { KAYAK_CROSS_AGE_GROUPS, KAYAK_CROSS_SPLIT, KAYAK_CROSS_U15_MAX_AGE } from "./canonicalClasses.js";
 import { countryNameToNoc } from "./noc.js";
 
 // One column layout for the preview, CSV download and clipboard. Labels
@@ -172,6 +172,12 @@ export function generatePeopleOnlyRows(records, config) {
       if (split) {
         classId = split.classId;
         category = { catId: split.catId };
+      }
+    } else if (config.kayakCrossAgeGroups && KAYAK_CROSS_AGE_GROUPS.has(classId)) {
+      const group = kayakCrossAgeGroup(record, classId, age, Boolean(dob), errors);
+      if (group) {
+        classId = group.classId;
+        category = { catId: group.classId };
       }
     }
 
@@ -396,6 +402,12 @@ function processSolo(record, classToken, ctx) {
     if (split) {
       classId = split.classId;
       category = { catId: split.catId };
+    }
+  } else if (ctx.classesConfig.kayakCrossAgeGroups && KAYAK_CROSS_AGE_GROUPS.has(classId)) {
+    const group = kayakCrossAgeGroup(record, classId, age, Boolean(dob), errors);
+    if (group) {
+      classId = group.classId;
+      category = { catId: group.classId };
     }
   }
 
@@ -648,6 +660,27 @@ function splitKayakCross(record, classId, age, haveDob, errors) {
   }
   const split = KAYAK_CROSS_SPLIT.get(classId);
   return age <= KAYAK_CROSS_U15_MAX_AGE ? split.u15 : split.open;
+}
+
+/**
+ * Kayak Cross age groups: picks the class (and its single category, same id)
+ * for the paddler's age in the race year. Returns null when there's no age to
+ * go on or no group covers it, leaving the paddler in the ungrouped class.
+ */
+function kayakCrossAgeGroup(record, classId, age, haveDob, errors) {
+  if (age == null) {
+    if (haveDob) {
+      errors.push(
+        issue(record, "Race year", undefined, `No race year was selected (needed for Kayak Cross age groups); imported as ${classId} with Category left blank.`)
+      );
+    }
+    return null;
+  }
+  const group = KAYAK_CROSS_AGE_GROUPS.get(classId).find((g) => age >= g.firstYear && age <= g.lastYear);
+  if (!group) {
+    errors.push(issue(record, "Category", String(age), `No Kayak Cross age group in class "${classId}" covers age ${age}; imported as ${classId} with Category left blank.`));
+  }
+  return group ?? null;
 }
 
 function resolveNoc(record, ctx) {

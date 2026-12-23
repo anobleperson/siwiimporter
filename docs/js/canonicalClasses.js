@@ -47,3 +47,35 @@ export const KAYAK_CROSS_SPLIT = new Map([
   ["MX1", { u15: { classId: "MX1U15", catId: "MX1U15" }, open: { classId: "MX1", catId: "MX1OPN" } }],
   ["WX1", { u15: { classId: "WX1U15", catId: "WX1U15" }, open: { classId: "WX1", catId: "WX1OPN" } }],
 ]);
+
+// Kayak Cross age groups for the 2027 Age Nationals template (opt-in, like the
+// U15/Open split, because other templates only have MX1/WX1). Each group is its
+// own class with one category of the same id (Canoe123 builds one Kayak Cross
+// bracket per class), so a paddler's Class becomes e.g. MX1U16 or WX1M40.
+// Under-19 bands stand alone (PA age rules 4.1.3/4.1.4); U23, Open and 35+ are
+// amalgamated into one senior group and masters blocks into groups of at most
+// ten years (4.1.1-4.1.5). The older bands differ between men and women to
+// match the entries in hand, so they may need revisiting if entries change.
+// Ids and bands match docs/templates/2027AgeNationals.tpl.
+const KC_UNDER_19 = [
+  ["U10", 1, 10],
+  ["U12", 11, 12],
+  ["U14", 13, 14],
+  ["U16", 15, 16],
+  ["U18", 17, 18],
+];
+
+/** @type {Map<string, {classId: string, firstYear: number, lastYear: number}[]>} */
+export const KAYAK_CROSS_AGE_GROUPS = new Map(
+  [
+    ["MX1", [["SEN", 19, 44], ["M45", 45, 54], ["M55", 55, 64], ["M65", 65, 69], ["M70", 70, 100]]],
+    ["WX1", [["SEN", 19, 39], ["M40", 40, 49], ["M50", 50, 59], ["M60", 60, 69], ["M70", 70, 100]]],
+  ].map(([baseClassId, older]) => [
+    baseClassId,
+    [...KC_UNDER_19, ...older].map(([suffix, firstYear, lastYear]) => ({
+      classId: `${baseClassId}${suffix}`,
+      firstYear,
+      lastYear,
+    })),
+  ])
+);
