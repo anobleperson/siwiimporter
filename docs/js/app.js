@@ -9,6 +9,7 @@ import { normalizeRowNames } from "./nameCase.js";
 import { buildForerunnerRows } from "./forerunners.js";
 import { allocateBibs } from "./bibAllocation.js";
 import { TEMPLATES } from "./templates.js";
+import { PRESETS, DEFAULT_PRESET_ID, getPreset, differingOptions, describeOptions } from "./presets.js";
 import { applyBracketBibs, parseBibList } from "./kayakCrossBibs.js";
 
 const justgoInput = document.getElementById("justgo-file");
@@ -31,6 +32,13 @@ const warningsEl = document.getElementById("warnings");
 const warningsListEl = document.getElementById("warnings-list");
 const previewEl = document.getElementById("preview");
 const templatesListEl = document.getElementById("templates-list");
+const eventPresetSelect = document.getElementById("event-preset");
+const eventPresetNoteEl = document.getElementById("event-preset-note");
+const eventPresetModifiedEl = document.getElementById("event-preset-modified");
+const eventPresetResetBtn = document.getElementById("event-preset-reset");
+const eventTemplateEl = document.getElementById("event-template");
+const optionsSummaryEl = document.getElementById("options-summary");
+const advancedOptionsEl = document.getElementById("advanced-options");
 const missingBibsInput = document.getElementById("missing-bibs");
 const missingBibsErrorEl = document.getElementById("missing-bibs-error");
 const kxStartBibInput = document.getElementById("kx-start-bib");
@@ -39,7 +47,7 @@ const kxBibsErrorEl = document.getElementById("kx-bibs-error");
 // (FR22) are written into the download from the current options, so each
 // list entry shows the ranges the download will get.
 const templateText = new Map();
-const templateRangesEl = new Map();
+const templateRangesEl = new Map(); // file -> Set of range lines (one per place the template is listed)
 const downloadBtn = document.getElementById("download-btn");
 const copyBtn = document.getElementById("copy-btn");
 const statusEl = document.getElementById("status");
@@ -114,6 +122,89 @@ copyBtn.addEventListener("click", async () => {
 // file:// in Chrome/Edge, since they block ES module fetches from a file
 // origin — see the inline script in index.html).
 window.__siwiImporterReady = true;
+
+// ---- Event presets -------------------------------------------------------
+// An event type sets the option defaults and says which template to use.
+// The choice lives in the page link (#event=<id>) so it can be shared, and is
+// remembered for next time.
+const PRESET_STORAGE_KEY = "siwi-importer-event";
+const optionInputs = {
+  normalizeNames: normalizeNamesInput,
+  forerunner: forerunnerInput,
+  allocateBibs: allocateBibsInput,
+  splitKayakCross: splitKayakCrossInput,
+  kayakCrossAgeGroups: kayakCrossAgeGroupsInput,
+  schoolInCountry: schoolInCountryInput,
+};
+
+function currentOptions() {
+  return Object.fromEntries(Object.entries(optionInputs).map(([key, input]) => [key, input.checked]));
+}
+
+function currentPreset() {
+  return getPreset(eventPresetSelect.value);
+}
+
+function applyPreset(preset) {
+  for (const [key, input] of Object.entries(optionInputs)) input.checked = Boolean(preset.options[key]);
+  if (preset.year != null) {
+    const wanted = preset.year === thisYear + 1 ? "next" : preset.year === thisYear ? "this" : null;
+    for (const input of yearInputs) if (wanted && input.value === wanted) input.checked = true;
+  }
+  renderEventPreset();
+}
+
+function renderEventPreset() {
+  const preset = currentPreset();
+  eventPresetNoteEl.textContent = preset.description;
+  const changed = differingOptions(preset.options, currentOptions()).length > 0;
+  eventPresetModifiedEl.hidden = !changed;
+  optionsSummaryEl.textContent = describeOptions(currentOptions());
+
+  // This event's template; other events pick from "All Siwi templates" below.
+  for (const els of templateRangesEl.values()) {
+    for (const el of [...els]) if (eventTemplateEl.contains(el)) els.delete(el);
+  }
+  eventTemplateEl.innerHTML = "";
+  const templates = TEMPLATES.filter((t) => t.file === preset.template);
+  for (const template of templates) eventTemplateEl.appendChild(createTemplateItem(template));
+  eventTemplateEl.closest(".event-template").hidden = templates.length === 0;
+  renderTemplateRanges();
+}
+
+function selectPreset(id, { remember = true } = {}) {
+  eventPresetSelect.value = getPreset(id).id;
+  applyPreset(currentPreset());
+  if (remember) {
+    try {
+      localStorage.setItem(PRESET_STORAGE_KEY, eventPresetSelect.value);
+    } catch {
+      // Storage can be blocked; the page link still carries the choice.
+    }
+    history.replaceState(null, "", `#event=${eventPresetSelect.value}`);
+  }
+  run();
+}
+
+function initialPresetId() {
+  const fromLink = new URLSearchParams(location.hash.slice(1)).get("event");
+  if (fromLink) return fromLink;
+  try {
+    return localStorage.getItem(PRESET_STORAGE_KEY) ?? DEFAULT_PRESET_ID;
+  } catch {
+    return DEFAULT_PRESET_ID;
+  }
+}
+
+for (const preset of PRESETS) {
+  const option = document.createElement("option");
+  option.value = preset.id;
+  option.textContent = preset.name;
+  eventPresetSelect.appendChild(option);
+}
+eventPresetSelect.addEventListener("change", () => selectPreset(eventPresetSelect.value));
+eventPresetResetBtn.addEventListener("click", () => selectPreset(eventPresetSelect.value));
+for (const input of Object.values(optionInputs)) input.addEventListener("change", renderEventPreset);
 
 function selectedBoatType() {
   return Array.from(boatTypeInputs).find((input) => input.checked)?.value ?? "";
@@ -258,25 +349,30 @@ function showCopyFeedback(message) {
   }, 1500);
 }
 
+function createTemplateItem(template) {
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.href = template.file;
+  a.setAttribute("download", "");
+  a.textContent = template.name;
+  a.addEventListener("click", (event) => downloadTemplate(event, template));
+  li.appendChild(a);
+  const desc = document.createElement("span");
+  desc.className = "template-description";
+  desc.textContent = ` — ${template.description}`;
+  li.appendChild(desc);
+  const ranges = document.createElement("div");
+  ranges.className = "template-ranges";
+  ranges.hidden = true;
+  li.appendChild(ranges);
+  if (!templateRangesEl.has(template.file)) templateRangesEl.set(template.file, new Set());
+  templateRangesEl.get(template.file).add(ranges);
+  return li;
+}
+
 function renderTemplates() {
   for (const template of TEMPLATES) {
-    const li = document.createElement("li");
-    const a = document.createElement("a");
-    a.href = template.file;
-    a.setAttribute("download", "");
-    a.textContent = template.name;
-    a.addEventListener("click", (event) => downloadTemplate(event, template));
-    li.appendChild(a);
-    const desc = document.createElement("span");
-    desc.className = "template-description";
-    desc.textContent = ` — ${template.description}`;
-    li.appendChild(desc);
-    const ranges = document.createElement("div");
-    ranges.className = "template-ranges";
-    ranges.hidden = true;
-    li.appendChild(ranges);
-    templateRangesEl.set(template.file, ranges);
-    templatesListEl.appendChild(li);
+    templatesListEl.appendChild(createTemplateItem(template));
   }
   for (const template of TEMPLATES) {
     fetch(template.file)
@@ -318,11 +414,13 @@ function readKxBibOptions() {
 
 function renderTemplateRanges() {
   const options = readKxBibOptions();
-  for (const [file, el] of templateRangesEl) {
+  for (const [file, els] of templateRangesEl) {
     const text = templateText.get(file);
     const plan = text && options ? applyBracketBibs(text, options).plan : [];
-    el.hidden = plan.length === 0;
-    el.textContent = plan.map((p) => `${p.classId} ${p.disId} ${p.firstBib}–${p.lastBib}`).join(" · ");
+    for (const el of els) {
+      el.hidden = plan.length === 0;
+      el.textContent = plan.map((p) => `${p.classId} ${p.disId} ${p.firstBib}–${p.lastBib}`).join(" · ");
+    }
   }
 }
 
@@ -391,3 +489,6 @@ function renderPreview(rows, bibEnabled) {
 
   previewEl.appendChild(table);
 }
+
+// Last, so everything above (including the preset helpers) is defined.
+selectPreset(initialPresetId(), { remember: false });

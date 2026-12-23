@@ -257,3 +257,64 @@ tr.partner-row td {
 [hidden] {
   display: none !important;
 }
+
+.event-type {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin: 1.5rem 0;
+}
+
+.event-type legend {
+  font-weight: 600;
+  padding: 0 0.4rem;
+}
+
+.event-type select {
+  font-size: 1rem;
+  padding: 0.4rem 0.6rem;
+  max-width: 100%;
+}
+
+.event-type .field-note {
+  margin: 0.5rem 0 0;
+}
+
+.event-template {
+  margin-top: 0.75rem;
+}
+
+.template-list {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.link-button {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.advanced,
+details.templates {
+  margin: 1.5rem 0;
+}
+
+.advanced > summary,
+details.templates > summary {
+  cursor: pointer;
+  font-weight: 600;
+}

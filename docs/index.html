@@ -14,6 +14,23 @@
       Runs in your browser; nothing is uploaded.
     </p>
 
+    <fieldset class="event-type">
+      <legend>Event type</legend>
+      <label class="event-type-field">
+        <span class="visually-hidden">Event type</span>
+        <select id="event-preset"></select>
+      </label>
+      <p id="event-preset-note" class="field-note"></p>
+      <p id="event-preset-modified" class="field-note" hidden>
+        Options have been changed from this event's defaults.
+        <button type="button" id="event-preset-reset" class="link-button">Reset to defaults</button>
+      </p>
+      <div class="event-template">
+        <span class="choice-label">Template for this event</span>
+        <ul id="event-template" class="template-list"></ul>
+      </div>
+    </fieldset>
+
     <div class="uploads">
       <label class="upload">
         <span>JustGo attendee CSV</span>
@@ -58,6 +75,8 @@
       </div>
     </fieldset>
 
+    <details id="advanced-options" class="advanced">
+      <summary>Options: <span id="options-summary"></span></summary>
     <fieldset class="options">
       <legend>Optional output</legend>
       <label>
@@ -120,15 +139,16 @@
       </p>
       <p id="kx-bibs-error" class="field-note field-error" hidden></p>
     </fieldset>
+    </details>
 
-    <section class="templates">
-      <h2>Siwi templates</h2>
+    <details class="templates">
+      <summary>All Siwi templates</summary>
       <p class="lede">
         Canoe123 project files with classes and categories set up. Store downloaded templates in
         <code>Documents\Canoe123\Templates</code>.
       </p>
-      <ul id="templates-list"></ul>
-    </section>
+      <ul id="templates-list" class="template-list"></ul>
+    </details>
 
     <p id="status" class="status"></p>
     <div id="fatal" class="panel fatal" hidden></div>
