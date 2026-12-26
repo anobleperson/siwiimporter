@@ -2188,12 +2188,6 @@
     <CatId>MC2U16</CatId>
   </RaceClasses>
   <RaceClasses>
-    <RaceId>MC2_SR_2</RaceId>
-    <RaceOrder>2</RaceOrder>
-    <ClassId>MC2</ClassId>
-    <CatId>MC2VINT</CatId>
-  </RaceClasses>
-  <RaceClasses>
     <RaceId>MC2_SR_3</RaceId>
     <RaceOrder>1</RaceOrder>
     <ClassId>MC2</ClassId>
@@ -2202,6 +2196,12 @@
   <RaceClasses>
     <RaceId>MC2_SR_3</RaceId>
     <RaceOrder>2</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2VINT</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_3</RaceId>
+    <RaceOrder>3</RaceOrder>
     <ClassId>MC2</ClassId>
   </RaceClasses>
   <RaceClasses>
@@ -2258,12 +2258,6 @@
     <CatId>MC2U16</CatId>
   </RaceClasses>
   <RaceClasses>
-    <RaceId>MC2_SR_5</RaceId>
-    <RaceOrder>2</RaceOrder>
-    <ClassId>MC2</ClassId>
-    <CatId>MC2VINT</CatId>
-  </RaceClasses>
-  <RaceClasses>
     <RaceId>MC2_SR_6</RaceId>
     <RaceOrder>1</RaceOrder>
     <ClassId>MC2</ClassId>
@@ -2272,6 +2266,12 @@
   <RaceClasses>
     <RaceId>MC2_SR_6</RaceId>
     <RaceOrder>2</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2VINT</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_6</RaceId>
+    <RaceOrder>3</RaceOrder>
     <ClassId>MC2</ClassId>
   </RaceClasses>
   <RaceClasses>
@@ -2315,7 +2315,7 @@
   </CourseData>
   <Events>
     <EventId />
-    <Description>2027 Canoe Slalom Age National Championships and Kayak Cross v2.3 · 2026-12-23 11:14</Description>
+    <Description>2027 Canoe Slalom Age National Championships and Kayak Cross v2.4 · 2026-12-26 22:04</Description>
     <MainTitle>2027 Canoe Slalom Age National Championships and Kayak Cross</MainTitle>
     <SubTitle>Gretna, Tasmania</SubTitle>
     <Location>Tasmania</Location>
