@@ -303,6 +303,22 @@ immediately, like the race-year radios.
   default. Records whose ticket is unticked are left out (e.g. a
   non-paddler BBQ ticket). The selection survives changing other options
   and resets when a new file is chosen.
+- **FR24 — ICF rankings (optional).** An optional `.xlsx` of ICF rankings
+  (one sheet per class: MK1, WK1, MC1, WC1; header row with Rank, Competitor
+  = family name, given name in the next column, Nation) fills Canoe123's
+  Ranking column. Read in the browser by `rankings.js` (zip + XML, no
+  library). Entries in those four classes are matched on name only (case,
+  accents, word order and punctuation ignored; Ctry. isn't used because it may
+  hold a school). A name shared by several ICF athletes takes the one AUS
+  athlete, else is reported and treated as not ranked. Ranked entries get
+  their ICF rank. Everyone else gets a number after the sheet's last rank, in
+  age order, youngest starting first (categoryAge, then later birthdate).
+  Canoe123 sorts on Ranking per the event's Ranking order mode: Descending
+  (the templates' setting) starts the highest number first, so the numbers
+  go youngest-highest; Ascending reverses that. The mode is a choice in the
+  page and must match Canoe123. Ranking is added to the clipboard, preview
+  and CSV; a report lists who was and wasn't found. Other classes are left
+  blank.
 - **FR22 — Kayak Cross bracket bibs in downloaded templates.** When
   Canoe123 builds the first bracket round of a Kayak Cross class (Heats
   `X8`, Quarterfinals `X4` or Semifinals `XS`) from the Time Trial, it gives

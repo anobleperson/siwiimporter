@@ -10,9 +10,15 @@ import { buildForerunnerRows } from "./forerunners.js";
 import { allocateBibs } from "./bibAllocation.js";
 import { TEMPLATES } from "./templates.js";
 import { PRESETS, DEFAULT_PRESET_ID, getPreset, differingOptions, describeOptions } from "./presets.js";
+import { readWorkbook, parseRankings, applyRankings } from "./rankings.js";
 import { applyBracketBibs, parseBibList } from "./kayakCrossBibs.js";
 
 const justgoInput = document.getElementById("justgo-file");
+const rankingsInput = document.getElementById("rankings-file");
+const rankingsOptionsEl = document.getElementById("rankings-options");
+const rankingOrderInputs = document.querySelectorAll('input[name="ranking-order"]');
+const rankingsSummaryEl = document.getElementById("rankings-summary");
+const rankingsReportBodyEl = document.getElementById("rankings-report-body");
 const yearInputs = document.querySelectorAll('input[name="race-year"]');
 const normalizeNamesInput = document.getElementById("normalize-names");
 const forerunnerInput = document.getElementById("forerunner");
@@ -62,6 +68,8 @@ let latestClipboardText = "";
 let loadedFile = null;
 let parsed = null; // {records, hasClassColumn}
 let excludedTickets = new Set();
+let loadedRankingsFile = null;
+let rankings = null; // Map from parseRankings, or null when no file is loaded
 
 const thisYear = new Date().getFullYear();
 for (const input of yearInputs) {
@@ -81,6 +89,8 @@ justgoInput.addEventListener("change", () => {
   if (peopleOnlyInput.disabled) peopleOnlyInput.checked = false;
   run();
 });
+rankingsInput.addEventListener("change", run);
+for (const input of rankingOrderInputs) input.addEventListener("change", run);
 peopleOnlyInput.addEventListener("change", run);
 for (const input of boatTypeInputs) {
   input.addEventListener("change", run);
@@ -270,8 +280,27 @@ async function run() {
   }
   const { rows, errors, warnings } = result;
 
+  // Optional ICF rankings: read once per file, applied on every run.
+  if (!rankingsInput.files[0]) {
+    rankings = null;
+    loadedRankingsFile = null;
+  } else if (loadedRankingsFile !== rankingsInput.files[0]) {
+    try {
+      const file = rankingsInput.files[0];
+      rankings = parseRankings(await readWorkbook(await file.arrayBuffer()));
+      loadedRankingsFile = file;
+      if (rankings.size === 0) throw new Error("No ranking sheets (MK1, WK1, MC1, WC1) found in that file.");
+    } catch (err) {
+      rankings = null;
+      loadedRankingsFile = null;
+      rankingsInput.value = "";
+      statusEl.textContent = "";
+      renderFatal(err);
+      return;
+    }
+  }
+
   renderIssues(errorsEl, errorsListEl, errors);
-  renderIssues(warningsEl, warningsListEl, warnings);
 
   // Optional output features (FR17-19): Forerunner rows first (so bib
   // allocation sees them), then bib numbers, then name-casing last so it
@@ -285,14 +314,24 @@ async function run() {
   }
   // C2 crews last, after bibs are allocated, so they're easy to find.
   outputRows = moveC2RowsToEnd(outputRows);
+  // Before name-casing: matching ignores case anyway.
+  const rankingEnabled = rankings !== null;
+  if (rankingEnabled) {
+    const applied = applyRankings(outputRows, rankings, { orderMode: selectedRankingOrder() });
+    outputRows = applied.rows;
+    renderRankingReport(applied.report, warnings);
+  } else {
+    rankingsOptionsEl.hidden = true;
+  }
+  renderIssues(warningsEl, warningsListEl, warnings);
   if (normalizeNamesInput.checked) {
     outputRows = outputRows.map(normalizeRowNames);
   }
 
   const bibEnabled = allocateBibsInput.checked;
-  renderPreview(outputRows, bibEnabled);
+  renderPreview(outputRows, bibEnabled, rankingEnabled);
 
-  latestCsvText = serializeCsv(buildOutputTable(outputRows, bibEnabled).map((line) => line.cells));
+  latestCsvText = serializeCsv(buildOutputTable(outputRows, bibEnabled, rankingEnabled).map((line) => line.cells));
   latestClipboardText = formatClipboardRows(outputRows);
   downloadBtn.disabled = outputRows.length === 0;
   copyBtn.disabled = outputRows.length === 0;
@@ -439,6 +478,43 @@ function downloadTemplate(event, template) {
   triggerDownload(out, template.file.split("/").pop(), "application/octet-stream");
 }
 
+function selectedRankingOrder() {
+  return Array.from(rankingOrderInputs).find((input) => input.checked)?.value ?? "Descending";
+}
+
+// Shows who was ranked and who wasn't, so a near-miss on spelling is easy to
+// spot. Names the sheet couldn't settle on are also listed as warnings.
+function renderRankingReport(report, warnings) {
+  rankingsOptionsEl.hidden = false;
+  rankingsSummaryEl.textContent =
+    `${report.ranked.length} ranked by ICF, ${report.unranked.length} not ranked` +
+    (report.ambiguous.length ? `, ${report.ambiguous.length} unclear` : "");
+  rankingsReportBodyEl.innerHTML = "";
+  const addList = (title, items) => {
+    if (items.length === 0) return;
+    const h = document.createElement("h3");
+    h.textContent = title;
+    const ul = document.createElement("ul");
+    for (const text of items) {
+      const li = document.createElement("li");
+      li.textContent = text;
+      ul.appendChild(li);
+    }
+    rankingsReportBodyEl.append(h, ul);
+  };
+  addList("Not found in the ICF rankings (numbered by age)", report.unranked.map((u) => `${u.classId} ${u.person}: ${u.ranking}`));
+  addList("Found in the ICF rankings", report.ranked.map((r) => `${r.classId} ${r.person}: ${r.rank}`));
+  for (const a of report.ambiguous) {
+    warnings.push({
+      severity: "warning",
+      sourceRowIndex: "-",
+      person: a.person,
+      field: "Ranking",
+      message: `${a.classId}: ${a.candidates.length} ICF athletes share this name (${a.candidates.map((c) => `${c.nation} ${c.rank}`).join(", ")}); treated as not ranked.`,
+    });
+  }
+}
+
 function renderFatal(err) {
   fatalEl.hidden = false;
   fatalEl.textContent = err.message ?? String(err);
@@ -456,10 +532,10 @@ function renderIssues(panel, listContainer, issues) {
   listContainer.appendChild(list);
 }
 
-function renderPreview(rows, bibEnabled) {
+function renderPreview(rows, bibEnabled, rankingEnabled) {
   if (rows.length === 0) return;
   const table = document.createElement("table");
-  const [header, ...body] = buildOutputTable(rows, bibEnabled);
+  const [header, ...body] = buildOutputTable(rows, bibEnabled, rankingEnabled);
 
   const thead = document.createElement("thead");
   const headRow = document.createElement("tr");

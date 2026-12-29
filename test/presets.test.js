@@ -32,6 +32,7 @@ test("the Age Nationals preset matches the importer options it needs", () => {
   assert.equal(options.schoolInCountry, true);
   assert.equal(options.kayakCrossAgeGroups, true);
   assert.equal(options.splitKayakCross, false);
+  assert.equal(options.allocateBibs, false);
   assert.equal(getPreset("tas-open").options.splitKayakCross, true);
 });
 
@@ -43,7 +44,7 @@ test("an unknown or missing id falls back to the default preset", () => {
 test("differingOptions and describeOptions", () => {
   const age = getPreset("age-nationals-2027").options;
   assert.deepEqual(differingOptions(age, age), []);
-  assert.deepEqual(differingOptions(age, { ...age, allocateBibs: false, schoolInCountry: false }).sort(), ["allocateBibs", "schoolInCountry"]);
+  assert.deepEqual(differingOptions(age, { ...age, allocateBibs: true, schoolInCountry: false }).sort(), ["allocateBibs", "schoolInCountry"]);
   assert.equal(describeOptions(BASE_OPTIONS), "normalized names, forerunners, bibs");
   assert.equal(describeOptions({ ...BASE_OPTIONS, normalizeNames: false, forerunner: false, allocateBibs: false }), "none");
 });

@@ -56,6 +56,7 @@ export const BIB_HEADER = "Bib\\No.";
  * @property {number|null} categoryAge - age used for the category calculation
  *   (or would have been, for a no-category class); null only if no race year
  *   was available. Used by bibAllocation.js to sort youngest-first.
+ * @property {string} [ranking] - Canoe123 Ranking (see rankings.js)
  * @property {"M"|"W"|""} [gender] - set by people-only mode (FR20) so bib
  *   allocation can still group by gender when Class is blank.
  */
@@ -263,12 +264,18 @@ export function partnerRowArray(row, width) {
  * preview and the CSV download.
  * @returns {{cells: string[], isPartnerRow: boolean}[]}
  */
-export function buildOutputTable(rows, bibEnabled) {
-  const header = bibEnabled ? [...OUTPUT_HEADER, BIB_HEADER] : [...OUTPUT_HEADER];
+export function buildOutputTable(rows, bibEnabled, rankingEnabled = false) {
+  // Ranking sits after Bib, as in the clipboard, so the Bib column is kept
+  // (blank) when only rankings are on.
+  const withBib = bibEnabled || rankingEnabled;
+  const header = [...OUTPUT_HEADER];
+  if (withBib) header.push(BIB_HEADER);
+  if (rankingEnabled) header.push("Ranking");
   const table = [{ cells: header, isPartnerRow: false }];
   for (const row of rows) {
     const cells = rowToCsvArray(row);
-    if (bibEnabled) cells.push(String(row.bib ?? ""));
+    if (withBib) cells.push(String(row.bib ?? ""));
+    if (rankingEnabled) cells.push(String(row.ranking ?? ""));
     table.push({ cells, isPartnerRow: false });
     if (needsPartnerRow(row)) table.push({ cells: partnerRowArray(row, header.length), isPartnerRow: true });
   }

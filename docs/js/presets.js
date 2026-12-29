@@ -45,10 +45,10 @@ export const PRESETS = [
     id: "age-nationals-2027",
     name: "2027 Age Nationals",
     description:
-      "Schools go in Ctry. with the club kept in Club, and Kayak Cross entries are put into their age-group classes.",
+      "Schools go in Ctry. with the club kept in Club, Kayak Cross entries are put into their age-group classes, and bibs are not allocated.",
     template: "templates/2027AgeNationals.tpl",
     year: 2027,
-    options: { ...BASE_OPTIONS, schoolInCountry: true, kayakCrossAgeGroups: true },
+    options: { ...BASE_OPTIONS, allocateBibs: false, schoolInCountry: true, kayakCrossAgeGroups: true },
   },
   {
     id: "open-nationals-2027",

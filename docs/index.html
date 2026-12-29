@@ -36,6 +36,10 @@
         <span>JustGo attendee CSV</span>
         <input type="file" id="justgo-file" accept=".csv" />
       </label>
+      <label class="upload">
+        <span>ICF rankings (optional, .xlsx)</span>
+        <input type="file" id="rankings-file" accept=".xlsx" />
+      </label>
     </div>
 
     <fieldset class="race-year">
@@ -149,6 +153,23 @@
       </p>
       <ul id="templates-list" class="template-list"></ul>
     </details>
+
+    <fieldset class="options rankings-options" id="rankings-options" hidden>
+      <legend>ICF rankings</legend>
+      <div class="choice-row" role="radiogroup" aria-labelledby="ranking-order-label">
+        <span id="ranking-order-label" class="choice-label">Ranking order in Canoe123</span>
+        <label><input type="radio" name="ranking-order" value="Descending" checked /> Descending (best starts last)</label>
+        <label><input type="radio" name="ranking-order" value="Ascending" /> Ascending (best starts first)</label>
+      </div>
+      <p class="field-note">
+        Set the same in Canoe123's event properties (the templates use Descending). K1/C1 entries get their ICF
+        rank as Ranking; anyone not ranked gets a number after the last rank, youngest starting first.
+      </p>
+      <details id="rankings-report" class="advanced">
+        <summary id="rankings-summary"></summary>
+        <div id="rankings-report-body"></div>
+      </details>
+    </fieldset>
 
     <p id="status" class="status"></p>
     <div id="fatal" class="panel fatal" hidden></div>
