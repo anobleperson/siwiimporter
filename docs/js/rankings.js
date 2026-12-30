@@ -234,7 +234,7 @@ export function nameKey(given, family) {
  * @returns {{rows: import("./transform.js").OutputRow[], report: RankingReport}}
  */
 export function applyRankings(rows, rankings, { orderMode = "Descending" } = {}) {
-  const report = { ranked: [], unranked: [], ambiguous: [] };
+  const report = { ranked: [], unranked: [], ambiguous: [], approximate: [] };
   const out = rows.map((row) => ({ ...row }));
   const unrankedByClass = new Map();
 
@@ -251,6 +251,17 @@ export function applyRankings(rows, rankings, { orderMode = "Descending" } = {})
       if (australian.length === 1) match = australian[0];
       else {
         report.ambiguous.push({ classId: row.classId, person: label, candidates });
+      }
+    }
+    if (!match && candidates.length === 0) {
+      match = matchShortenedName(row, classRankings);
+      if (match) {
+        report.approximate.push({
+          classId: row.classId,
+          person: label,
+          matchedTo: `${match.given} ${match.family}`,
+          rank: match.rank,
+        });
       }
     }
     if (match) {
@@ -276,11 +287,28 @@ export function applyRankings(rows, rankings, { orderMode = "Descending" } = {})
   return { rows: out, report };
 }
 
+// "Alex" entered, "Alexander" ranked (or the reverse): same family name, one
+// given name starting with the other (at least 3 letters), exactly one
+// Australian athlete. Reported so it can be checked.
+function matchShortenedName(row, classRankings) {
+  const family = nameKey("", row.familyName);
+  const given = nameKey(row.givenName, "").split(" ")[0] ?? "";
+  if (given.length < 3) return null;
+  const found = classRankings.athletes.filter((a) => {
+    if (a.nation !== "AUS" || nameKey("", a.family) !== family) return false;
+    const other = nameKey(a.given, "").split(" ")[0] ?? "";
+    return other.length >= 3 && (other.startsWith(given) || given.startsWith(other));
+  });
+  return found.length === 1 ? found[0] : null;
+}
+
 /**
  * @typedef {Object} RankingReport
  * @property {{classId: string, person: string, rank: number}[]} ranked
  * @property {{classId: string, person: string, ranking: number}[]} unranked
  * @property {{classId: string, person: string, candidates: RankedAthlete[]}[]} ambiguous
+ * @property {{classId: string, person: string, matchedTo: string, rank: number}[]} approximate
+ *   matched on a shortened given name (Alex/Alexander); worth a look
  */
 
 function compareYoungestFirst(a, b) {

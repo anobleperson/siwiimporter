@@ -132,3 +132,13 @@ test("the ranking shows in the clipboard (after Bib) and, when asked, in the tab
   assert.deepEqual(body.cells.slice(-2), ["9", "3"]);
   assert.equal(buildOutputTable(rows, false)[0].cells.includes("Ranking"), false);
 });
+
+test("a shortened first name matches the one Australian with that family name, and is reported", async () => {
+  const rankings = parseRankings(await readWorkbook(xlsx));
+  // Ranked: "Sam JONES" AUS 4. "Samuel" is entered; "Sam" is ranked.
+  const { rows: out, report } = applyRankings([row({ familyName: "Jones", givenName: "Samuel" }), row({ familyName: "Smith", givenName: "J" })], rankings);
+  assert.equal(out[0].ranking, "4");
+  assert.equal(report.approximate.length, 1);
+  assert.equal(report.approximate[0].matchedTo, "Sam JONES");
+  assert.notEqual(out[1].ranking, "1", "a one-letter given name is too short to match on");
+});

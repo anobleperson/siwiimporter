@@ -504,6 +504,15 @@ function renderRankingReport(report, warnings) {
   };
   addList("Not found in the ICF rankings (numbered by age)", report.unranked.map((u) => `${u.classId} ${u.person}: ${u.ranking}`));
   addList("Found in the ICF rankings", report.ranked.map((r) => `${r.classId} ${r.person}: ${r.rank}`));
+  for (const a of report.approximate) {
+    warnings.push({
+      severity: "warning",
+      sourceRowIndex: "-",
+      person: a.person,
+      field: "Ranking",
+      message: `${a.classId}: matched to ICF athlete "${a.matchedTo}" (rank ${a.rank}) on a shortened first name; check this is the same person.`,
+    });
+  }
   for (const a of report.ambiguous) {
     warnings.push({
       severity: "warning",
