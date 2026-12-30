@@ -79,3 +79,25 @@ export const KAYAK_CROSS_AGE_GROUPS = new Map(
     })),
   ])
 );
+
+// Age-only 5-year masters blocks for the 2027 Age Nationals template (opt-in,
+// because the other templates keep the standard MAS/VET/VINT categories).
+// Replaces MAS (35-44), VET (45-54) and VINT (55-100) with M35 (35-39) ...
+// M75 (75-79) and M80 (80+), per PA age groups (5-year blocks; amalgamate in the
+// schedule, never beyond ten years). Ids match docs/templates/2027AgeNationals.tpl.
+export const FIVE_YEAR_MASTERS_CLASSES = new Set(["MK1", "WK1", "MC1", "WC1", "MC2", "WC2", "XC2"]);
+export const FIVE_YEAR_MASTERS_FIRST_AGE = 35;
+const FIVE_YEAR_MASTERS_BLOCKS = [35, 40, 45, 50, 55, 60, 65, 70, 75, 80];
+
+/**
+ * Category id for a masters-age paddler (35+) in a slalom class, or null when
+ * the class has no masters blocks or the paddler is younger than 35.
+ *
+ * @param {string} classId
+ * @param {number | null} age
+ */
+export function fiveYearMastersCatId(classId, age) {
+  if (age == null || age < FIVE_YEAR_MASTERS_FIRST_AGE || !FIVE_YEAR_MASTERS_CLASSES.has(classId)) return null;
+  const start = Math.min(80, Math.floor(age / 5) * 5);
+  return FIVE_YEAR_MASTERS_BLOCKS.includes(start) ? `${classId}M${start}` : null;
+}

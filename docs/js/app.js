@@ -26,6 +26,7 @@ const allocateBibsInput = document.getElementById("allocate-bibs");
 const peopleOnlyInput = document.getElementById("people-only");
 const splitKayakCrossInput = document.getElementById("split-kayak-cross");
 const kayakCrossAgeGroupsInput = document.getElementById("kayak-cross-age-groups");
+const fiveYearMastersInput = document.getElementById("five-year-masters");
 const schoolInCountryInput = document.getElementById("school-in-country");
 const peopleOnlyNoteEl = document.getElementById("people-only-note");
 const peopleOnlySettingsEl = document.getElementById("people-only-settings");
@@ -114,6 +115,7 @@ missingBibsInput.addEventListener("input", () => {
 });
 splitKayakCrossInput.addEventListener("change", run);
 kayakCrossAgeGroupsInput.addEventListener("change", run);
+fiveYearMastersInput.addEventListener("change", run);
 schoolInCountryInput.addEventListener("change", run);
 downloadBtn.addEventListener("click", () => {
   triggerDownload(latestCsvText, "siwi-import.csv");
@@ -144,6 +146,7 @@ const optionInputs = {
   allocateBibs: allocateBibsInput,
   splitKayakCross: splitKayakCrossInput,
   kayakCrossAgeGroups: kayakCrossAgeGroupsInput,
+  fiveYearMasters: fiveYearMastersInput,
   schoolInCountry: schoolInCountryInput,
 };
 
@@ -266,6 +269,7 @@ async function run() {
       boatType: selectedBoatType(),
       splitKayakCrossU15: splitKayakCrossInput.checked,
       kayakCrossAgeGroups: kayakCrossAgeGroupsInput.checked,
+      fiveYearMasters: fiveYearMastersInput.checked,
       schoolInCountry: schoolInCountryInput.checked,
     });
   } else {
@@ -274,6 +278,7 @@ async function run() {
       competitionYear: selectedRaceYear(),
       splitKayakCrossU15: splitKayakCrossInput.checked,
       kayakCrossAgeGroups: kayakCrossAgeGroupsInput.checked,
+      fiveYearMasters: fiveYearMastersInput.checked,
       schoolInCountry: schoolInCountryInput.checked,
     };
     result = generateImportRows(parsed.records, classesConfig);

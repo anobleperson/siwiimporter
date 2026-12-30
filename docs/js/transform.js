@@ -11,7 +11,7 @@ import { parseAustralianDate, resolveClubField, extractClubIds } from "./justgo.
 import { buildScopedAbbreviations } from "./clubs.js";
 import { resolveSchoolCode } from "./schools.js";
 import { findCategory } from "./categories.js";
-import { KAYAK_CROSS_AGE_GROUPS, KAYAK_CROSS_SPLIT, KAYAK_CROSS_U15_MAX_AGE } from "./canonicalClasses.js";
+import { KAYAK_CROSS_AGE_GROUPS, KAYAK_CROSS_SPLIT, KAYAK_CROSS_U15_MAX_AGE, fiveYearMastersCatId } from "./canonicalClasses.js";
 import { countryNameToNoc } from "./noc.js";
 
 // One column layout for the preview, CSV download and clipboard. Labels
@@ -63,7 +63,7 @@ export const BIB_HEADER = "Bib\\No.";
 
 /**
  * @param {import("./justgo.js").JustGoRecord[]} records
- * @param {{classes: Map<string, import("./categories.js").ClassDef>, competitionYear: number, splitKayakCrossU15?: boolean, schoolInCountry?: boolean}} classesConfig
+ * @param {{classes: Map<string, import("./categories.js").ClassDef>, competitionYear: number, splitKayakCrossU15?: boolean, fiveYearMasters?: boolean, schoolInCountry?: boolean}} classesConfig
  * @returns {{rows: OutputRow[], errors: Issue[], warnings: Issue[]}}
  */
 export function generateImportRows(records, classesConfig) {
@@ -120,7 +120,7 @@ export const PEOPLE_ONLY_BOAT_TYPES = ["K1", "C1", "X1"];
  * pairing doesn't apply. Callers filter records by ticket beforehand (FR21).
  *
  * @param {import("./justgo.js").JustGoRecord[]} records
- * @param {{classes: Map<string, import("./categories.js").ClassDef>, competitionYear: number, boatType: string, splitKayakCrossU15?: boolean, schoolInCountry?: boolean}} config
+ * @param {{classes: Map<string, import("./categories.js").ClassDef>, competitionYear: number, boatType: string, splitKayakCrossU15?: boolean, fiveYearMasters?: boolean, schoolInCountry?: boolean}} config
  * @returns {{rows: OutputRow[], errors: Issue[], warnings: Issue[]}}
  */
 export function generatePeopleOnlyRows(records, config) {
@@ -185,6 +185,10 @@ export function generatePeopleOnlyRows(records, config) {
         classId = group.classId;
         category = { catId: group.classId };
       }
+    }
+    if (config.fiveYearMasters && category) {
+      const catId = fiveYearMastersCatId(classId, age);
+      if (catId) category = { catId };
     }
 
     rows.push({
@@ -421,6 +425,10 @@ function processSolo(record, classToken, ctx) {
       classId = group.classId;
       category = { catId: group.classId };
     }
+  }
+  if (ctx.classesConfig.fiveYearMasters && category) {
+    const catId = fiveYearMastersCatId(classId, age);
+    if (catId) category = { catId };
   }
 
   ctx.rows.push({

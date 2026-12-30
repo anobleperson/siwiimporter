@@ -9,6 +9,7 @@ export const BASE_OPTIONS = Object.freeze({
   allocateBibs: true,
   splitKayakCross: false,
   kayakCrossAgeGroups: false,
+  fiveYearMasters: false,
   schoolInCountry: false,
 });
 
@@ -19,6 +20,7 @@ export const OPTION_LABELS = Object.freeze({
   allocateBibs: "bibs",
   splitKayakCross: "Kayak Cross U15/Open split",
   kayakCrossAgeGroups: "Kayak Cross age groups",
+  fiveYearMasters: "5-year masters age groups",
   schoolInCountry: "school in Ctry.",
 });
 
@@ -45,10 +47,10 @@ export const PRESETS = [
     id: "age-nationals-2027",
     name: "2027 Age Nationals",
     description:
-      "Schools go in Ctry. with the club kept in Club, Kayak Cross entries are put into their age-group classes, and bibs are not allocated.",
+      "Schools go in Ctry. with the club kept in Club, Kayak Cross entries are put into their age-group classes, masters go in 5-year age blocks, and bibs are not allocated.",
     template: "templates/2027AgeNationals.tpl",
     year: 2027,
-    options: { ...BASE_OPTIONS, allocateBibs: false, schoolInCountry: true, kayakCrossAgeGroups: true },
+    options: { ...BASE_OPTIONS, allocateBibs: false, schoolInCountry: true, kayakCrossAgeGroups: true, fiveYearMasters: true },
   },
   {
     id: "open-nationals-2027",

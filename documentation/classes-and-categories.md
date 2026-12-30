@@ -35,6 +35,25 @@ paddler turns *during* the competition year:
 Swap the `MK1` prefix for `WK1`, `MC1`, or `WC1` for the other three classes
 — same 10 brackets, same age ranges, just a different `CatId` prefix.
 
+### 2027 Age Nationals: 5-year masters blocks
+
+The 2027 Age Nationals template (`docs/templates/2027AgeNationals.tpl`) does not
+use `MAS` / `VET` / `VINT`. Following the PA National Competition Guidelines
+(age groups taken at 31 December, masters in 5-year blocks), ages 35 and over
+are split into age-only categories, for every slalom class (K1, C1, C2 and the
+team classes):
+
+| CatId suffix | Age range | Example (MK1) |
+|---|---|---|
+| `M35` | 35–39 | `MK1M35` |
+| `M40` – `M75` | 40–44 … 75–79 | `MK1M40` … `MK1M75` |
+| `M80` | 80–100 (80+) | `MK1M80` |
+
+`U10`–`U18`, `U23` and `OPN` are unchanged. Blocks are merged in the schedule
+(RaceClasses), never beyond ten years for 35–64; 65+ may not be amalgamated.
+The importer produces these ids only when "Use 5-year masters age groups" is
+ticked (on in the 2027 Age Nationals preset); other templates keep `MAS`/`VET`/`VINT`.
+
 | ClassId | Class | Long title |
 |---|---|---|
 | `MK1` | Men's K1 | Men's Kayak |

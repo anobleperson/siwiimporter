@@ -54,24 +54,73 @@
       <LastYear>34</LastYear>
     </Categories>
     <Categories>
-      <CatId>MK1MAS</CatId>
+      <CatId>MK1M35</CatId>
       <ClassId>MK1</ClassId>
-      <Category>Men's K1 MASTERS</Category>
+      <Category>Men's K1 35-39</Category>
       <FirstYear>35</FirstYear>
+      <LastYear>39</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1M40</CatId>
+      <ClassId>MK1</ClassId>
+      <Category>Men's K1 40-44</Category>
+      <FirstYear>40</FirstYear>
       <LastYear>44</LastYear>
     </Categories>
     <Categories>
-      <CatId>MK1VET</CatId>
+      <CatId>MK1M45</CatId>
       <ClassId>MK1</ClassId>
-      <Category>Men's K1 VETERAN</Category>
+      <Category>Men's K1 45-49</Category>
       <FirstYear>45</FirstYear>
+      <LastYear>49</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1M50</CatId>
+      <ClassId>MK1</ClassId>
+      <Category>Men's K1 50-54</Category>
+      <FirstYear>50</FirstYear>
       <LastYear>54</LastYear>
     </Categories>
     <Categories>
-      <CatId>MK1VINT</CatId>
+      <CatId>MK1M55</CatId>
       <ClassId>MK1</ClassId>
-      <Category>Men's K1 VINTAGE</Category>
+      <Category>Men's K1 55-59</Category>
       <FirstYear>55</FirstYear>
+      <LastYear>59</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1M60</CatId>
+      <ClassId>MK1</ClassId>
+      <Category>Men's K1 60-64</Category>
+      <FirstYear>60</FirstYear>
+      <LastYear>64</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1M65</CatId>
+      <ClassId>MK1</ClassId>
+      <Category>Men's K1 65-69</Category>
+      <FirstYear>65</FirstYear>
+      <LastYear>69</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1M70</CatId>
+      <ClassId>MK1</ClassId>
+      <Category>Men's K1 70-74</Category>
+      <FirstYear>70</FirstYear>
+      <LastYear>74</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1M75</CatId>
+      <ClassId>MK1</ClassId>
+      <Category>Men's K1 75-79</Category>
+      <FirstYear>75</FirstYear>
+      <LastYear>79</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1M80</CatId>
+      <ClassId>MK1</ClassId>
+      <Category>Men's K1 80+</Category>
+      <FirstYear>80</FirstYear>
       <LastYear>100</LastYear>
     </Categories>
   </Classes>
@@ -129,24 +178,73 @@
       <LastYear>34</LastYear>
     </Categories>
     <Categories>
-      <CatId>WK1MAS</CatId>
+      <CatId>WK1M35</CatId>
       <ClassId>WK1</ClassId>
-      <Category>Women's K1 MASTERS</Category>
+      <Category>Women's K1 35-39</Category>
       <FirstYear>35</FirstYear>
+      <LastYear>39</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1M40</CatId>
+      <ClassId>WK1</ClassId>
+      <Category>Women's K1 40-44</Category>
+      <FirstYear>40</FirstYear>
       <LastYear>44</LastYear>
     </Categories>
     <Categories>
-      <CatId>WK1VET</CatId>
+      <CatId>WK1M45</CatId>
       <ClassId>WK1</ClassId>
-      <Category>Women's K1 VETERAN</Category>
+      <Category>Women's K1 45-49</Category>
       <FirstYear>45</FirstYear>
+      <LastYear>49</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1M50</CatId>
+      <ClassId>WK1</ClassId>
+      <Category>Women's K1 50-54</Category>
+      <FirstYear>50</FirstYear>
       <LastYear>54</LastYear>
     </Categories>
     <Categories>
-      <CatId>WK1VINT</CatId>
+      <CatId>WK1M55</CatId>
       <ClassId>WK1</ClassId>
-      <Category>Women's K1 VINTAGE</Category>
+      <Category>Women's K1 55-59</Category>
       <FirstYear>55</FirstYear>
+      <LastYear>59</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1M60</CatId>
+      <ClassId>WK1</ClassId>
+      <Category>Women's K1 60-64</Category>
+      <FirstYear>60</FirstYear>
+      <LastYear>64</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1M65</CatId>
+      <ClassId>WK1</ClassId>
+      <Category>Women's K1 65-69</Category>
+      <FirstYear>65</FirstYear>
+      <LastYear>69</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1M70</CatId>
+      <ClassId>WK1</ClassId>
+      <Category>Women's K1 70-74</Category>
+      <FirstYear>70</FirstYear>
+      <LastYear>74</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1M75</CatId>
+      <ClassId>WK1</ClassId>
+      <Category>Women's K1 75-79</Category>
+      <FirstYear>75</FirstYear>
+      <LastYear>79</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1M80</CatId>
+      <ClassId>WK1</ClassId>
+      <Category>Women's K1 80+</Category>
+      <FirstYear>80</FirstYear>
       <LastYear>100</LastYear>
     </Categories>
   </Classes>
@@ -204,24 +302,73 @@
       <LastYear>34</LastYear>
     </Categories>
     <Categories>
-      <CatId>MC1MAS</CatId>
+      <CatId>MC1M35</CatId>
       <ClassId>MC1</ClassId>
-      <Category>Men's C1 MASTERS</Category>
+      <Category>Men's C1 35-39</Category>
       <FirstYear>35</FirstYear>
+      <LastYear>39</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1M40</CatId>
+      <ClassId>MC1</ClassId>
+      <Category>Men's C1 40-44</Category>
+      <FirstYear>40</FirstYear>
       <LastYear>44</LastYear>
     </Categories>
     <Categories>
-      <CatId>MC1VET</CatId>
+      <CatId>MC1M45</CatId>
       <ClassId>MC1</ClassId>
-      <Category>Men's C1 VETERAN</Category>
+      <Category>Men's C1 45-49</Category>
       <FirstYear>45</FirstYear>
+      <LastYear>49</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1M50</CatId>
+      <ClassId>MC1</ClassId>
+      <Category>Men's C1 50-54</Category>
+      <FirstYear>50</FirstYear>
       <LastYear>54</LastYear>
     </Categories>
     <Categories>
-      <CatId>MC1VINT</CatId>
+      <CatId>MC1M55</CatId>
       <ClassId>MC1</ClassId>
-      <Category>Men's C1 VINTAGE</Category>
+      <Category>Men's C1 55-59</Category>
       <FirstYear>55</FirstYear>
+      <LastYear>59</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1M60</CatId>
+      <ClassId>MC1</ClassId>
+      <Category>Men's C1 60-64</Category>
+      <FirstYear>60</FirstYear>
+      <LastYear>64</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1M65</CatId>
+      <ClassId>MC1</ClassId>
+      <Category>Men's C1 65-69</Category>
+      <FirstYear>65</FirstYear>
+      <LastYear>69</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1M70</CatId>
+      <ClassId>MC1</ClassId>
+      <Category>Men's C1 70-74</Category>
+      <FirstYear>70</FirstYear>
+      <LastYear>74</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1M75</CatId>
+      <ClassId>MC1</ClassId>
+      <Category>Men's C1 75-79</Category>
+      <FirstYear>75</FirstYear>
+      <LastYear>79</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1M80</CatId>
+      <ClassId>MC1</ClassId>
+      <Category>Men's C1 80+</Category>
+      <FirstYear>80</FirstYear>
       <LastYear>100</LastYear>
     </Categories>
   </Classes>
@@ -279,24 +426,73 @@
       <LastYear>34</LastYear>
     </Categories>
     <Categories>
-      <CatId>WC1MAS</CatId>
+      <CatId>WC1M35</CatId>
       <ClassId>WC1</ClassId>
-      <Category>Women's C1 MASTERS</Category>
+      <Category>Women's C1 35-39</Category>
       <FirstYear>35</FirstYear>
+      <LastYear>39</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1M40</CatId>
+      <ClassId>WC1</ClassId>
+      <Category>Women's C1 40-44</Category>
+      <FirstYear>40</FirstYear>
       <LastYear>44</LastYear>
     </Categories>
     <Categories>
-      <CatId>WC1VET</CatId>
+      <CatId>WC1M45</CatId>
       <ClassId>WC1</ClassId>
-      <Category>Women's C1 VETERAN</Category>
+      <Category>Women's C1 45-49</Category>
       <FirstYear>45</FirstYear>
+      <LastYear>49</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1M50</CatId>
+      <ClassId>WC1</ClassId>
+      <Category>Women's C1 50-54</Category>
+      <FirstYear>50</FirstYear>
       <LastYear>54</LastYear>
     </Categories>
     <Categories>
-      <CatId>WC1VINT</CatId>
+      <CatId>WC1M55</CatId>
       <ClassId>WC1</ClassId>
-      <Category>Women's C1 VINTAGE</Category>
+      <Category>Women's C1 55-59</Category>
       <FirstYear>55</FirstYear>
+      <LastYear>59</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1M60</CatId>
+      <ClassId>WC1</ClassId>
+      <Category>Women's C1 60-64</Category>
+      <FirstYear>60</FirstYear>
+      <LastYear>64</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1M65</CatId>
+      <ClassId>WC1</ClassId>
+      <Category>Women's C1 65-69</Category>
+      <FirstYear>65</FirstYear>
+      <LastYear>69</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1M70</CatId>
+      <ClassId>WC1</ClassId>
+      <Category>Women's C1 70-74</Category>
+      <FirstYear>70</FirstYear>
+      <LastYear>74</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1M75</CatId>
+      <ClassId>WC1</ClassId>
+      <Category>Women's C1 75-79</Category>
+      <FirstYear>75</FirstYear>
+      <LastYear>79</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1M80</CatId>
+      <ClassId>WC1</ClassId>
+      <Category>Women's C1 80+</Category>
+      <FirstYear>80</FirstYear>
       <LastYear>100</LastYear>
     </Categories>
   </Classes>
@@ -354,24 +550,73 @@
       <LastYear>34</LastYear>
     </Categories>
     <Categories>
-      <CatId>MC2MAS</CatId>
+      <CatId>MC2M35</CatId>
       <ClassId>MC2</ClassId>
-      <Category>Men's C2 MASTERS</Category>
+      <Category>Men's C2 35-39</Category>
       <FirstYear>35</FirstYear>
+      <LastYear>39</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC2M40</CatId>
+      <ClassId>MC2</ClassId>
+      <Category>Men's C2 40-44</Category>
+      <FirstYear>40</FirstYear>
       <LastYear>44</LastYear>
     </Categories>
     <Categories>
-      <CatId>MC2VET</CatId>
+      <CatId>MC2M45</CatId>
       <ClassId>MC2</ClassId>
-      <Category>Men's C2 VETERAN</Category>
+      <Category>Men's C2 45-49</Category>
       <FirstYear>45</FirstYear>
+      <LastYear>49</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC2M50</CatId>
+      <ClassId>MC2</ClassId>
+      <Category>Men's C2 50-54</Category>
+      <FirstYear>50</FirstYear>
       <LastYear>54</LastYear>
     </Categories>
     <Categories>
-      <CatId>MC2VINT</CatId>
+      <CatId>MC2M55</CatId>
       <ClassId>MC2</ClassId>
-      <Category>Men's C2 VINTAGE</Category>
+      <Category>Men's C2 55-59</Category>
       <FirstYear>55</FirstYear>
+      <LastYear>59</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC2M60</CatId>
+      <ClassId>MC2</ClassId>
+      <Category>Men's C2 60-64</Category>
+      <FirstYear>60</FirstYear>
+      <LastYear>64</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC2M65</CatId>
+      <ClassId>MC2</ClassId>
+      <Category>Men's C2 65-69</Category>
+      <FirstYear>65</FirstYear>
+      <LastYear>69</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC2M70</CatId>
+      <ClassId>MC2</ClassId>
+      <Category>Men's C2 70-74</Category>
+      <FirstYear>70</FirstYear>
+      <LastYear>74</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC2M75</CatId>
+      <ClassId>MC2</ClassId>
+      <Category>Men's C2 75-79</Category>
+      <FirstYear>75</FirstYear>
+      <LastYear>79</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC2M80</CatId>
+      <ClassId>MC2</ClassId>
+      <Category>Men's C2 80+</Category>
+      <FirstYear>80</FirstYear>
       <LastYear>100</LastYear>
     </Categories>
   </Classes>
@@ -429,24 +674,73 @@
       <LastYear>34</LastYear>
     </Categories>
     <Categories>
-      <CatId>WC2MAS</CatId>
+      <CatId>WC2M35</CatId>
       <ClassId>WC2</ClassId>
-      <Category>Women's C2 MASTERS</Category>
+      <Category>Women's C2 35-39</Category>
       <FirstYear>35</FirstYear>
+      <LastYear>39</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC2M40</CatId>
+      <ClassId>WC2</ClassId>
+      <Category>Women's C2 40-44</Category>
+      <FirstYear>40</FirstYear>
       <LastYear>44</LastYear>
     </Categories>
     <Categories>
-      <CatId>WC2VET</CatId>
+      <CatId>WC2M45</CatId>
       <ClassId>WC2</ClassId>
-      <Category>Women's C2 VETERAN</Category>
+      <Category>Women's C2 45-49</Category>
       <FirstYear>45</FirstYear>
+      <LastYear>49</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC2M50</CatId>
+      <ClassId>WC2</ClassId>
+      <Category>Women's C2 50-54</Category>
+      <FirstYear>50</FirstYear>
       <LastYear>54</LastYear>
     </Categories>
     <Categories>
-      <CatId>WC2VINT</CatId>
+      <CatId>WC2M55</CatId>
       <ClassId>WC2</ClassId>
-      <Category>Women's C2 VINTAGE</Category>
+      <Category>Women's C2 55-59</Category>
       <FirstYear>55</FirstYear>
+      <LastYear>59</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC2M60</CatId>
+      <ClassId>WC2</ClassId>
+      <Category>Women's C2 60-64</Category>
+      <FirstYear>60</FirstYear>
+      <LastYear>64</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC2M65</CatId>
+      <ClassId>WC2</ClassId>
+      <Category>Women's C2 65-69</Category>
+      <FirstYear>65</FirstYear>
+      <LastYear>69</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC2M70</CatId>
+      <ClassId>WC2</ClassId>
+      <Category>Women's C2 70-74</Category>
+      <FirstYear>70</FirstYear>
+      <LastYear>74</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC2M75</CatId>
+      <ClassId>WC2</ClassId>
+      <Category>Women's C2 75-79</Category>
+      <FirstYear>75</FirstYear>
+      <LastYear>79</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC2M80</CatId>
+      <ClassId>WC2</ClassId>
+      <Category>Women's C2 80+</Category>
+      <FirstYear>80</FirstYear>
       <LastYear>100</LastYear>
     </Categories>
   </Classes>
@@ -504,24 +798,73 @@
       <LastYear>34</LastYear>
     </Categories>
     <Categories>
-      <CatId>XC2MAS</CatId>
+      <CatId>XC2M35</CatId>
       <ClassId>XC2</ClassId>
-      <Category>Mixed C2 MASTERS</Category>
+      <Category>Mixed C2 35-39</Category>
       <FirstYear>35</FirstYear>
+      <LastYear>39</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>XC2M40</CatId>
+      <ClassId>XC2</ClassId>
+      <Category>Mixed C2 40-44</Category>
+      <FirstYear>40</FirstYear>
       <LastYear>44</LastYear>
     </Categories>
     <Categories>
-      <CatId>XC2VET</CatId>
+      <CatId>XC2M45</CatId>
       <ClassId>XC2</ClassId>
-      <Category>Mixed C2 VETERAN</Category>
+      <Category>Mixed C2 45-49</Category>
       <FirstYear>45</FirstYear>
+      <LastYear>49</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>XC2M50</CatId>
+      <ClassId>XC2</ClassId>
+      <Category>Mixed C2 50-54</Category>
+      <FirstYear>50</FirstYear>
       <LastYear>54</LastYear>
     </Categories>
     <Categories>
-      <CatId>XC2VINT</CatId>
+      <CatId>XC2M55</CatId>
       <ClassId>XC2</ClassId>
-      <Category>Mixed C2 VINTAGE</Category>
+      <Category>Mixed C2 55-59</Category>
       <FirstYear>55</FirstYear>
+      <LastYear>59</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>XC2M60</CatId>
+      <ClassId>XC2</ClassId>
+      <Category>Mixed C2 60-64</Category>
+      <FirstYear>60</FirstYear>
+      <LastYear>64</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>XC2M65</CatId>
+      <ClassId>XC2</ClassId>
+      <Category>Mixed C2 65-69</Category>
+      <FirstYear>65</FirstYear>
+      <LastYear>69</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>XC2M70</CatId>
+      <ClassId>XC2</ClassId>
+      <Category>Mixed C2 70-74</Category>
+      <FirstYear>70</FirstYear>
+      <LastYear>74</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>XC2M75</CatId>
+      <ClassId>XC2</ClassId>
+      <Category>Mixed C2 75-79</Category>
+      <FirstYear>75</FirstYear>
+      <LastYear>79</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>XC2M80</CatId>
+      <ClassId>XC2</ClassId>
+      <Category>Mixed C2 80+</Category>
+      <FirstYear>80</FirstYear>
       <LastYear>100</LastYear>
     </Categories>
   </Classes>
@@ -829,24 +1172,73 @@
       <LastYear>34</LastYear>
     </Categories>
     <Categories>
-      <CatId>MK1x3MAS</CatId>
+      <CatId>MK1x3M35</CatId>
       <ClassId>MK1x3</ClassId>
-      <Category>Men's K1 Team MASTERS</Category>
+      <Category>Men's K1 Team 35-39</Category>
       <FirstYear>35</FirstYear>
+      <LastYear>39</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1x3M40</CatId>
+      <ClassId>MK1x3</ClassId>
+      <Category>Men's K1 Team 40-44</Category>
+      <FirstYear>40</FirstYear>
       <LastYear>44</LastYear>
     </Categories>
     <Categories>
-      <CatId>MK1x3VET</CatId>
+      <CatId>MK1x3M45</CatId>
       <ClassId>MK1x3</ClassId>
-      <Category>Men's K1 Team VETERAN</Category>
+      <Category>Men's K1 Team 45-49</Category>
       <FirstYear>45</FirstYear>
+      <LastYear>49</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1x3M50</CatId>
+      <ClassId>MK1x3</ClassId>
+      <Category>Men's K1 Team 50-54</Category>
+      <FirstYear>50</FirstYear>
       <LastYear>54</LastYear>
     </Categories>
     <Categories>
-      <CatId>MK1x3VINT</CatId>
+      <CatId>MK1x3M55</CatId>
       <ClassId>MK1x3</ClassId>
-      <Category>Men's K1 Team VINTAGE</Category>
+      <Category>Men's K1 Team 55-59</Category>
       <FirstYear>55</FirstYear>
+      <LastYear>59</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1x3M60</CatId>
+      <ClassId>MK1x3</ClassId>
+      <Category>Men's K1 Team 60-64</Category>
+      <FirstYear>60</FirstYear>
+      <LastYear>64</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1x3M65</CatId>
+      <ClassId>MK1x3</ClassId>
+      <Category>Men's K1 Team 65-69</Category>
+      <FirstYear>65</FirstYear>
+      <LastYear>69</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1x3M70</CatId>
+      <ClassId>MK1x3</ClassId>
+      <Category>Men's K1 Team 70-74</Category>
+      <FirstYear>70</FirstYear>
+      <LastYear>74</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1x3M75</CatId>
+      <ClassId>MK1x3</ClassId>
+      <Category>Men's K1 Team 75-79</Category>
+      <FirstYear>75</FirstYear>
+      <LastYear>79</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MK1x3M80</CatId>
+      <ClassId>MK1x3</ClassId>
+      <Category>Men's K1 Team 80+</Category>
+      <FirstYear>80</FirstYear>
       <LastYear>100</LastYear>
     </Categories>
   </Classes>
@@ -904,24 +1296,73 @@
       <LastYear>34</LastYear>
     </Categories>
     <Categories>
-      <CatId>WK1x3MAS</CatId>
+      <CatId>WK1x3M35</CatId>
       <ClassId>WK1x3</ClassId>
-      <Category>Women's K1 Team MASTERS</Category>
+      <Category>Women's K1 Team 35-39</Category>
       <FirstYear>35</FirstYear>
+      <LastYear>39</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1x3M40</CatId>
+      <ClassId>WK1x3</ClassId>
+      <Category>Women's K1 Team 40-44</Category>
+      <FirstYear>40</FirstYear>
       <LastYear>44</LastYear>
     </Categories>
     <Categories>
-      <CatId>WK1x3VET</CatId>
+      <CatId>WK1x3M45</CatId>
       <ClassId>WK1x3</ClassId>
-      <Category>Women's K1 Team VETERAN</Category>
+      <Category>Women's K1 Team 45-49</Category>
       <FirstYear>45</FirstYear>
+      <LastYear>49</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1x3M50</CatId>
+      <ClassId>WK1x3</ClassId>
+      <Category>Women's K1 Team 50-54</Category>
+      <FirstYear>50</FirstYear>
       <LastYear>54</LastYear>
     </Categories>
     <Categories>
-      <CatId>WK1x3VINT</CatId>
+      <CatId>WK1x3M55</CatId>
       <ClassId>WK1x3</ClassId>
-      <Category>Women's K1 Team VINTAGE</Category>
+      <Category>Women's K1 Team 55-59</Category>
       <FirstYear>55</FirstYear>
+      <LastYear>59</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1x3M60</CatId>
+      <ClassId>WK1x3</ClassId>
+      <Category>Women's K1 Team 60-64</Category>
+      <FirstYear>60</FirstYear>
+      <LastYear>64</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1x3M65</CatId>
+      <ClassId>WK1x3</ClassId>
+      <Category>Women's K1 Team 65-69</Category>
+      <FirstYear>65</FirstYear>
+      <LastYear>69</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1x3M70</CatId>
+      <ClassId>WK1x3</ClassId>
+      <Category>Women's K1 Team 70-74</Category>
+      <FirstYear>70</FirstYear>
+      <LastYear>74</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1x3M75</CatId>
+      <ClassId>WK1x3</ClassId>
+      <Category>Women's K1 Team 75-79</Category>
+      <FirstYear>75</FirstYear>
+      <LastYear>79</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WK1x3M80</CatId>
+      <ClassId>WK1x3</ClassId>
+      <Category>Women's K1 Team 80+</Category>
+      <FirstYear>80</FirstYear>
       <LastYear>100</LastYear>
     </Categories>
   </Classes>
@@ -979,24 +1420,73 @@
       <LastYear>34</LastYear>
     </Categories>
     <Categories>
-      <CatId>MC1x3MAS</CatId>
+      <CatId>MC1x3M35</CatId>
       <ClassId>MC1x3</ClassId>
-      <Category>Men's C1 Team MASTERS</Category>
+      <Category>Men's C1 Team 35-39</Category>
       <FirstYear>35</FirstYear>
+      <LastYear>39</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1x3M40</CatId>
+      <ClassId>MC1x3</ClassId>
+      <Category>Men's C1 Team 40-44</Category>
+      <FirstYear>40</FirstYear>
       <LastYear>44</LastYear>
     </Categories>
     <Categories>
-      <CatId>MC1x3VET</CatId>
+      <CatId>MC1x3M45</CatId>
       <ClassId>MC1x3</ClassId>
-      <Category>Men's C1 Team VETERAN</Category>
+      <Category>Men's C1 Team 45-49</Category>
       <FirstYear>45</FirstYear>
+      <LastYear>49</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1x3M50</CatId>
+      <ClassId>MC1x3</ClassId>
+      <Category>Men's C1 Team 50-54</Category>
+      <FirstYear>50</FirstYear>
       <LastYear>54</LastYear>
     </Categories>
     <Categories>
-      <CatId>MC1x3VINT</CatId>
+      <CatId>MC1x3M55</CatId>
       <ClassId>MC1x3</ClassId>
-      <Category>Men's C1 Team VINTAGE</Category>
+      <Category>Men's C1 Team 55-59</Category>
       <FirstYear>55</FirstYear>
+      <LastYear>59</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1x3M60</CatId>
+      <ClassId>MC1x3</ClassId>
+      <Category>Men's C1 Team 60-64</Category>
+      <FirstYear>60</FirstYear>
+      <LastYear>64</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1x3M65</CatId>
+      <ClassId>MC1x3</ClassId>
+      <Category>Men's C1 Team 65-69</Category>
+      <FirstYear>65</FirstYear>
+      <LastYear>69</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1x3M70</CatId>
+      <ClassId>MC1x3</ClassId>
+      <Category>Men's C1 Team 70-74</Category>
+      <FirstYear>70</FirstYear>
+      <LastYear>74</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1x3M75</CatId>
+      <ClassId>MC1x3</ClassId>
+      <Category>Men's C1 Team 75-79</Category>
+      <FirstYear>75</FirstYear>
+      <LastYear>79</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>MC1x3M80</CatId>
+      <ClassId>MC1x3</ClassId>
+      <Category>Men's C1 Team 80+</Category>
+      <FirstYear>80</FirstYear>
       <LastYear>100</LastYear>
     </Categories>
   </Classes>
@@ -1054,24 +1544,73 @@
       <LastYear>34</LastYear>
     </Categories>
     <Categories>
-      <CatId>WC1x3MAS</CatId>
+      <CatId>WC1x3M35</CatId>
       <ClassId>WC1x3</ClassId>
-      <Category>Women's C1 Team MASTERS</Category>
+      <Category>Women's C1 Team 35-39</Category>
       <FirstYear>35</FirstYear>
+      <LastYear>39</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1x3M40</CatId>
+      <ClassId>WC1x3</ClassId>
+      <Category>Women's C1 Team 40-44</Category>
+      <FirstYear>40</FirstYear>
       <LastYear>44</LastYear>
     </Categories>
     <Categories>
-      <CatId>WC1x3VET</CatId>
+      <CatId>WC1x3M45</CatId>
       <ClassId>WC1x3</ClassId>
-      <Category>Women's C1 Team VETERAN</Category>
+      <Category>Women's C1 Team 45-49</Category>
       <FirstYear>45</FirstYear>
+      <LastYear>49</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1x3M50</CatId>
+      <ClassId>WC1x3</ClassId>
+      <Category>Women's C1 Team 50-54</Category>
+      <FirstYear>50</FirstYear>
       <LastYear>54</LastYear>
     </Categories>
     <Categories>
-      <CatId>WC1x3VINT</CatId>
+      <CatId>WC1x3M55</CatId>
       <ClassId>WC1x3</ClassId>
-      <Category>Women's C1 Team VINTAGE</Category>
+      <Category>Women's C1 Team 55-59</Category>
       <FirstYear>55</FirstYear>
+      <LastYear>59</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1x3M60</CatId>
+      <ClassId>WC1x3</ClassId>
+      <Category>Women's C1 Team 60-64</Category>
+      <FirstYear>60</FirstYear>
+      <LastYear>64</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1x3M65</CatId>
+      <ClassId>WC1x3</ClassId>
+      <Category>Women's C1 Team 65-69</Category>
+      <FirstYear>65</FirstYear>
+      <LastYear>69</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1x3M70</CatId>
+      <ClassId>WC1x3</ClassId>
+      <Category>Women's C1 Team 70-74</Category>
+      <FirstYear>70</FirstYear>
+      <LastYear>74</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1x3M75</CatId>
+      <ClassId>WC1x3</ClassId>
+      <Category>Women's C1 Team 75-79</Category>
+      <FirstYear>75</FirstYear>
+      <LastYear>79</LastYear>
+    </Categories>
+    <Categories>
+      <CatId>WC1x3M80</CatId>
+      <ClassId>WC1x3</ClassId>
+      <Category>Women's C1 Team 80+</Category>
+      <FirstYear>80</FirstYear>
       <LastYear>100</LastYear>
     </Categories>
   </Classes>
@@ -2197,11 +2736,41 @@
     <RaceId>MC2_SR_3</RaceId>
     <RaceOrder>2</RaceOrder>
     <ClassId>MC2</ClassId>
-    <CatId>MC2VINT</CatId>
+    <CatId>MC2M55</CatId>
   </RaceClasses>
   <RaceClasses>
     <RaceId>MC2_SR_3</RaceId>
     <RaceOrder>3</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2M60</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_3</RaceId>
+    <RaceOrder>4</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2M65</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_3</RaceId>
+    <RaceOrder>5</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2M70</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_3</RaceId>
+    <RaceOrder>6</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2M75</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_3</RaceId>
+    <RaceOrder>7</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2M80</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_3</RaceId>
+    <RaceOrder>8</RaceOrder>
     <ClassId>MC2</ClassId>
   </RaceClasses>
   <RaceClasses>
@@ -2267,11 +2836,41 @@
     <RaceId>MC2_SR_6</RaceId>
     <RaceOrder>2</RaceOrder>
     <ClassId>MC2</ClassId>
-    <CatId>MC2VINT</CatId>
+    <CatId>MC2M55</CatId>
   </RaceClasses>
   <RaceClasses>
     <RaceId>MC2_SR_6</RaceId>
     <RaceOrder>3</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2M60</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_6</RaceId>
+    <RaceOrder>4</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2M65</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_6</RaceId>
+    <RaceOrder>5</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2M70</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_6</RaceId>
+    <RaceOrder>6</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2M75</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_6</RaceId>
+    <RaceOrder>7</RaceOrder>
+    <ClassId>MC2</ClassId>
+    <CatId>MC2M80</CatId>
+  </RaceClasses>
+  <RaceClasses>
+    <RaceId>MC2_SR_6</RaceId>
+    <RaceOrder>8</RaceOrder>
     <ClassId>MC2</ClassId>
   </RaceClasses>
   <RaceClasses>
@@ -2315,7 +2914,7 @@
   </CourseData>
   <Events>
     <EventId />
-    <Description>2027 Canoe Slalom Age National Championships and Kayak Cross v2.4 · 2026-12-26 22:04</Description>
+    <Description>2027 Canoe Slalom Age National Championships and Kayak Cross v2.5 · 2026-12-30 20:14</Description>
     <MainTitle>2027 Canoe Slalom Age National Championships and Kayak Cross</MainTitle>
     <SubTitle>Gretna, Tasmania</SubTitle>
     <Location>Tasmania</Location>
