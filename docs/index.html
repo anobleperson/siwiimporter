@@ -173,14 +173,14 @@
 
     <p id="status" class="status"></p>
     <div id="fatal" class="panel fatal" hidden></div>
-    <div id="errors" class="panel errors" hidden>
-      <h2>Errors — rows imported with these fields blank or guessed</h2>
+    <details id="errors" class="panel errors" hidden>
+      <summary><h2>Errors — rows imported with these fields blank or guessed</h2></summary>
       <div id="errors-list"></div>
-    </div>
-    <div id="warnings" class="panel warnings" hidden>
-      <h2>Warnings</h2>
+    </details>
+    <details id="warnings" class="panel warnings" hidden>
+      <summary><h2>Warnings</h2></summary>
       <div id="warnings-list"></div>
-    </div>
+    </details>
 
     <div class="actions">
       <button id="download-btn" disabled>Download CSV</button>

@@ -273,3 +273,11 @@ test("moveC2RowsToEnd puts C2 crews last, keeping relative order", () => {
   ];
   assert.deepEqual(moveC2RowsToEnd(rows).map((r) => r.familyName), ["B", "D", "A", "C", "E"]);
 });
+
+test("a paddler who ticks two C2 classes still gets one crew row (Canoe123 rejects duplicates)", () => {
+  const alice = record({ firstName: "Alice", lastName: "Anderson", gender: "Female", classTokens: ["Women's C2", "Mixed C2"], c2PartnerName: "Bob Brown" });
+  const bob = record({ firstName: "Bob", lastName: "Brown", classTokens: ["Mixed C2"], c2PartnerName: "Alice Anderson" });
+  const { rows } = generateImportRows([alice, bob], siwiConfigWithC2());
+  assert.equal(rows.filter((r) => r.classId === "XC2").length, 1);
+  assert.equal(rows.length, 1);
+});

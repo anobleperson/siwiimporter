@@ -523,6 +523,11 @@ function renderFatal(err) {
 function renderIssues(panel, listContainer, issues) {
   if (issues.length === 0) return;
   panel.hidden = false;
+  // Collapsed by default so they don't push the copy buttons and preview
+  // down; the count is in the title.
+  const title = panel.querySelector("h2");
+  title.dataset.label ??= title.textContent;
+  title.textContent = `${title.dataset.label} (${issues.length})`;
   const list = document.createElement("ul");
   for (const issue of issues) {
     const li = document.createElement("li");

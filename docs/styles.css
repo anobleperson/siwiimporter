@@ -133,7 +133,12 @@ body {
   margin: 1rem 0;
 }
 
+.panel summary {
+  cursor: pointer;
+}
+
 .panel h2 {
+  display: inline;
   margin: 0 0 0.5rem;
   font-size: 1rem;
 }

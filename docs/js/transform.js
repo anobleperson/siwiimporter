@@ -83,6 +83,7 @@ export function generateImportRows(records, classesConfig) {
   const clubAbbreviations = buildScopedAbbreviations(competingClubIds);
 
   const ctx = { classesConfig, rows, errors, warnings, clubAbbreviations, schoolInCountry };
+  const c2Done = new Set();
 
   for (const record of records) {
     if (record.classTokens.length === 0) continue; // not competing, silent skip
@@ -94,7 +95,11 @@ export function generateImportRows(records, classesConfig) {
       } else if (isNonSlalomEventToken(normalized)) {
         warnNonSlalomEventSkipped(record, token, ctx);
       } else if (normalized === "C2") {
-        processC2(record, c2Plan, ctx);
+        // A paddler can tick more than one C2 class (e.g. Women's C2 and
+        // Mixed C2) but only has one crew; a second row would be a duplicate
+        // that Canoe123 rejects as "already existed".
+        if (!c2Done.has(record)) processC2(record, c2Plan, ctx);
+        c2Done.add(record);
       } else {
         processSolo(record, normalized, ctx);
       }

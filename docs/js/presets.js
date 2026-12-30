@@ -88,7 +88,7 @@ export const PRESETS = [
   },
 ];
 
-export const DEFAULT_PRESET_ID = "other";
+export const DEFAULT_PRESET_ID = "age-nationals-2027";
 
 /**
  * @param {string | null | undefined} id
